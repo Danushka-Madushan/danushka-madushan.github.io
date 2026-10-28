@@ -1261,6 +1261,7 @@
       margin-bottom: 18px;
       flex-grow: 1;
       display: -webkit-box;
+      line-clamp: 3;
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
@@ -1899,7 +1900,7 @@
 
         <!-- Filter Chips -->
         <div class="filter-row rv" id="projectFilters" role="tablist" aria-label="Project categories">
-          <button class="filter-chip active" data-filter="all">All <span class="chip-count" id="countAll">(12)</span></button>
+          <button class="filter-chip active" data-filter="all">All <span class="chip-count" id="countAll">(15)</span></button>
           <button class="filter-chip" data-filter="featured">Featured <span class="chip-count" id="countFeatured"></span></button>
           <button class="filter-chip" data-filter="cpp">C++ <span class="chip-count" id="countCpp"></span></button>
           <button class="filter-chip" data-filter="ts">TypeScript / JS <span class="chip-count" id="countTs"></span></button>
@@ -2221,6 +2222,36 @@
        PROJECTS ENGINE — Markdown-driven GitHub Integration
        ============================================================ */
     const DEFAULT_PROJECTS = [
+      {
+        "id": "poll-maker",
+        "repo": "https://github.com/Danushka-Madushan/poll-maker",
+        "title": "Halloween Poll Maker",
+        "description": "Real-time, zero-friction live voting engine built with React 19, TypeScript, and Firebase for Halloween events, featuring instant QR join and dual-screen sync.",
+        "tags": ["React", "TypeScript", "Firebase", "Tailwind CSS"],
+        "branch": "main",
+        "featured": true,
+        "links": { "github": "https://github.com/Danushka-Madushan/poll-maker" }
+      },
+      {
+        "id": "hloween",
+        "repo": "https://github.com/Danushka-Madushan/hloween",
+        "title": "Halloween Scare Kiosk & ESP32 Node",
+        "description": "Automated interactive Halloween scare system connecting an ESP32 ultrasonic door node via UDP Wi-Fi triggers with a fullscreen Windows .NET 10 WPF kiosk.",
+        "tags": ["IoT", "ESP32", "C#", ".NET 10", "WPF"],
+        "branch": "main",
+        "featured": true,
+        "links": { "github": "https://github.com/Danushka-Madushan/hloween" }
+      },
+      {
+        "id": "lernio",
+        "repo": "https://github.com/Danushka-Madushan/lernio",
+        "title": "Lernio LMS",
+        "description": "Next-generation multi-tenant Educational Learning Management System built with Next.js 16, React 19, Prisma, PostgreSQL, and Cloudflare R2 video storage.",
+        "tags": ["Next.js", "React", "TypeScript", "Prisma", "Cloudflare R2"],
+        "branch": "main",
+        "featured": true,
+        "links": { "github": "https://github.com/Danushka-Madushan/lernio" }
+      },
       {
         "id": "animepahe-cli",
         "repo": "https://github.com/Danushka-Madushan/animepahe-cli",
