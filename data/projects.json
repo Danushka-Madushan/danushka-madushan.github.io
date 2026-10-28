@@ -2,6 +2,42 @@
   "version": "1.0",
   "projects": [
     {
+      "id": "poll-maker",
+      "repo": "https://github.com/Danushka-Madushan/poll-maker",
+      "title": "Halloween Poll Maker",
+      "description": "Real-time, zero-friction live voting engine built with React 19, TypeScript, and Firebase for Halloween events, featuring instant QR join and dual-screen sync.",
+      "tags": ["React", "TypeScript", "Firebase", "Tailwind CSS"],
+      "branch": "main",
+      "featured": true,
+      "links": {
+        "github": "https://github.com/Danushka-Madushan/poll-maker"
+      }
+    },
+    {
+      "id": "hloween",
+      "repo": "https://github.com/Danushka-Madushan/hloween",
+      "title": "Halloween Scare Kiosk & ESP32 Node",
+      "description": "Automated interactive Halloween scare system connecting an ESP32 ultrasonic door node via UDP Wi-Fi triggers with a fullscreen Windows .NET 10 WPF kiosk.",
+      "tags": ["IoT", "ESP32", "C#", ".NET 10", "WPF"],
+      "branch": "main",
+      "featured": true,
+      "links": {
+        "github": "https://github.com/Danushka-Madushan/hloween"
+      }
+    },
+    {
+      "id": "lernio",
+      "repo": "https://github.com/Danushka-Madushan/lernio",
+      "title": "Lernio LMS",
+      "description": "Next-generation multi-tenant Educational Learning Management System built with Next.js 16, React 19, Prisma, PostgreSQL, and Cloudflare R2 video storage.",
+      "tags": ["Next.js", "React", "TypeScript", "Prisma", "Cloudflare R2"],
+      "branch": "main",
+      "featured": true,
+      "links": {
+        "github": "https://github.com/Danushka-Madushan/lernio"
+      }
+    },
+    {
       "id": "animepahe-cli",
       "repo": "https://github.com/Danushka-Madushan/animepahe-cli",
       "title": "AnimePahe CLI",
