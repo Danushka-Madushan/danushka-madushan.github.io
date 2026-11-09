@@ -2,6 +2,30 @@
   "version": "1.0",
   "projects": [
     {
+      "id": "mobiscreen",
+      "repo": "https://github.com/Danushka-Madushan/mobiscreen",
+      "title": "MobiScreen — Theatrical Playback & Teleprompter",
+      "description": "Low-latency, dual-screen theatrical playback engine & synchronized mobile teleprompter built for stage performances and presentations.",
+      "tags": ["Node.js", "WebSockets", "JavaScript", "Full-Stack"],
+      "branch": "main",
+      "featured": true,
+      "links": {
+        "github": "https://github.com/Danushka-Madushan/mobiscreen"
+      }
+    },
+    {
+      "id": "watchtime",
+      "repo": "https://github.com/Danushka-Madushan/watchtime",
+      "title": "WatchTime — Personal Watchlist",
+      "description": "Sleek, high-performance personal movie & series watchlist application synchronized directly with GitHub, built with React 19, TypeScript, and Tailwind CSS v4.",
+      "tags": ["React", "TypeScript", "Vite", "Tailwind CSS"],
+      "branch": "main",
+      "featured": true,
+      "links": {
+        "github": "https://github.com/Danushka-Madushan/watchtime"
+      }
+    },
+    {
       "id": "poll-maker",
       "repo": "https://github.com/Danushka-Madushan/poll-maker",
       "title": "Halloween Poll Maker",
