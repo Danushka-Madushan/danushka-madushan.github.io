@@ -4,7 +4,7 @@
     {
       "id": "mobiscreen",
       "repo": "https://github.com/Danushka-Madushan/mobiscreen",
-      "title": "MobiScreen — Theatrical Playback & Teleprompter",
+      "title": "MobiScreen - Theatrical Playback & Teleprompter",
       "description": "Low-latency, dual-screen theatrical playback engine & synchronized mobile teleprompter built for stage performances and presentations.",
       "tags": ["Node.js", "WebSockets", "JavaScript", "Full-Stack"],
       "branch": "main",
@@ -16,7 +16,7 @@
     {
       "id": "watchtime",
       "repo": "https://github.com/Danushka-Madushan/watchtime",
-      "title": "WatchTime — Personal Watchlist",
+      "title": "WatchTime - Personal Watchlist",
       "description": "Sleek, high-performance personal movie & series watchlist application synchronized directly with GitHub, built with React 19, TypeScript, and Tailwind CSS v4.",
       "tags": ["React", "TypeScript", "Vite", "Tailwind CSS"],
       "branch": "main",
@@ -77,7 +77,7 @@
     {
       "id": "greenhouse-automation-system",
       "repo": "https://github.com/Danushka-Madushan/greenhouse-automation-system",
-      "title": "GreenOS — Greenhouse Automation",
+      "title": "GreenOS - Greenhouse Automation",
       "description": "Affordable IoT remote monitoring and automation system for greenhouses with real-time sensors, autonomous climate control, and cloud telemetry.",
       "tags": ["IoT", "Arduino", "ASP.NET Core", "React", "TypeScript"],
       "branch": "main",
@@ -159,7 +159,7 @@
     {
       "id": "SnapShop",
       "repo": "https://github.com/Danushka-Madushan/SnapShop",
-      "title": "SnapShop — Visual Shopping",
+      "title": "SnapShop - Visual Shopping",
       "description": "Android application built with Jetpack Compose, Google ML Kit, and Gemini API for visual product discovery and shopping.",
       "tags": ["Kotlin", "Jetpack Compose", "ML Kit", "Gemini API"],
       "branch": "master",

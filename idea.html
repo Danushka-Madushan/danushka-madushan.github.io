@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IdeaVault — Project Ideas</title>
+  <title>IdeaVault - Project Ideas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -15,7 +15,7 @@
 
   <style>
     /* ============================================================
-       DESIGN TOKENS — Material 3, blue seed (#0B57D0)
+       DESIGN TOKENS - Material 3, blue seed (#0B57D0)
        ============================================================ */
     :root {
       --md-primary: #0B57D0;
@@ -156,7 +156,7 @@
     }
 
     /* ============================================================
-       STATE LAYER — Material's hover / press feedback
+       STATE LAYER - Material's hover / press feedback
        ============================================================ */
     .state-layer {
       position: relative;
@@ -1344,18 +1344,18 @@
         </div>
         <div>
           <div class="modal-title">GitHub Storage Setup</div>
-          <div class="modal-subtitle">Your ideas commit to your repo as JSON — always in version control</div>
+          <div class="modal-subtitle">Your ideas commit to your repo as JSON - always in version control</div>
         </div>
       </div>
 
       <div class="alert-box info">
         <span class="material-icons-round">info</span>
         <div>
-          Your <strong>Personal Access Token</strong> is stored in this browser only — it is sent directly to the GitHub
+          Your <strong>Personal Access Token</strong> is stored in this browser only - it is sent directly to the GitHub
           API, never anywhere else.
           Use a <strong>fine-grained token</strong> with <strong>Contents: Read &amp; Write</strong> on your repo.
           <br><br>
-          <em>Note: GitHub Actions Secrets are not accessible from Pages frontend — localStorage is the correct approach
+          <em>Note: GitHub Actions Secrets are not accessible from Pages frontend - localStorage is the correct approach
             for personal tools.</em>
         </div>
       </div>
@@ -1389,7 +1389,7 @@
         <div class="field-hint">
           <a href="https://github.com/settings/tokens?type=beta" target="_blank" rel="noopener">Create a fine-grained
             token ↗</a>
-          — enable <strong>Contents: Read &amp; Write</strong> for your repo only.
+          - enable <strong>Contents: Read &amp; Write</strong> for your repo only.
         </div>
       </div>
 
@@ -1733,7 +1733,7 @@
 
       setSyncStatus( 'syncing', 'Saving…' );
       try {
-        const result = await GH.putFile( data, S.sha, commitMsg || `IdeaVault: update — ${ new Date().toISOString() }` );
+        const result = await GH.putFile( data, S.sha, commitMsg || `IdeaVault: update - ${ new Date().toISOString() }` );
         S.sha = result.content.sha;
         setSyncStatus( 'synced', 'Saved to GitHub' );
         S.lastSaved = new Date();
@@ -1741,11 +1741,11 @@
       } catch ( err ) {
         // 409 Conflict → refetch SHA and retry once
         if ( err.message.includes( '409' ) || err.message.toLowerCase().includes( 'conflict' ) ) {
-          toast( 'File conflict detected — refreshing…', 'info' );
+          toast( 'File conflict detected - refreshing…', 'info' );
           try {
             const file = await GH.getFile();
             if ( file ) S.sha = file.sha;
-            const result = await GH.putFile( data, S.sha, commitMsg || `IdeaVault: update — ${ new Date().toISOString() }` );
+            const result = await GH.putFile( data, S.sha, commitMsg || `IdeaVault: update - ${ new Date().toISOString() }` );
             S.sha = result.content.sha;
             setSyncStatus( 'synced', 'Saved to GitHub' );
             S.lastSaved = new Date();
@@ -1933,7 +1933,7 @@
       ];
       quill = new Quill( '#editor-container', {
         theme: 'snow',
-        placeholder: 'Describe your idea — goals, tech stack, inspiration…',
+        placeholder: 'Describe your idea - goals, tech stack, inspiration…',
         modules: { toolbar },
       } );
     }
@@ -2134,7 +2134,7 @@
       } );
       setSyncStatus( 'local', 'Local only' );
       updateFooter();
-      toast( 'Local mode — ideas saved in this browser', 'info' );
+      toast( 'Local mode - ideas saved in this browser', 'info' );
     }
 
     /* ═══════════════════════════════════════════════════════
