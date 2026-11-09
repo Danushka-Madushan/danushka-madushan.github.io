@@ -1900,7 +1900,7 @@
 
         <!-- Filter Chips -->
         <div class="filter-row rv" id="projectFilters" role="tablist" aria-label="Project categories">
-          <button class="filter-chip active" data-filter="all">All <span class="chip-count" id="countAll">(15)</span></button>
+          <button class="filter-chip active" data-filter="all">All <span class="chip-count" id="countAll">(17)</span></button>
           <button class="filter-chip" data-filter="featured">Featured <span class="chip-count" id="countFeatured"></span></button>
           <button class="filter-chip" data-filter="cpp">C++ <span class="chip-count" id="countCpp"></span></button>
           <button class="filter-chip" data-filter="ts">TypeScript / JS <span class="chip-count" id="countTs"></span></button>
@@ -2222,6 +2222,26 @@
        PROJECTS ENGINE — Markdown-driven GitHub Integration
        ============================================================ */
     const DEFAULT_PROJECTS = [
+      {
+        "id": "mobiscreen",
+        "repo": "https://github.com/Danushka-Madushan/mobiscreen",
+        "title": "MobiScreen — Theatrical Playback & Teleprompter",
+        "description": "Low-latency, dual-screen theatrical playback engine & synchronized mobile teleprompter built for stage performances and presentations.",
+        "tags": ["Node.js", "WebSockets", "JavaScript", "Full-Stack"],
+        "branch": "main",
+        "featured": true,
+        "links": { "github": "https://github.com/Danushka-Madushan/mobiscreen" }
+      },
+      {
+        "id": "watchtime",
+        "repo": "https://github.com/Danushka-Madushan/watchtime",
+        "title": "WatchTime — Personal Watchlist",
+        "description": "Sleek, high-performance personal movie & series watchlist application synchronized directly with GitHub, built with React 19, TypeScript, and Tailwind CSS v4.",
+        "tags": ["React", "TypeScript", "Vite", "Tailwind CSS"],
+        "branch": "main",
+        "featured": true,
+        "links": { "github": "https://github.com/Danushka-Madushan/watchtime" }
+      },
       {
         "id": "poll-maker",
         "repo": "https://github.com/Danushka-Madushan/poll-maker",
@@ -2585,7 +2605,7 @@
       countEl( 'countAll', projectsList.length );
       countEl( 'countFeatured', getCount( p => !!p.featured ) );
       countEl( 'countCpp', getCount( p => ( p.tags || [] ).some( t => t.toLowerCase().includes( 'c++' ) || t.toLowerCase().includes( 'game' ) ) ) );
-      countEl( 'countTs', getCount( p => ( p.tags || [] ).some( t => t.toLowerCase().includes( 'typescript' ) || t.toLowerCase().includes( 'react' ) ) ) );
+      countEl( 'countTs', getCount( p => ( p.tags || [] ).some( t => t.toLowerCase().includes( 'typescript' ) || t.toLowerCase().includes( 'react' ) || t.toLowerCase().includes( 'javascript' ) ) ) );
       countEl( 'countIot', getCount( p => ( p.tags || [] ).some( t => t.toLowerCase().includes( 'iot' ) || t.toLowerCase().includes( 'hardware' ) || t.toLowerCase().includes( 'arduino' ) || t.toLowerCase().includes( 'esp32' ) ) ) );
       countEl( 'countCloud', getCount( p => ( p.tags || [] ).some( t => t.toLowerCase().includes( 'cloud' ) || t.toLowerCase().includes( 'deno' ) || t.toLowerCase().includes( 'worker' ) || t.toLowerCase().includes( 'automation' ) || t.toLowerCase().includes( 'cli' ) ) ) );
     };
