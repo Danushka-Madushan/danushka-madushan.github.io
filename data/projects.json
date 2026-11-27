@@ -2,6 +2,18 @@
   "version": "1.0",
   "projects": [
     {
+      "id": "HardwareMonitor",
+      "repo": "https://github.com/Danushka-Madushan/HardwareMonitor",
+      "title": "HardwareMonitor - Floating Desktop Widget",
+      "description": "Minimalistic, lightweight floating Windows desktop widget for real-time CPU, GPU, and RAM telemetry built with C# and .NET 10 WPF.",
+      "tags": ["C#", ".NET 10", "WPF", "Windows", "Hardware"],
+      "branch": "master",
+      "featured": true,
+      "links": {
+        "github": "https://github.com/Danushka-Madushan/HardwareMonitor"
+      }
+    },
+    {
       "id": "mobiscreen",
       "repo": "https://github.com/Danushka-Madushan/mobiscreen",
       "title": "MobiScreen - Theatrical Playback & Teleprompter",
