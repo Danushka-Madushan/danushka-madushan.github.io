@@ -40,9 +40,27 @@ DESIGN TOKENS - Material 3, blue seed (#0B57D0)
   --ease-standard: cubic-bezier(.2, 0, 0, 1);
   --ease-emph: cubic-bezier(.3, 0, 0, 1);
 
-  --f-display: 'Google Sans Flex', 'Roboto', sans-serif;
-  --f-body: 'Roboto', sans-serif;
+  --f-display: 'Google Sans Flex', 'Google Sans Flex Fallback', 'Roboto', 'Roboto Fallback', sans-serif;
+  --f-body: 'Roboto', 'Roboto Fallback', sans-serif;
   --f-mono: 'Roboto Mono', monospace;
+}
+
+@font-face {
+  font-family: 'Google Sans Flex Fallback';
+  src: local('Arial');
+  size-adjust: 103%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Roboto Fallback';
+  src: local('Arial');
+  size-adjust: 100%;
+  ascent-override: 92.77%;
+  descent-override: 24.41%;
+  line-gap-override: 0%;
 }
 
 /* ============================================================
@@ -123,6 +141,12 @@ ul {
 }
 
 .material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  overflow: hidden;
+  white-space: nowrap;
+  flex-shrink: 0;
   font-variation-settings: 'OPSZ' 24, 'wght' 400, 'FILL' 0, 'GRAD' 0;
   line-height: 1;
   vertical-align: middle

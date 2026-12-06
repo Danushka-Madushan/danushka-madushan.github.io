@@ -13,12 +13,18 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
+  <link rel="preload"
     href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,500..600&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap"
-    rel="stylesheet" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=add_circle,api,arrow_outward,arrow_upward,article,auto_fix_high,bolt,check,check_circle,close,cloud,cloud_off,cloud_sync,code,content_copy,description,dns,download,extension,folder_code,mail,memory,menu,phone_android,refresh,school,security,send,sensors,star,storage,sync,terminal,travel_explore,tune,visibility&display=swap"
-    rel="stylesheet" />
+    as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <link rel="preload"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=add_circle,api,arrow_outward,arrow_upward,article,auto_fix_high,bolt,check,check_circle,close,cloud,cloud_off,cloud_sync,code,content_copy,description,dns,download,extension,folder_code,mail,memory,menu,phone_android,refresh,school,security,send,sensors,star,storage,sync,terminal,travel_explore,tune,visibility&display=block"
+    as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript>
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,500..600&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=add_circle,api,arrow_outward,arrow_upward,article,auto_fix_high,bolt,check,check_circle,close,cloud,cloud_off,cloud_sync,code,content_copy,description,dns,download,extension,folder_code,mail,memory,menu,phone_android,refresh,school,security,send,sensors,star,storage,sync,terminal,travel_explore,tune,visibility&display=block" />
+  </noscript>
 
   <link rel="stylesheet" href="/css/index.css" />
 </head>
@@ -30,7 +36,7 @@
   <header class="app-bar" id="appBar">
     <div class="container">
       <a class="brand state-layer" href="#" aria-label="Danushka Madushan">
-        <img class="brand-logo" src="/logo.svg" alt="" width="32" height="32" />
+        <img class="brand-logo" src="/logo.svg" alt="" width="32" height="32" decoding="async" />
         <span class="brand-name">Danushka Madushan</span>
       </a>
 
@@ -70,7 +76,7 @@
     <!-- ============ HERO ============ -->
     <section class="hero">
       <div class="container">
-        <div class="hero-content rv">
+        <div class="hero-content">
           <span class="hero-eyebrow">
             <span class="material-symbols-outlined">code</span>
             Software Engineer · Backend &amp; Security
@@ -122,7 +128,7 @@
           </div>
         </div>
 
-        <div class="hero-graphic rv">
+        <div class="hero-graphic">
           <svg viewBox="0 0 520 480" xmlns="http://www.w3.org/2000/svg" role="img"
             aria-label="Backend topology diagram framing Danushka Madushan's GitHub profile portrait">
             <defs>

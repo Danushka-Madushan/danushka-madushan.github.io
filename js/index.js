@@ -1,8 +1,11 @@
+// Start projects metadata fetch immediately rather than waiting for DOM/observer wiring
+const projectsFetchPromise = fetch( 'data/projects.json' ).catch( () => null );
+
 // App bar elevation, FAB visibility & top scrollspy reset (rAF-coalesced)
 const appBar = document.getElementById( 'appBar' );
 const fab = document.getElementById( 'fab' );
 const navLinks = [ ...document.querySelectorAll( '.nav .nav-link[href^="#"]' ) ];
-let scrollRafPending = false;
+let scrollRafPending = true;
 let lastScrolled = null;
 let lastFabVisible = null;
 let wasBelowHeroTop = false;
@@ -36,7 +39,7 @@ window.addEventListener( 'scroll', () => {
     requestAnimationFrame( applyScrollState );
   }
 }, { passive: true } );
-applyScrollState();
+requestAnimationFrame( applyScrollState );
 
 // Pause hero ambient animations when offscreen or tab is hidden
 const heroSection = document.querySelector( '.hero' );
@@ -849,8 +852,8 @@ if ( btnGenerateSnippet ) {
 // Initialize Projects Data
 const initProjects = async () => {
   try {
-    const res = await fetch( 'data/projects.json' );
-    if ( res.ok ) {
+    const res = await projectsFetchPromise;
+    if ( res && res.ok ) {
       const data = await res.json();
       projectsList = Array.isArray( data.projects ) && data.projects.length > 0 ? data.projects : DEFAULT_PROJECTS;
     } else {
