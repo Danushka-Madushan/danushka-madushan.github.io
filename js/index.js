@@ -1,24 +1,59 @@
-import { marked } from 'marked';
-import DOMPurify from 'dompurify';
-
-// App bar elevation on scroll
+// App bar elevation, FAB visibility & top scrollspy reset (rAF-coalesced)
 const appBar = document.getElementById( 'appBar' );
 const fab = document.getElementById( 'fab' );
-const navEmail = document.getElementById( 'navEmail' );
-const onScroll = () => {
-  const scrolled = window.scrollY > 8;
-  appBar.classList.toggle( 'is-scrolled', scrolled );
-  fab.classList.toggle( 'visible', window.scrollY > 480 );
-};
-window.addEventListener( 'scroll', onScroll, { passive: true } );
-onScroll();
+const navLinks = [ ...document.querySelectorAll( '.nav .nav-link[href^="#"]' ) ];
+let scrollRafPending = false;
+let lastScrolled = null;
+let lastFabVisible = null;
+let wasBelowHeroTop = false;
 
-// Show the email button in the desktop nav once there's room
-const updateNavEmail = () => {
-  navEmail.style.display = window.innerWidth > 760 ? 'inline-flex' : 'none';
+const applyScrollState = () => {
+  scrollRafPending = false;
+  const y = window.scrollY;
+  const scrolled = y > 8;
+  if ( scrolled !== lastScrolled ) {
+    lastScrolled = scrolled;
+    appBar.classList.toggle( 'is-scrolled', scrolled );
+  }
+  const fabVisible = y > 480;
+  if ( fabVisible !== lastFabVisible ) {
+    lastFabVisible = fabVisible;
+    fab.classList.toggle( 'visible', fabVisible );
+  }
+  if ( y < 240 ) {
+    if ( wasBelowHeroTop ) {
+      wasBelowHeroTop = false;
+      navLinks.forEach( l => l.classList.remove( 'active' ) );
+    }
+  } else {
+    wasBelowHeroTop = true;
+  }
 };
-window.addEventListener( 'resize', updateNavEmail );
-updateNavEmail();
+
+window.addEventListener( 'scroll', () => {
+  if ( !scrollRafPending ) {
+    scrollRafPending = true;
+    requestAnimationFrame( applyScrollState );
+  }
+}, { passive: true } );
+applyScrollState();
+
+// Pause hero ambient animations when offscreen or tab is hidden
+const heroSection = document.querySelector( '.hero' );
+if ( heroSection ) {
+  let heroInView = true;
+  const syncHeroAnimState = () => {
+    heroSection.classList.toggle( 'is-paused', document.hidden || !heroInView );
+  };
+  if ( 'IntersectionObserver' in window ) {
+    const heroVisObs = new IntersectionObserver( ( entries ) => {
+      heroInView = entries[ 0 ]?.isIntersecting ?? true;
+      syncHeroAnimState();
+    }, { threshold: 0.01 } );
+    heroVisObs.observe( heroSection );
+  }
+  document.addEventListener( 'visibilitychange', syncHeroAnimState );
+}
 
 // Back to top
 fab.addEventListener( 'click', () => window.scrollTo( { top: 0, behavior: 'smooth' } ) );
@@ -102,7 +137,7 @@ if ( heroAvatarImg && heroAvatarFrame ) {
 }
 
 // Interactive About Code / API Endpoint Switcher
-const codeTabs = [...document.querySelectorAll( '.code-tab' )];
+const codeTabs = [ ...document.querySelectorAll( '.code-tab' ) ];
 const codePanelTs = document.getElementById( 'codePanelTs' );
 const codePanelApi = document.getElementById( 'codePanelApi' );
 const codeStatusPill = document.getElementById( 'codeStatusPill' );
@@ -151,7 +186,6 @@ if ( btnCopyEmail ) {
 }
 
 // Top App Bar active section scrollspy
-const navLinks = [...document.querySelectorAll( '.nav .nav-link[href^="#"]' )];
 const spySections = navLinks
   .map( link => document.getElementById( link.getAttribute( 'href' ).slice( 1 ) ) )
   .filter( Boolean );
@@ -166,9 +200,6 @@ if ( spySections.length ) {
     } );
   }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 } );
   spySections.forEach( sec => spyObs.observe( sec ) );
-  window.addEventListener( 'scroll', () => {
-    if ( window.scrollY < 240 ) navLinks.forEach( l => l.classList.remove( 'active' ) );
-  }, { passive: true } );
 }
 
 /* ============================================================
@@ -180,7 +211,7 @@ const DEFAULT_PROJECTS = [
     "repo": "https://github.com/Danushka-Madushan/animepahe-cli",
     "title": "AnimePahe CLI",
     "description": "High-performance C++ command-line tool for downloading anime with batch support, quality filters, ZIP packaging, and auto-updating.",
-    "tags": ["C++", "CLI", "RE2", "Automation"],
+    "tags": [ "C++", "CLI", "RE2", "Automation" ],
     "branch": "main",
     "featured": true,
     "stars": 100,
@@ -191,7 +222,7 @@ const DEFAULT_PROJECTS = [
     "repo": "https://github.com/Danushka-Madushan/greenhouse-automation-system",
     "title": "GreenOS - Greenhouse Automation",
     "description": "Affordable IoT remote monitoring and automation system for greenhouses with real-time sensors, autonomous climate control, and cloud telemetry.",
-    "tags": ["IoT", "Arduino", "ASP.NET Core", "React", "TypeScript"],
+    "tags": [ "IoT", "Arduino", "ASP.NET Core", "React", "TypeScript" ],
     "branch": "main",
     "featured": true,
     "links": { "github": "https://github.com/Danushka-Madushan/greenhouse-automation-system" }
@@ -201,7 +232,7 @@ const DEFAULT_PROJECTS = [
     "repo": "https://github.com/Danushka-Madushan/smart-wall-socket",
     "title": "Smart Wall Socket",
     "description": "ESP32-powered remote control smart wall socket with real-time power consumption and electricity usage monitoring.",
-    "tags": ["IoT", "ESP32", "Hardware", "Kotlin", "C++"],
+    "tags": [ "IoT", "ESP32", "Hardware", "Kotlin", "C++" ],
     "branch": "main",
     "featured": true,
     "links": { "github": "https://github.com/Danushka-Madushan/smart-wall-socket" }
@@ -211,7 +242,7 @@ const DEFAULT_PROJECTS = [
     "repo": "https://github.com/Danushka-Madushan/SnapShop",
     "title": "SnapShop - Visual Shopping",
     "description": "Android application built with Jetpack Compose, Google ML Kit, and Gemini API for visual product discovery and shopping.",
-    "tags": ["Kotlin", "Jetpack Compose", "ML Kit", "Gemini API"],
+    "tags": [ "Kotlin", "Jetpack Compose", "ML Kit", "Gemini API" ],
     "branch": "master",
     "featured": true,
     "links": { "github": "https://github.com/Danushka-Madushan/SnapShop" }
@@ -221,7 +252,7 @@ const DEFAULT_PROJECTS = [
     "repo": "https://github.com/Danushka-Madushan/electricity-outage-tracker",
     "title": "Electricity Outage Tracker",
     "description": "Data structures and algorithms showcase utilizing graph traversal, trie trees, and priority heap queues for grid outage monitoring.",
-    "tags": ["TypeScript", "Algorithms", "Graphs", "Trie"],
+    "tags": [ "TypeScript", "Algorithms", "Graphs", "Trie" ],
     "branch": "main",
     "featured": true,
     "links": { "github": "https://github.com/Danushka-Madushan/electricity-outage-tracker" }
@@ -231,7 +262,7 @@ const DEFAULT_PROJECTS = [
     "repo": "https://github.com/Danushka-Madushan/lernio",
     "title": "Lernio LMS",
     "description": "Next-generation multi-tenant Educational Learning Management System built with Next.js 16, React 19, Prisma, PostgreSQL, and Cloudflare R2 video storage.",
-    "tags": ["Next.js", "React", "TypeScript", "Prisma", "Cloudflare R2"],
+    "tags": [ "Next.js", "React", "TypeScript", "Prisma", "Cloudflare R2" ],
     "branch": "main",
     "featured": true,
     "links": { "github": "https://github.com/Danushka-Madushan/lernio" }
@@ -241,7 +272,7 @@ const DEFAULT_PROJECTS = [
     "repo": "https://github.com/Danushka-Madushan/HardwareMonitor",
     "title": "HardwareMonitor - Floating Desktop Widget",
     "description": "Minimalistic, lightweight floating Windows desktop widget for real-time CPU, GPU, and RAM telemetry built with C# and .NET 10 WPF.",
-    "tags": ["C#", ".NET 10", "WPF", "Windows", "Hardware"],
+    "tags": [ "C#", ".NET 10", "WPF", "Windows", "Hardware" ],
     "branch": "master",
     "featured": true,
     "links": { "github": "https://github.com/Danushka-Madushan/HardwareMonitor" }
@@ -251,7 +282,7 @@ const DEFAULT_PROJECTS = [
     "repo": "https://github.com/Danushka-Madushan/stream-proxy-worker",
     "title": "Stream Proxy Worker",
     "description": "Cloudflare Worker edge proxy for media streams (HLS, MP4) that preserves referrer headers, enables CORS, and secures endpoints.",
-    "tags": ["Cloudflare Workers", "TypeScript", "Streaming", "Edge"],
+    "tags": [ "Cloudflare Workers", "TypeScript", "Streaming", "Edge" ],
     "branch": "main",
     "featured": true,
     "stars": 7,
@@ -262,7 +293,7 @@ const DEFAULT_PROJECTS = [
     "repo": "https://github.com/Danushka-Madushan/mobiscreen",
     "title": "MobiScreen - Theatrical Playback & Teleprompter",
     "description": "Low-latency, dual-screen theatrical playback engine & synchronized mobile teleprompter built for stage performances and presentations.",
-    "tags": ["Node.js", "WebSockets", "JavaScript", "Full-Stack"],
+    "tags": [ "Node.js", "WebSockets", "JavaScript", "Full-Stack" ],
     "branch": "main",
     "featured": true,
     "links": { "github": "https://github.com/Danushka-Madushan/mobiscreen" }
@@ -272,7 +303,7 @@ const DEFAULT_PROJECTS = [
     "repo": "https://github.com/Danushka-Madushan/burnlink",
     "title": "BurnLink",
     "description": "Zero-dependency single-use secret sharing URL shortener running on Deno Deploy and Deno KV with anti-crawler interstitial protection.",
-    "tags": ["TypeScript", "Deno Deploy", "Deno KV", "Security"],
+    "tags": [ "TypeScript", "Deno Deploy", "Deno KV", "Security" ],
     "branch": "main",
     "featured": true,
     "links": { "github": "https://github.com/Danushka-Madushan/burnlink" }
@@ -282,7 +313,7 @@ const DEFAULT_PROJECTS = [
     "repo": "https://github.com/Danushka-Madushan/LifeLineConnect",
     "title": "LifeLineConnect",
     "description": "Hospital Blood Bank network demonstrating hybrid database architecture across Oracle PL/SQL, MongoDB, and C# backend.",
-    "tags": ["C#", "Oracle SQL", "PL/SQL", "MongoDB", "React"],
+    "tags": [ "C#", "Oracle SQL", "PL/SQL", "MongoDB", "React" ],
     "branch": "main",
     "featured": true,
     "links": { "github": "https://github.com/Danushka-Madushan/LifeLineConnect" }
@@ -292,7 +323,7 @@ const DEFAULT_PROJECTS = [
     "repo": "https://github.com/Danushka-Madushan/watchtime",
     "title": "WatchTime - Personal Watchlist",
     "description": "Sleek, high-performance personal movie & series watchlist application synchronized directly with GitHub, built with React 19, TypeScript, and Tailwind CSS v4.",
-    "tags": ["React", "TypeScript", "Vite", "Tailwind CSS"],
+    "tags": [ "React", "TypeScript", "Vite", "Tailwind CSS" ],
     "branch": "main",
     "featured": true,
     "links": { "github": "https://github.com/Danushka-Madushan/watchtime" }
@@ -302,7 +333,7 @@ const DEFAULT_PROJECTS = [
     "repo": "https://github.com/Danushka-Madushan/hloween",
     "title": "Halloween Scare Kiosk & ESP32 Node",
     "description": "Automated interactive Halloween scare system connecting an ESP32 ultrasonic door node via UDP Wi-Fi triggers with a fullscreen Windows .NET 10 WPF kiosk.",
-    "tags": ["IoT", "ESP32", "C#", ".NET 10", "WPF"],
+    "tags": [ "IoT", "ESP32", "C#", ".NET 10", "WPF" ],
     "branch": "main",
     "links": { "github": "https://github.com/Danushka-Madushan/hloween" }
   },
@@ -311,7 +342,7 @@ const DEFAULT_PROJECTS = [
     "repo": "https://github.com/Danushka-Madushan/poll-maker",
     "title": "Halloween Poll Maker",
     "description": "Real-time, zero-friction live voting engine built with React 19, TypeScript, and Firebase for Halloween events, featuring instant QR join and dual-screen sync.",
-    "tags": ["React", "TypeScript", "Firebase", "Tailwind CSS"],
+    "tags": [ "React", "TypeScript", "Firebase", "Tailwind CSS" ],
     "branch": "main",
     "links": { "github": "https://github.com/Danushka-Madushan/poll-maker" }
   },
@@ -320,7 +351,7 @@ const DEFAULT_PROJECTS = [
     "repo": "https://github.com/Danushka-Madushan/SVG-2-PNG",
     "title": "SVG-2-PNG Converter",
     "description": "Browser-based vector image conversion tool with customizable scale factors and aspect ratio preservation.",
-    "tags": ["React", "TypeScript", "Vite", "Tailwind CSS"],
+    "tags": [ "React", "TypeScript", "Vite", "Tailwind CSS" ],
     "branch": "main",
     "links": { "github": "https://github.com/Danushka-Madushan/SVG-2-PNG" }
   },
@@ -329,7 +360,7 @@ const DEFAULT_PROJECTS = [
     "repo": "https://github.com/Danushka-Madushan/google-advanced-search-builder",
     "title": "Google Advanced Search Builder",
     "description": "Interactive visual query generator covering every Google search operator, producing live shareable links.",
-    "tags": ["React", "TypeScript", "Vite", "Search"],
+    "tags": [ "React", "TypeScript", "Vite", "Search" ],
     "branch": "main",
     "links": { "github": "https://github.com/Danushka-Madushan/google-advanced-search-builder" }
   },
@@ -338,7 +369,7 @@ const DEFAULT_PROJECTS = [
     "repo": "https://github.com/Danushka-Madushan/cloudflare-clearance-viewer",
     "title": "Cloudflare Clearance Viewer",
     "description": "Browser extension to view and copy cf_clearance tokens instantly from protected sites without opening DevTools.",
-    "tags": ["TypeScript", "CRXJS", "Browser Extension", "Security"],
+    "tags": [ "TypeScript", "CRXJS", "Browser Extension", "Security" ],
     "branch": "main",
     "links": { "github": "https://github.com/Danushka-Madushan/cloudflare-clearance-viewer" }
   },
@@ -347,7 +378,7 @@ const DEFAULT_PROJECTS = [
     "repo": "https://github.com/Danushka-Madushan/cSnake",
     "title": "cSnake",
     "description": "Lightweight, cross-platform terminal-based Snake game written in modern C++ with ANSI rendering and zero external game engine bloat.",
-    "tags": ["C++", "CLI", "Game Dev"],
+    "tags": [ "C++", "CLI", "Game Dev" ],
     "branch": "main",
     "links": { "github": "https://github.com/Danushka-Madushan/cSnake" }
   }
@@ -458,10 +489,27 @@ const fetchLiveReadme = async ( project, forceRefresh = false ) => {
   return markdown;
 };
 
-// Render markdown to HTML safely using marked & DOMPurify
-const renderMarkdownContent = ( rawMd, repoUrl, branch ) => {
+let markdownDepsPromise = null;
+const loadMarkdownDeps = () => {
+  if ( !markdownDepsPromise ) {
+    markdownDepsPromise = Promise.all( [ import( 'marked' ), import( 'dompurify' ) ] )
+      .then( ( [ { marked }, purifyMod ] ) => ( {
+        marked,
+        DOMPurify: purifyMod.default || purifyMod
+      } ) )
+      .catch( ( err ) => {
+        markdownDepsPromise = null;
+        throw err;
+      } );
+  }
+  return markdownDepsPromise;
+};
+
+// Render markdown to HTML safely using lazily loaded marked & DOMPurify
+const renderMarkdownContent = async ( rawMd, repoUrl, branch ) => {
   const resolved = resolveMarkdownRelativeUrls( rawMd, repoUrl, branch );
-  if ( typeof marked !== 'undefined' && typeof DOMPurify !== 'undefined' ) {
+  try {
+    const { marked, DOMPurify } = await loadMarkdownDeps();
     marked.setOptions( {
       gfm: true,
       breaks: false
@@ -470,9 +518,10 @@ const renderMarkdownContent = ( rawMd, repoUrl, branch ) => {
     return DOMPurify.sanitize( parsed, {
       ADD_ATTR: [ 'target', 'rel', 'align' ]
     } );
+  } catch ( err ) {
+    return '<pre style="white-space:pre-wrap; font-family:var(--f-mono);">' +
+      resolved.replace( /&/g, '&amp;' ).replace( /</g, '&lt;' ).replace( />/g, '&gt;' ) + '</pre>';
   }
-  return '<pre style="white-space:pre-wrap; font-family:var(--f-mono);">' +
-    resolved.replace( /&/g, '&amp;' ).replace( /</g, '&lt;' ).replace( />/g, '&gt;' ) + '</pre>';
 };
 
 // Render project cards into the grid
@@ -608,7 +657,7 @@ const openProjectModal = async ( project, forceRefresh = false ) => {
 
   try {
     const rawMarkdown = await fetchLiveReadme( project, forceRefresh );
-    const html = renderMarkdownContent( rawMarkdown, project.repo, project.branch );
+    const html = await renderMarkdownContent( rawMarkdown, project.repo, project.branch );
     dialogBody.innerHTML = `<div class="markdown-render">${ html }</div>`;
 
     // Attach copy buttons to code blocks
@@ -633,7 +682,7 @@ const openProjectModal = async ( project, forceRefresh = false ) => {
         a.addEventListener( 'click', ( ev ) => {
           const targetId = href.slice( 1 );
           const targetEl = dialogBody.querySelector( '#' + CSS.escape( targetId ) ) ||
-                           dialogBody.querySelector( '[name="' + CSS.escape( targetId ) + '"]' );
+            dialogBody.querySelector( '[name="' + CSS.escape( targetId ) + '"]' );
           if ( targetEl ) {
             ev.preventDefault();
             targetEl.scrollIntoView( { behavior: 'smooth' } );
@@ -682,7 +731,7 @@ btnRefreshReadme.addEventListener( 'click', async () => {
 
 // Modern Web Guidance: Light-dismiss fallback for browsers without native 'closedBy' support (Safari)
 const setupLightDismiss = ( dialogEl ) => {
-  if ( !('closedBy' in HTMLDialogElement.prototype) ) {
+  if ( !( 'closedBy' in HTMLDialogElement.prototype ) ) {
     dialogEl.addEventListener( 'click', ( event ) => {
       if ( event.target !== dialogEl ) return;
       const rect = dialogEl.getBoundingClientRect();
@@ -704,8 +753,11 @@ if ( filterRow ) {
   filterRow.addEventListener( 'click', ( e ) => {
     const btn = e.target.closest( '.filter-chip' );
     if ( !btn ) return;
-    filterRow.querySelectorAll( '.filter-chip' ).forEach( b => b.classList.remove( 'active' ) );
-    btn.classList.add( 'active' );
+    filterRow.querySelectorAll( '.filter-chip' ).forEach( b => {
+      const isActive = b === btn;
+      b.classList.toggle( 'active', isActive );
+      b.setAttribute( 'aria-selected', String( isActive ) );
+    } );
     activeFilter = btn.getAttribute( 'data-filter' ) || 'all';
     renderProjects();
   } );
