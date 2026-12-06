@@ -176,66 +176,6 @@ if ( spySections.length ) {
    ============================================================ */
 const DEFAULT_PROJECTS = [
   {
-    "id": "HardwareMonitor",
-    "repo": "https://github.com/Danushka-Madushan/HardwareMonitor",
-    "title": "HardwareMonitor — Floating Desktop Widget",
-    "description": "Minimalistic, lightweight floating Windows desktop widget for real-time CPU, GPU, and RAM telemetry built with C# and .NET 10 WPF.",
-    "tags": ["C#", ".NET 10", "WPF", "Windows", "Hardware"],
-    "branch": "master",
-    "featured": true,
-    "links": { "github": "https://github.com/Danushka-Madushan/HardwareMonitor" }
-  },
-  {
-    "id": "mobiscreen",
-    "repo": "https://github.com/Danushka-Madushan/mobiscreen",
-    "title": "MobiScreen - Theatrical Playback & Teleprompter",
-    "description": "Low-latency, dual-screen theatrical playback engine & synchronized mobile teleprompter built for stage performances and presentations.",
-    "tags": ["Node.js", "WebSockets", "JavaScript", "Full-Stack"],
-    "branch": "main",
-    "featured": true,
-    "links": { "github": "https://github.com/Danushka-Madushan/mobiscreen" }
-  },
-  {
-    "id": "watchtime",
-    "repo": "https://github.com/Danushka-Madushan/watchtime",
-    "title": "WatchTime - Personal Watchlist",
-    "description": "Sleek, high-performance personal movie & series watchlist application synchronized directly with GitHub, built with React 19, TypeScript, and Tailwind CSS v4.",
-    "tags": ["React", "TypeScript", "Vite", "Tailwind CSS"],
-    "branch": "main",
-    "featured": true,
-    "links": { "github": "https://github.com/Danushka-Madushan/watchtime" }
-  },
-  {
-    "id": "poll-maker",
-    "repo": "https://github.com/Danushka-Madushan/poll-maker",
-    "title": "Halloween Poll Maker",
-    "description": "Real-time, zero-friction live voting engine built with React 19, TypeScript, and Firebase for Halloween events, featuring instant QR join and dual-screen sync.",
-    "tags": ["React", "TypeScript", "Firebase", "Tailwind CSS"],
-    "branch": "main",
-    "featured": true,
-    "links": { "github": "https://github.com/Danushka-Madushan/poll-maker" }
-  },
-  {
-    "id": "hloween",
-    "repo": "https://github.com/Danushka-Madushan/hloween",
-    "title": "Halloween Scare Kiosk & ESP32 Node",
-    "description": "Automated interactive Halloween scare system connecting an ESP32 ultrasonic door node via UDP Wi-Fi triggers with a fullscreen Windows .NET 10 WPF kiosk.",
-    "tags": ["IoT", "ESP32", "C#", ".NET 10", "WPF"],
-    "branch": "main",
-    "featured": true,
-    "links": { "github": "https://github.com/Danushka-Madushan/hloween" }
-  },
-  {
-    "id": "lernio",
-    "repo": "https://github.com/Danushka-Madushan/lernio",
-    "title": "Lernio LMS",
-    "description": "Next-generation multi-tenant Educational Learning Management System built with Next.js 16, React 19, Prisma, PostgreSQL, and Cloudflare R2 video storage.",
-    "tags": ["Next.js", "React", "TypeScript", "Prisma", "Cloudflare R2"],
-    "branch": "main",
-    "featured": true,
-    "links": { "github": "https://github.com/Danushka-Madushan/lernio" }
-  },
-  {
     "id": "animepahe-cli",
     "repo": "https://github.com/Danushka-Madushan/animepahe-cli",
     "title": "AnimePahe CLI",
@@ -243,7 +183,7 @@ const DEFAULT_PROJECTS = [
     "tags": ["C++", "CLI", "RE2", "Automation"],
     "branch": "main",
     "featured": true,
-    "stars": 98,
+    "stars": 100,
     "links": { "github": "https://github.com/Danushka-Madushan/animepahe-cli" }
   },
   {
@@ -257,16 +197,6 @@ const DEFAULT_PROJECTS = [
     "links": { "github": "https://github.com/Danushka-Madushan/greenhouse-automation-system" }
   },
   {
-    "id": "burnlink",
-    "repo": "https://github.com/Danushka-Madushan/burnlink",
-    "title": "BurnLink",
-    "description": "Zero-dependency single-use secret sharing URL shortener running on Deno Deploy and Deno KV with anti-crawler interstitial protection.",
-    "tags": ["TypeScript", "Deno Deploy", "Deno KV", "Security"],
-    "branch": "main",
-    "featured": true,
-    "links": { "github": "https://github.com/Danushka-Madushan/burnlink" }
-  },
-  {
     "id": "smart-wall-socket",
     "repo": "https://github.com/Danushka-Madushan/smart-wall-socket",
     "title": "Smart Wall Socket",
@@ -277,6 +207,46 @@ const DEFAULT_PROJECTS = [
     "links": { "github": "https://github.com/Danushka-Madushan/smart-wall-socket" }
   },
   {
+    "id": "SnapShop",
+    "repo": "https://github.com/Danushka-Madushan/SnapShop",
+    "title": "SnapShop - Visual Shopping",
+    "description": "Android application built with Jetpack Compose, Google ML Kit, and Gemini API for visual product discovery and shopping.",
+    "tags": ["Kotlin", "Jetpack Compose", "ML Kit", "Gemini API"],
+    "branch": "master",
+    "featured": true,
+    "links": { "github": "https://github.com/Danushka-Madushan/SnapShop" }
+  },
+  {
+    "id": "electricity-outage-tracker",
+    "repo": "https://github.com/Danushka-Madushan/electricity-outage-tracker",
+    "title": "Electricity Outage Tracker",
+    "description": "Data structures and algorithms showcase utilizing graph traversal, trie trees, and priority heap queues for grid outage monitoring.",
+    "tags": ["TypeScript", "Algorithms", "Graphs", "Trie"],
+    "branch": "main",
+    "featured": true,
+    "links": { "github": "https://github.com/Danushka-Madushan/electricity-outage-tracker" }
+  },
+  {
+    "id": "lernio",
+    "repo": "https://github.com/Danushka-Madushan/lernio",
+    "title": "Lernio LMS",
+    "description": "Next-generation multi-tenant Educational Learning Management System built with Next.js 16, React 19, Prisma, PostgreSQL, and Cloudflare R2 video storage.",
+    "tags": ["Next.js", "React", "TypeScript", "Prisma", "Cloudflare R2"],
+    "branch": "main",
+    "featured": true,
+    "links": { "github": "https://github.com/Danushka-Madushan/lernio" }
+  },
+  {
+    "id": "HardwareMonitor",
+    "repo": "https://github.com/Danushka-Madushan/HardwareMonitor",
+    "title": "HardwareMonitor - Floating Desktop Widget",
+    "description": "Minimalistic, lightweight floating Windows desktop widget for real-time CPU, GPU, and RAM telemetry built with C# and .NET 10 WPF.",
+    "tags": ["C#", ".NET 10", "WPF", "Windows", "Hardware"],
+    "branch": "master",
+    "featured": true,
+    "links": { "github": "https://github.com/Danushka-Madushan/HardwareMonitor" }
+  },
+  {
     "id": "stream-proxy-worker",
     "repo": "https://github.com/Danushka-Madushan/stream-proxy-worker",
     "title": "Stream Proxy Worker",
@@ -284,17 +254,75 @@ const DEFAULT_PROJECTS = [
     "tags": ["Cloudflare Workers", "TypeScript", "Streaming", "Edge"],
     "branch": "main",
     "featured": true,
-    "stars": 6,
+    "stars": 7,
     "links": { "github": "https://github.com/Danushka-Madushan/stream-proxy-worker" }
   },
   {
-    "id": "cloudflare-clearance-viewer",
-    "repo": "https://github.com/Danushka-Madushan/cloudflare-clearance-viewer",
-    "title": "Cloudflare Clearance Viewer",
-    "description": "Browser extension to view and copy cf_clearance tokens instantly from protected sites without opening DevTools.",
-    "tags": ["TypeScript", "CRXJS", "Browser Extension", "Security"],
+    "id": "mobiscreen",
+    "repo": "https://github.com/Danushka-Madushan/mobiscreen",
+    "title": "MobiScreen - Theatrical Playback & Teleprompter",
+    "description": "Low-latency, dual-screen theatrical playback engine & synchronized mobile teleprompter built for stage performances and presentations.",
+    "tags": ["Node.js", "WebSockets", "JavaScript", "Full-Stack"],
     "branch": "main",
-    "links": { "github": "https://github.com/Danushka-Madushan/cloudflare-clearance-viewer" }
+    "featured": true,
+    "links": { "github": "https://github.com/Danushka-Madushan/mobiscreen" }
+  },
+  {
+    "id": "burnlink",
+    "repo": "https://github.com/Danushka-Madushan/burnlink",
+    "title": "BurnLink",
+    "description": "Zero-dependency single-use secret sharing URL shortener running on Deno Deploy and Deno KV with anti-crawler interstitial protection.",
+    "tags": ["TypeScript", "Deno Deploy", "Deno KV", "Security"],
+    "branch": "main",
+    "featured": true,
+    "links": { "github": "https://github.com/Danushka-Madushan/burnlink" }
+  },
+  {
+    "id": "LifeLineConnect",
+    "repo": "https://github.com/Danushka-Madushan/LifeLineConnect",
+    "title": "LifeLineConnect",
+    "description": "Hospital Blood Bank network demonstrating hybrid database architecture across Oracle PL/SQL, MongoDB, and C# backend.",
+    "tags": ["C#", "Oracle SQL", "PL/SQL", "MongoDB", "React"],
+    "branch": "main",
+    "featured": true,
+    "links": { "github": "https://github.com/Danushka-Madushan/LifeLineConnect" }
+  },
+  {
+    "id": "watchtime",
+    "repo": "https://github.com/Danushka-Madushan/watchtime",
+    "title": "WatchTime - Personal Watchlist",
+    "description": "Sleek, high-performance personal movie & series watchlist application synchronized directly with GitHub, built with React 19, TypeScript, and Tailwind CSS v4.",
+    "tags": ["React", "TypeScript", "Vite", "Tailwind CSS"],
+    "branch": "main",
+    "featured": true,
+    "links": { "github": "https://github.com/Danushka-Madushan/watchtime" }
+  },
+  {
+    "id": "hloween",
+    "repo": "https://github.com/Danushka-Madushan/hloween",
+    "title": "Halloween Scare Kiosk & ESP32 Node",
+    "description": "Automated interactive Halloween scare system connecting an ESP32 ultrasonic door node via UDP Wi-Fi triggers with a fullscreen Windows .NET 10 WPF kiosk.",
+    "tags": ["IoT", "ESP32", "C#", ".NET 10", "WPF"],
+    "branch": "main",
+    "links": { "github": "https://github.com/Danushka-Madushan/hloween" }
+  },
+  {
+    "id": "poll-maker",
+    "repo": "https://github.com/Danushka-Madushan/poll-maker",
+    "title": "Halloween Poll Maker",
+    "description": "Real-time, zero-friction live voting engine built with React 19, TypeScript, and Firebase for Halloween events, featuring instant QR join and dual-screen sync.",
+    "tags": ["React", "TypeScript", "Firebase", "Tailwind CSS"],
+    "branch": "main",
+    "links": { "github": "https://github.com/Danushka-Madushan/poll-maker" }
+  },
+  {
+    "id": "SVG-2-PNG",
+    "repo": "https://github.com/Danushka-Madushan/SVG-2-PNG",
+    "title": "SVG-2-PNG Converter",
+    "description": "Browser-based vector image conversion tool with customizable scale factors and aspect ratio preservation.",
+    "tags": ["React", "TypeScript", "Vite", "Tailwind CSS"],
+    "branch": "main",
+    "links": { "github": "https://github.com/Danushka-Madushan/SVG-2-PNG" }
   },
   {
     "id": "google-advanced-search-builder",
@@ -306,40 +334,13 @@ const DEFAULT_PROJECTS = [
     "links": { "github": "https://github.com/Danushka-Madushan/google-advanced-search-builder" }
   },
   {
-    "id": "LifeLineConnect",
-    "repo": "https://github.com/Danushka-Madushan/LifeLineConnect",
-    "title": "LifeLineConnect",
-    "description": "Hospital Blood Bank network demonstrating hybrid database architecture across Oracle PL/SQL, MongoDB, and C# backend.",
-    "tags": ["C#", "Oracle SQL", "PL/SQL", "MongoDB", "React"],
+    "id": "cloudflare-clearance-viewer",
+    "repo": "https://github.com/Danushka-Madushan/cloudflare-clearance-viewer",
+    "title": "Cloudflare Clearance Viewer",
+    "description": "Browser extension to view and copy cf_clearance tokens instantly from protected sites without opening DevTools.",
+    "tags": ["TypeScript", "CRXJS", "Browser Extension", "Security"],
     "branch": "main",
-    "links": { "github": "https://github.com/Danushka-Madushan/LifeLineConnect" }
-  },
-  {
-    "id": "SnapShop",
-    "repo": "https://github.com/Danushka-Madushan/SnapShop",
-    "title": "SnapShop - Visual Shopping",
-    "description": "Android application built with Jetpack Compose, Google ML Kit, and Gemini API for visual product discovery and shopping.",
-    "tags": ["Kotlin", "Jetpack Compose", "ML Kit", "Gemini API"],
-    "branch": "master",
-    "links": { "github": "https://github.com/Danushka-Madushan/SnapShop" }
-  },
-  {
-    "id": "electricity-outage-tracker",
-    "repo": "https://github.com/Danushka-Madushan/electricity-outage-tracker",
-    "title": "Electricity Outage Tracker",
-    "description": "Data structures and algorithms showcase utilizing graph traversal, trie trees, and priority heap queues for grid outage monitoring.",
-    "tags": ["TypeScript", "Algorithms", "Graphs", "Trie"],
-    "branch": "main",
-    "links": { "github": "https://github.com/Danushka-Madushan/electricity-outage-tracker" }
-  },
-  {
-    "id": "SVG-2-PNG",
-    "repo": "https://github.com/Danushka-Madushan/SVG-2-PNG",
-    "title": "SVG-2-PNG Converter",
-    "description": "Browser-based vector image conversion tool with customizable scale factors and aspect ratio preservation.",
-    "tags": ["React", "TypeScript", "Vite", "Tailwind CSS"],
-    "branch": "main",
-    "links": { "github": "https://github.com/Danushka-Madushan/SVG-2-PNG" }
+    "links": { "github": "https://github.com/Danushka-Madushan/cloudflare-clearance-viewer" }
   },
   {
     "id": "cSnake",
