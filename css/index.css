@@ -2163,8 +2163,18 @@ PERSONAL RESEARCH / CODE VIEW SECTION
 ============================================================ */
 .research-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
   gap: 24px;
+}
+
+.research-card-main {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.research-card-main .research-actions {
+  margin-top: auto;
 }
 
 .research-card {

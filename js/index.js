@@ -878,6 +878,17 @@ const DEFAULT_RESEARCH = [
     tags: [ 'Modulo 10', 'Checksum', 'Interactive Lab', 'Python' ],
     url: '/code-view/luhn-algorithm/',
     doc: '/code-view/luhn-algorithm/doc.md'
+  },
+  {
+    id: 'w-v-a',
+    title: 'Wattage, Voltage & Amperage',
+    eyebrow: '02 · Electrical Fundamentals',
+    summary: 'How electrical pressure (Volts), current flow (Amps), and power (Watts) connect via P = V × I - with an interactive unit-prefix calculator, AC power factor mode, and step-by-step math.',
+    date: '2026-12',
+    icon: 'bolt',
+    tags: [ 'P = V × I', 'Metric Prefixes', 'Interactive Lab', 'AC / DC' ],
+    url: '/code-view/w-v-a/',
+    doc: '/code-view/w-v-a/doc.md'
   }
 ];
 
@@ -898,7 +909,7 @@ const renderResearchTopics = ( topics ) => {
       .join( '' );
 
     card.innerHTML = `
-      <div>
+      <div class="research-card-main">
         <div class="research-meta-row">
           <div class="project-icon-box">
             <span class="material-symbols-outlined">${ icon }</span>

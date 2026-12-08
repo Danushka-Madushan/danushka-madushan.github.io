@@ -1152,6 +1152,67 @@ DOC.MD MARKDOWN ARTICLE (Matches index.css markdown-render)
   margin: 28px 0;
 }
 
+.markdown-render blockquote {
+  border-left: 4px solid var(--md-primary);
+  background: var(--md-surface-container-low);
+  padding: 12px 18px;
+  margin: 18px 0;
+  border-radius: 0 var(--shape-sm) var(--shape-sm) 0;
+  color: var(--md-on-surface-variant);
+}
+
+.markdown-render .table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 20px 0;
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--shape-sm);
+}
+
+.markdown-render table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.markdown-render th,
+.markdown-render td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--md-outline-variant);
+  border-right: 1px solid var(--md-outline-variant);
+  text-align: left;
+  vertical-align: top;
+}
+
+.markdown-render th:last-child,
+.markdown-render td:last-child {
+  border-right: none;
+}
+
+.markdown-render tr:last-child td {
+  border-bottom: none;
+}
+
+.markdown-render th {
+  background: var(--md-surface-container);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.markdown-render tr:nth-child(even) {
+  background: var(--md-surface-container-low);
+}
+
+.markdown-render .katex-display {
+  margin: 18px 0;
+  padding: 14px 18px;
+  background: var(--md-surface-container-low);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--shape-md);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
 .copy-code-btn {
   position: absolute;
   top: 10px;
@@ -1178,6 +1239,202 @@ DOC.MD MARKDOWN ARTICLE (Matches index.css markdown-render)
 
 .copy-code-btn .material-symbols-outlined {
   font-size: 14px;
+}
+
+/* ============================================================
+W-V-A (WATTS, VOLTS, AMPS) INTERACTIVE CALCULATOR
+============================================================ */
+.wva-options-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.wva-pf-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: var(--shape-full);
+  background: var(--md-surface-container-low);
+  border: 1px solid var(--md-outline-variant);
+  font-size: 13px;
+  color: var(--md-on-surface-variant);
+}
+
+.wva-pf-input {
+  width: 68px;
+  height: 30px;
+  padding: 2px 8px;
+  border-radius: var(--shape-xs);
+  border: 1px solid var(--md-outline-variant);
+  background: var(--md-surface-container-lowest);
+  font-family: var(--f-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--md-on-surface);
+  text-align: center;
+}
+
+.wva-inputs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.wva-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wva-field-label {
+  font-family: var(--f-display);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--md-on-surface);
+}
+
+.wva-input-group {
+  display: flex;
+  align-items: stretch;
+  border: 2px solid var(--md-outline-variant);
+  border-radius: var(--shape-lg);
+  background: var(--md-surface);
+  overflow: hidden;
+  transition: border-color .16s var(--ease-standard), background-color .16s var(--ease-standard);
+}
+
+.wva-input-group:focus-within {
+  border-color: var(--md-primary);
+  background: var(--md-surface-container-lowest);
+}
+
+.wva-input-group.is-invalid {
+  border-color: var(--md-error);
+}
+
+.wva-num-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 50px;
+  padding: 10px 14px;
+  border: none;
+  background: transparent;
+  font-family: var(--f-mono);
+  font-size: max(1.0625rem, 1rem);
+  font-weight: 500;
+  color: var(--md-on-surface);
+  outline: none;
+}
+
+.wva-unit-select {
+  flex: 0 0 auto;
+  min-width: 82px;
+  padding: 0 12px;
+  border: none;
+  border-left: 1px solid var(--md-outline-variant);
+  background: var(--md-surface-container-low);
+  font-family: var(--f-mono);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--md-primary);
+  cursor: pointer;
+}
+
+.wva-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.wva-step-card {
+  background: var(--md-surface-container-low);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--shape-lg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wva-step-card.is-highlight {
+  background: #F4F8FF;
+  border-color: rgba(11, 87, 208, .32);
+}
+
+.wva-step-num {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--md-primary);
+}
+
+.wva-step-title {
+  font-family: var(--f-display);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--md-on-surface);
+}
+
+.wva-step-math {
+  font-family: var(--f-mono);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--md-on-surface-variant);
+  background: var(--md-surface-container-lowest);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--shape-sm);
+  padding: 10px 12px;
+  margin-top: auto;
+  word-break: break-word;
+}
+
+.wva-prefix-strip {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.wva-prefix-cell {
+  background: var(--md-surface);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--shape-md);
+  padding: 10px 8px;
+  text-align: center;
+  display: grid;
+  grid-template-rows: 16px 22px;
+  gap: 4px;
+  align-items: center;
+}
+
+.wva-prefix-cell.is-best {
+  background: var(--md-primary-container);
+  border-color: rgba(11, 87, 208, .35);
+}
+
+.wva-prefix-k {
+  font-size: 11px;
+  color: var(--md-on-surface-variant);
+  white-space: nowrap;
+}
+
+.wva-prefix-v {
+  font-family: var(--f-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--md-on-surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wva-prefix-cell.is-best .wva-prefix-v {
+  color: var(--md-on-primary-container);
 }
 
 /* ============================================================
@@ -1250,8 +1507,13 @@ RESPONSIVE
 ============================================================ */
 @media (max-width: 900px) {
   .facts-strip,
-  .use-cases-grid {
+  .use-cases-grid,
+  .wva-steps-grid {
     grid-template-columns: 1fr;
+  }
+
+  .wva-prefix-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .breadcrumb-pill {
@@ -1260,6 +1522,9 @@ RESPONSIVE
 }
 
 @media (max-width: 760px) {
+  .wva-inputs-grid {
+    grid-template-columns: 1fr;
+  }
   .container {
     padding: 0 20px;
   }

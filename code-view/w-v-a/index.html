@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#0B57D0" />
+  <title>Wattage, Voltage &amp; Amperage · Personal Research | Danushka Madushan</title>
+  <meta name="description"
+    content="Interactive Watts, Volts, and Amps calculator with metric prefixes (µ, m, k, M, G), AC power factor, step-by-step math, real-world use cases, and Markdown + LaTeX notes." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload"
+    href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,500..600&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap"
+    as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <link rel="preload"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=arrow_back,bolt,cancel,check,check_circle,close,content_copy,description,electrical_services,info,menu,power,smartphone,straighten,swap_horiz,tune&display=block"
+    as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript>
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,500..600&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=arrow_back,bolt,cancel,check,check_circle,close,content_copy,description,electrical_services,info,menu,power,smartphone,straighten,swap_horiz,tune&display=block" />
+  </noscript>
+
+  <link rel="stylesheet" href="/css/research.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ TOP APP BAR ============ -->
+  <header class="app-bar" id="appBar">
+    <div class="container">
+      <div class="brand-group">
+        <a class="brand state-layer" href="/index.html" aria-label="Return to Danushka Madushan portfolio">
+          <img class="brand-logo" src="/logo.svg" alt="" width="32" height="32" decoding="async" />
+          <span class="brand-name">Danushka Madushan</span>
+        </a>
+        <span class="breadcrumb-pill">code-view / w-v-a</span>
+      </div>
+
+      <nav class="nav" aria-label="Topic sections">
+        <a class="nav-link state-layer" href="#interactive-lab">Interactive Lab</a>
+        <a class="nav-link state-layer" href="#use-cases">Use Cases</a>
+        <a class="nav-link state-layer" href="#doc-notes">Notes (doc.md)</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-tonal state-layer" href="/index.html#research">
+          <span class="material-symbols-outlined">arrow_back</span> Portfolio
+        </a>
+        <div class="nav-mobile">
+          <button type="button" class="icon-btn state-layer" id="menuToggle" aria-label="Open topic menu"
+            aria-expanded="false" aria-controls="mobileMenu">
+            <span class="material-symbols-outlined" id="menuIcon">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a class="mobile-menu-link state-layer" href="#interactive-lab">Interactive Lab</a>
+        <a class="mobile-menu-link state-layer" href="#use-cases">Use Cases</a>
+        <a class="mobile-menu-link state-layer" href="#doc-notes">Notes (doc.md)</a>
+        <a class="mobile-menu-link state-layer" href="/index.html#research">Back to Portfolio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ TOPIC HERO ============ -->
+    <section class="topic-hero">
+      <div class="container">
+        <div class="eyebrow-badge">
+          <span class="material-symbols-outlined">bolt</span>
+          Personal Research · 02 · Electrical Fundamentals
+        </div>
+        <h1>Wattage, Voltage <span class="accent">&amp; Amperage</span></h1>
+        <p class="hero-lead">
+          Think of electricity like water flowing through a pipe: Voltage is the pressure pushing charges forward,
+          Amperage is the flow rate, and Wattage is the total work delivered per second (P = V × I).
+        </p>
+
+        <div class="facts-strip">
+          <div class="fact-pill">
+            <div class="fact-k">Voltage (V) · Volts</div>
+            <div class="fact-v">Water Pressure</div>
+          </div>
+          <div class="fact-pill">
+            <div class="fact-k">Amperage (I) · Amps</div>
+            <div class="fact-v">Flow Rate</div>
+          </div>
+          <div class="fact-pill">
+            <div class="fact-k">Wattage (P) · Watts</div>
+            <div class="fact-v">Power = V × I</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INTERACTIVE CALCULATOR ============ -->
+    <section id="interactive-lab" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">Interactive Playground</div>
+          <h2>Solve for <span class="accent">any third value</span></h2>
+          <p class="section-sub">
+            Pick what you want to calculate, enter any two values with their metric prefixes (µ, m, k, M, G), and see each base-unit conversion and formula step live.
+          </p>
+        </div>
+
+        <div class="lab-card">
+          <div class="lab-controls-top">
+            <div class="mode-tabs" role="tablist" aria-label="Target quantity to solve">
+              <button type="button" class="mode-tab" role="tab" id="tabWatts" aria-selected="true" data-target="watts">
+                <span class="material-symbols-outlined">bolt</span> Find Watts (P)
+              </button>
+              <button type="button" class="mode-tab" role="tab" id="tabAmps" aria-selected="false" data-target="amps">
+                <span class="material-symbols-outlined">swap_horiz</span> Find Amps (I)
+              </button>
+              <button type="button" class="mode-tab" role="tab" id="tabVolts" aria-selected="false" data-target="volts">
+                <span class="material-symbols-outlined">power</span> Find Volts (V)
+              </button>
+            </div>
+
+            <div class="wva-options-row">
+              <div class="mode-tabs" role="tablist" aria-label="Current type">
+                <button type="button" class="mode-tab" role="tab" id="tabDc" aria-selected="true" data-current="dc">
+                  DC / Resistive
+                </button>
+                <button type="button" class="mode-tab" role="tab" id="tabAc" aria-selected="false" data-current="ac">
+                  AC (with PF)
+                </button>
+              </div>
+              <div class="wva-pf-pill" id="pfControl" hidden>
+                <label for="pfInput">PF</label>
+                <input type="text" id="pfInput" class="wva-pf-input" value="0.85" inputmode="decimal"
+                  aria-label="Power factor between 0.01 and 1.0" />
+              </div>
+            </div>
+          </div>
+
+          <div class="wva-inputs-grid">
+            <div class="wva-field">
+              <label for="inputA" class="wva-field-label" id="labelA">Voltage (V)</label>
+              <div class="wva-input-group" id="groupA">
+                <input type="text" id="inputA" class="wva-num-input" value="5" inputmode="decimal" autocomplete="off" />
+                <select id="prefixA" class="wva-unit-select" aria-label="Voltage unit prefix">
+                  <option value="micro">µV</option>
+                  <option value="milli">mV</option>
+                  <option value="base" selected>V</option>
+                  <option value="kilo">kV</option>
+                  <option value="mega">MV</option>
+                  <option value="giga">GV</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="wva-field">
+              <label for="inputB" class="wva-field-label" id="labelB">Current (Amps, I)</label>
+              <div class="wva-input-group" id="groupB">
+                <input type="text" id="inputB" class="wva-num-input" value="2" inputmode="decimal" autocomplete="off" />
+                <select id="prefixB" class="wva-unit-select" aria-label="Current unit prefix">
+                  <option value="micro">µA</option>
+                  <option value="milli">mA</option>
+                  <option value="base" selected>A</option>
+                  <option value="kilo">kA</option>
+                  <option value="mega">MA</option>
+                  <option value="giga">GA</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="preset-row" id="presetRow">
+            <span class="preset-label">Try an example from doc.md:</span>
+            <button type="button" class="preset-chip"
+              data-target="watts" data-a="5" data-pa="base" data-b="2" data-pb="base" data-ac="false">
+              Charger: <code>5 V × 2 A</code>
+            </button>
+            <button type="button" class="preset-chip"
+              data-target="amps" data-a="1200" data-pa="base" data-b="230" data-pb="base" data-ac="false">
+              Heater: <code>1,200 W ÷ 230 V</code>
+            </button>
+            <button type="button" class="preset-chip"
+              data-target="volts" data-a="60" data-pa="base" data-b="5" data-pb="base" data-ac="false">
+              DC Motor: <code>60 W ÷ 5 A</code>
+            </button>
+            <button type="button" class="preset-chip"
+              data-target="amps" data-a="500" data-pa="milli" data-b="5" data-pb="base" data-ac="false">
+              Prefix Mix: <code>500 mW ÷ 5 V</code>
+            </button>
+            <button type="button" class="preset-chip"
+              data-target="watts" data-a="33" data-pa="kilo" data-b="200" data-pb="base" data-ac="false">
+              Grid: <code>33 kV × 200 A</code>
+            </button>
+            <button type="button" class="preset-chip"
+              data-target="watts" data-a="3" data-pa="base" data-b="250" data-pb="micro" data-ac="false">
+              Sensor: <code>3 V × 250 µA</code>
+            </button>
+            <button type="button" class="preset-chip" data-clear="true">
+              Clear
+            </button>
+          </div>
+
+          <!-- Status Banner -->
+          <div class="result-banner is-generate" id="resultBanner" role="status" aria-live="polite">
+            <div class="result-main">
+              <span class="material-symbols-outlined" id="resultIcon">check_circle</span>
+              <div>
+                <div class="result-title" id="resultTitle">Result: 10 W</div>
+                <div class="result-detail" id="resultDetail"></div>
+              </div>
+            </div>
+            <div class="generated-number-box" id="resultCopyBox">
+              <span id="resultCopyText">10 W</span>
+              <button type="button" class="btn btn-tonal state-layer" id="btnCopyResult"
+                style="height: 34px; padding: 0 12px; font-size: 12.5px;">
+                <span class="material-symbols-outlined">content_copy</span> Copy
+              </button>
+            </div>
+          </div>
+
+          <!-- Visual Step-by-Step Breakdown -->
+          <div class="visual-section" id="visualSection">
+            <div class="visual-head">
+              <h3>Step-by-step calculation</h3>
+              <div class="legend-row">
+                <span class="legend-item"><span class="legend-swatch keep"></span> Convert to Base Unit</span>
+                <span class="legend-item"><span class="legend-swatch doubled"></span> Highlighted Prefix</span>
+              </div>
+            </div>
+
+            <div class="wva-steps-grid" id="wvaStepsGrid"></div>
+
+            <div class="wva-prefix-strip" id="wvaPrefixStrip"></div>
+
+            <details class="step-details">
+              <summary>
+                <span class="material-symbols-outlined">straighten</span>
+                View full metric prefix conversion table
+              </summary>
+              <div class="table-scroll">
+                <table class="step-table">
+                  <caption>Same electrical magnitude expressed across SI metric prefixes</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Prefix</th>
+                      <th scope="col">Unit</th>
+                      <th scope="col">Power of 10</th>
+                      <th scope="col">Converted Value</th>
+                    </tr>
+                  </thead>
+                  <tbody id="scaleTableBody"></tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SIMPLE USE CASES ============ -->
+    <section id="use-cases" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">Real-World Intuition</div>
+          <h2>Where P = V × I shows up <span class="accent">every day</span></h2>
+          <p class="section-sub">
+            The same single triangle equation explains fast phone chargers, home circuit breakers, and high-voltage power lines.
+          </p>
+        </div>
+
+        <div class="use-cases-grid">
+          <article class="use-case-card">
+            <div class="use-case-icon"><span class="material-symbols-outlined">smartphone</span></div>
+            <h3>USB Chargers &amp; Fast Charging</h3>
+            <p>
+              Standard USB supplies <code>5 V × 2 A = 10 W</code>. Fast chargers raise voltage (e.g., <code>9 V</code> or <code>20 V</code> via USB-PD) so they deliver <code>20 W–65 W</code> without melting thin cables with huge currents.
+            </p>
+            <div class="use-case-example">Example: 20 V × 3.25 A = 65 W laptop charging</div>
+          </article>
+
+          <article class="use-case-card">
+            <div class="use-case-icon"><span class="material-symbols-outlined">electrical_services</span></div>
+            <h3>Household Appliances &amp; Breakers</h3>
+            <p>
+              Wall outlets supply roughly <code>230 V</code> (or <code>120 V</code> in North America). Dividing an appliance's Watt rating by wall Volts tells you how many Amps it pulls so you never overload a circuit breaker.
+            </p>
+            <div class="use-case-example">1,200 W heater ÷ 230 V ≈ 5.22 A on a 13 A/16 A line</div>
+          </article>
+
+          <article class="use-case-card">
+            <div class="use-case-icon"><span class="material-symbols-outlined">power</span></div>
+            <h3>High-Voltage Power Transmission</h3>
+            <p>
+              Power lines step voltage up to kilovolts (<code>kV</code>). Delivering <code>6.6 MW</code> at <code>33 kV</code> only needs <code>200 A</code> - keeping copper losses small compared to sending megawatts at low voltage.
+            </p>
+            <div class="use-case-example">33,000 V × 200 A = 6,600,000 W = 6.6 MW</div>
+          </article>
+
+          <article class="use-case-card is-warning">
+            <div class="use-case-icon"><span class="material-symbols-outlined">tune</span></div>
+            <h3>DC vs. AC Power Factor (PF)</h3>
+            <p>
+              Batteries and USB ports are DC (<code>P = V × I</code> directly). Mains AC appliances list RMS voltage/current and often have motors or power supplies with a power factor (typically <code>0.7–1.0</code>), meaning real power is <code>P = V × I × PF</code>.
+            </p>
+            <div class="use-case-example">Resistive heater: PF = 1 · Motor load: PF ≈ 0.85</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MARKDOWN NOTES (DOC.MD) ============ -->
+    <section id="doc-notes" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">Written Notes</div>
+          <h2>Detailed <span class="accent">reference guide</span></h2>
+          <p class="section-sub">
+            Rendered directly from <code>code-view/w-v-a/doc.md</code> with formatted Markdown tables and KaTeX math notation.
+          </p>
+        </div>
+
+        <div class="doc-shell">
+          <div class="doc-topbar">
+            <span class="doc-source-badge">
+              <span class="material-symbols-outlined" style="font-size: 16px;">description</span>
+              code-view/w-v-a/doc.md
+            </span>
+            <a class="btn btn-outlined state-layer" href="./doc.md" target="_blank" rel="noopener"
+              style="height: 34px; padding: 0 14px; font-size: 12.5px;">
+              View Raw Markdown
+            </a>
+          </div>
+          <article class="markdown-render" id="docContent">
+            Loading documentation…
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-row">
+        <span>Danushka Madushan · Personal Research (Code View)</span>
+        <div class="footer-links">
+          <a href="/index.html">Portfolio</a>
+          <a href="/index.html#research">All Topics</a>
+          <a href="#interactive-lab">Playground</a>
+          <a href="#doc-notes">doc.md</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="snackbar" id="snackbar" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="/code-view/w-v-a/main.js"></script>
+</body>
+
+</html>
