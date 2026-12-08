@@ -23,6 +23,27 @@ window.addEventListener( 'scroll', () => {
 }, { passive: true } );
 requestAnimationFrame( updateAppBar );
 
+// Mobile menu toggle
+const menuToggle = document.getElementById( 'menuToggle' );
+const menuIcon = document.getElementById( 'menuIcon' );
+const mobileMenu = document.getElementById( 'mobileMenu' );
+if ( menuToggle && mobileMenu && menuIcon ) {
+  const closeMenu = () => {
+    mobileMenu.classList.remove( 'open' );
+    menuToggle.setAttribute( 'aria-expanded', 'false' );
+    menuIcon.textContent = 'menu';
+  };
+  menuToggle.addEventListener( 'click', () => {
+    const open = mobileMenu.classList.toggle( 'open' );
+    menuToggle.setAttribute( 'aria-expanded', String( open ) );
+    menuIcon.textContent = open ? 'close' : 'menu';
+  } );
+  mobileMenu.querySelectorAll( 'a' ).forEach( a => a.addEventListener( 'click', closeMenu ) );
+  document.addEventListener( 'click', ( e ) => {
+    if ( !mobileMenu.contains( e.target ) && !menuToggle.contains( e.target ) ) closeMenu();
+  } );
+}
+
 // Snackbar helper
 const snackbarEl = document.getElementById( 'snackbar' );
 let snackbarTimer = null;
@@ -138,7 +159,7 @@ const renderAnalysis = () => {
 
     const posEl = document.createElement( 'span' );
     posEl.className = 'tile-offset';
-    posEl.textContent = st.isCheckSlot ? 'pos 0 · Check' : `pos ${ st.offsetFromRight }`;
+    posEl.textContent = `pos ${ st.offsetFromRight }`;
 
     const digitEl = document.createElement( 'span' );
     digitEl.className = 'tile-digit';
@@ -147,7 +168,7 @@ const renderAnalysis = () => {
     const opEl = document.createElement( 'span' );
     opEl.className = 'tile-op';
     if ( st.isCheckSlot ) {
-      opEl.textContent = res.mode === 'generate' ? 'Generated' : 'Keep ×1';
+      opEl.textContent = res.mode === 'generate' ? 'Check' : 'CHK · ×1';
     } else if ( st.isDoubled ) {
       opEl.textContent = st.doubledRaw >= 10
         ? `×2=${ st.doubledRaw }→${ st.contrib }`

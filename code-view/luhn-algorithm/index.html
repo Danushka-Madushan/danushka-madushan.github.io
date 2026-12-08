@@ -17,13 +17,13 @@
     href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,500..600&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap"
     as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload"
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=arrow_back,calculate,cancel,check,check_circle,content_copy,credit_card,description,health_and_safety,info,smartphone,table_chart,verified,warning&display=block"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=arrow_back,calculate,cancel,check,check_circle,close,content_copy,credit_card,description,health_and_safety,info,menu,smartphone,table_chart,verified,warning&display=block"
     as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript>
     <link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,500..600&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" />
     <link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=arrow_back,calculate,cancel,check,check_circle,content_copy,credit_card,description,health_and_safety,info,smartphone,table_chart,verified,warning&display=block" />
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=arrow_back,calculate,cancel,check,check_circle,close,content_copy,credit_card,description,health_and_safety,info,menu,smartphone,table_chart,verified,warning&display=block" />
   </noscript>
 
   <link rel="stylesheet" href="/css/research.css" />
@@ -36,7 +36,7 @@
   <header class="app-bar" id="appBar">
     <div class="container">
       <div class="brand-group">
-        <a class="brand" href="/index.html" aria-label="Return to Danushka Madushan portfolio">
+        <a class="brand state-layer" href="/index.html" aria-label="Return to Danushka Madushan portfolio">
           <img class="brand-logo" src="/logo.svg" alt="" width="32" height="32" decoding="async" />
           <span class="brand-name">Danushka Madushan</span>
         </a>
@@ -44,14 +44,29 @@
       </div>
 
       <nav class="nav" aria-label="Topic sections">
-        <a class="nav-link" href="#interactive-lab">Interactive Lab</a>
-        <a class="nav-link" href="#use-cases">Use Cases</a>
-        <a class="nav-link" href="#doc-notes">Notes (doc.md)</a>
+        <a class="nav-link state-layer" href="#interactive-lab">Interactive Lab</a>
+        <a class="nav-link state-layer" href="#use-cases">Use Cases</a>
+        <a class="nav-link state-layer" href="#doc-notes">Notes (doc.md)</a>
       </nav>
 
-      <a class="btn btn-tonal" href="/index.html#research">
-        <span class="material-symbols-outlined">arrow_back</span> Portfolio
-      </a>
+      <div class="nav-actions">
+        <a class="btn btn-tonal state-layer" href="/index.html#research">
+          <span class="material-symbols-outlined">arrow_back</span> Portfolio
+        </a>
+        <div class="nav-mobile">
+          <button type="button" class="icon-btn state-layer" id="menuToggle" aria-label="Open topic menu"
+            aria-expanded="false" aria-controls="mobileMenu">
+            <span class="material-symbols-outlined" id="menuIcon">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a class="mobile-menu-link state-layer" href="#interactive-lab">Interactive Lab</a>
+        <a class="mobile-menu-link state-layer" href="#use-cases">Use Cases</a>
+        <a class="mobile-menu-link state-layer" href="#doc-notes">Notes (doc.md)</a>
+        <a class="mobile-menu-link state-layer" href="/index.html#research">Back to Portfolio</a>
+      </div>
     </div>
   </header>
 
@@ -173,7 +188,7 @@
             <div class="visual-head">
               <h3>Step-by-step digit breakdown (scanned right to left)</h3>
               <div class="legend-row">
-                <span class="legend-item"><span class="legend-swatch check"></span> Position 0 (Check digit)</span>
+                <span class="legend-item"><span class="legend-swatch check"></span> pos 0 (Check digit)</span>
                 <span class="legend-item"><span class="legend-swatch keep"></span> Even offset (Keep ×1)</span>
                 <span class="legend-item"><span class="legend-swatch doubled"></span> Odd offset (Double ×2)</span>
               </div>

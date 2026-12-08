@@ -1574,7 +1574,7 @@ RESPONSIVE
   background: var(--md-primary-container);
   color: var(--md-on-primary-container);
   border-color: transparent;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .filter-chip .chip-count {
@@ -1651,7 +1651,7 @@ RESPONSIVE
 .project-badge.featured {
   background: var(--md-primary-container);
   color: var(--md-on-primary-container);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .project-badge.stars {
@@ -1668,7 +1668,7 @@ RESPONSIVE
 .project-title {
   font-family: var(--f-display);
   font-size: 18.5px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--md-on-surface);
   line-height: 1.3;
   margin-bottom: 8px;
@@ -1779,7 +1779,7 @@ dialog::backdrop {
 .dialog-title {
   font-family: var(--f-display);
   font-size: 18px;
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1839,7 +1839,7 @@ dialog::backdrop {
   margin-top: 28px;
   margin-bottom: 12px;
   line-height: 1.25;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .markdown-render h1 {
@@ -1980,7 +1980,7 @@ dialog::backdrop {
 
 .markdown-render th {
   background: var(--md-surface-container);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .markdown-render tr:nth-child(even) {
@@ -2175,6 +2175,7 @@ PERSONAL RESEARCH / CODE VIEW SECTION
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  cursor: pointer;
   contain: layout style paint;
   transition: box-shadow .22s var(--ease-standard), transform .22s var(--ease-standard), border-color .22s var(--ease-standard);
 }
@@ -2204,7 +2205,7 @@ PERSONAL RESEARCH / CODE VIEW SECTION
 .research-title {
   font-family: var(--f-display);
   font-size: 20px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--md-on-surface);
   line-height: 1.3;
   margin-bottom: 10px;
@@ -2213,21 +2214,101 @@ PERSONAL RESEARCH / CODE VIEW SECTION
 .research-desc {
   font-size: 14.5px;
   color: var(--md-on-surface-variant);
-  line-height: 1.55;
-  margin-bottom: 20px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.research-preview {
+  display: none;
+  background: var(--md-surface-container-low);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--shape-lg);
+  padding: 18px 20px;
+}
+
+.research-preview-label {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--md-on-surface-variant);
+  margin-bottom: 12px;
+}
+
+.research-mini-digits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.research-mini-digit {
+  min-width: 28px;
+  height: 32px;
+  padding: 0 6px;
+  border-radius: var(--shape-xs);
+  border: 1px solid var(--md-outline-variant);
+  background: var(--md-surface-container-lowest);
+  font-family: var(--f-mono);
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--md-on-surface);
+}
+
+.research-mini-digit.is-doubled {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  border-color: rgba(11, 87, 208, .28);
+}
+
+.research-mini-digit.is-check {
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
+  border-color: rgba(110, 86, 117, .32);
+}
+
+.research-preview-eq {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  color: var(--md-on-surface-variant);
+}
+
+.research-preview-eq strong {
+  color: var(--md-primary);
+  font-weight: 500;
+}
+
+@media (min-width: 820px) {
+  .research-card:only-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, .9fr);
+    gap: 28px;
+    align-items: center;
+    padding: 30px;
+  }
+
+  .research-card:only-child .research-preview {
+    display: block;
+  }
 }
 
 .research-actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
   padding-top: 16px;
   border-top: 1px solid var(--md-surface-container-high);
-  margin-top: 18px;
+  margin-top: 16px;
 }
 
 .research-actions .btn {
   height: 38px;
-  padding: 0 16px;
+  padding: 0 18px;
   font-size: 13px;
 }

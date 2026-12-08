@@ -912,14 +912,36 @@ const renderResearchTopics = ( topics ) => {
         <h3 class="research-title">${ topic.title }</h3>
         <p class="research-desc">${ topic.summary || '' }</p>
         <div class="project-tags">${ tagsHtml }</div>
+        <div class="research-actions">
+          <a class="btn btn-filled state-layer" href="${ topicUrl }">
+            <span class="material-symbols-outlined">terminal</span> Open Topic
+          </a>
+          ${ topic.doc ? `<a class="btn btn-outlined state-layer" href="${ topic.doc }" target="_blank" rel="noopener">doc.md <span class="material-symbols-outlined">arrow_outward</span></a>` : '' }
+        </div>
       </div>
-      <div class="research-actions">
-        <a class="btn btn-filled state-layer" href="${ topicUrl }">
-          <span class="material-symbols-outlined">terminal</span> Open Topic
-        </a>
-        ${ topic.doc ? `<a class="btn btn-outlined state-layer" href="${ topic.doc }" target="_blank" rel="noopener">doc.md <span class="material-symbols-outlined">arrow_outward</span></a>` : '' }
+      <div class="research-preview" aria-hidden="true">
+        <div class="research-preview-label">Live Example · 79927398713</div>
+        <div class="research-mini-digits">
+          <span class="research-mini-digit">7</span>
+          <span class="research-mini-digit is-doubled">9</span>
+          <span class="research-mini-digit">9</span>
+          <span class="research-mini-digit is-doubled">2</span>
+          <span class="research-mini-digit">7</span>
+          <span class="research-mini-digit is-doubled">3</span>
+          <span class="research-mini-digit">9</span>
+          <span class="research-mini-digit is-doubled">8</span>
+          <span class="research-mini-digit">7</span>
+          <span class="research-mini-digit is-doubled">1</span>
+          <span class="research-mini-digit is-check">3</span>
+        </div>
+        <div class="research-preview-eq">42 (kept) + 28 (×2) = <strong>70 mod 10 == 0</strong></div>
       </div>
     `;
+
+    card.addEventListener( 'click', ( e ) => {
+      if ( e.target.closest( 'a' ) || e.target.closest( 'button' ) ) return;
+      window.location.href = topicUrl;
+    } );
     grid.appendChild( card );
   } );
 };
