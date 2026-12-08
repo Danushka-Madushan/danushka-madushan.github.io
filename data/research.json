@@ -1,0 +1,16 @@
+{
+  "version": "1.0",
+  "topics": [
+    {
+      "id": "luhn-algorithm",
+      "title": "Luhn Algorithm (Mod 10)",
+      "eyebrow": "01 · Checksum & Verification",
+      "summary": "How payment card numbers, phone IMEIs, and ID numbers catch accidental digit typos - featuring an interactive step-by-step checker, check-digit generator, use cases, and annotated Python notes.",
+      "date": "2026-12",
+      "icon": "calculate",
+      "tags": ["Modulo 10", "Checksum", "Interactive Lab", "Python"],
+      "url": "/code-view/luhn-algorithm/",
+      "doc": "/code-view/luhn-algorithm/doc.md"
+    }
+  ]
+}

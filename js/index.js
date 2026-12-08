@@ -1,5 +1,6 @@
-// Start projects metadata fetch immediately rather than waiting for DOM/observer wiring
+// Start catalog metadata fetches immediately rather than waiting for DOM/observer wiring
 const projectsFetchPromise = fetch( 'data/projects.json' ).catch( () => null );
+const researchFetchPromise = fetch( 'data/research.json' ).catch( () => null );
 
 // App bar elevation, FAB visibility & top scrollspy reset (rAF-coalesced)
 const appBar = document.getElementById( 'appBar' );
@@ -866,4 +867,78 @@ const initProjects = async () => {
   renderProjects();
 };
 
+const DEFAULT_RESEARCH = [
+  {
+    id: 'luhn-algorithm',
+    title: 'Luhn Algorithm (Mod 10)',
+    eyebrow: '01 · Checksum & Verification',
+    summary: 'How payment card numbers, phone IMEIs, and ID numbers catch accidental digit typos - featuring an interactive step-by-step checker, check-digit generator, use cases, and annotated Python notes.',
+    date: '2026-12',
+    icon: 'calculate',
+    tags: [ 'Modulo 10', 'Checksum', 'Interactive Lab', 'Python' ],
+    url: '/code-view/luhn-algorithm/',
+    doc: '/code-view/luhn-algorithm/doc.md'
+  }
+];
+
+const renderResearchTopics = ( topics ) => {
+  const grid = document.getElementById( 'researchGrid' );
+  if ( !grid ) return;
+
+  grid.innerHTML = '';
+  topics.forEach( ( topic ) => {
+    const card = document.createElement( 'article' );
+    card.className = 'research-card rv in';
+
+    const icon = topic.icon || 'science';
+    const topicUrl = topic.url || `/code-view/${ topic.id }/`;
+    const tagsHtml = ( topic.tags || [] )
+      .slice( 0, 4 )
+      .map( t => `<span class="project-tag">${ t }</span>` )
+      .join( '' );
+
+    card.innerHTML = `
+      <div>
+        <div class="research-meta-row">
+          <div class="project-icon-box">
+            <span class="material-symbols-outlined">${ icon }</span>
+          </div>
+          <div class="project-badges">
+            <span class="project-badge featured">Interactive</span>
+            <span class="project-badge">${ topic.date || '2026' }</span>
+          </div>
+        </div>
+        <div class="research-eyebrow">${ topic.eyebrow || 'Code View' }</div>
+        <h3 class="research-title">${ topic.title }</h3>
+        <p class="research-desc">${ topic.summary || '' }</p>
+        <div class="project-tags">${ tagsHtml }</div>
+      </div>
+      <div class="research-actions">
+        <a class="btn btn-filled state-layer" href="${ topicUrl }">
+          <span class="material-symbols-outlined">terminal</span> Open Topic
+        </a>
+        ${ topic.doc ? `<a class="btn btn-outlined state-layer" href="${ topic.doc }" target="_blank" rel="noopener">doc.md <span class="material-symbols-outlined">arrow_outward</span></a>` : '' }
+      </div>
+    `;
+    grid.appendChild( card );
+  } );
+};
+
+const initResearch = async () => {
+  let topics = DEFAULT_RESEARCH;
+  try {
+    const res = await researchFetchPromise;
+    if ( res && res.ok ) {
+      const data = await res.json();
+      if ( Array.isArray( data.topics ) && data.topics.length > 0 ) {
+        topics = data.topics;
+      }
+    }
+  } catch ( err ) {
+    // Fallback to DEFAULT_RESEARCH offline
+  }
+  renderResearchTopics( topics );
+};
+
 initProjects();
+initResearch();

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#0B57D0" />
+  <title>Luhn Algorithm (Mod 10) · Personal Research | Danushka Madushan</title>
+  <meta name="description"
+    content="Interactive Luhn algorithm (Modulo 10) checker and check-digit generator with step-by-step calculation, real-world use cases, and annotated Python notes." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload"
+    href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,500..600&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap"
+    as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <link rel="preload"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=arrow_back,calculate,cancel,check,check_circle,content_copy,credit_card,description,health_and_safety,info,smartphone,table_chart,verified,warning&display=block"
+    as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript>
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,500..600&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=arrow_back,calculate,cancel,check,check_circle,content_copy,credit_card,description,health_and_safety,info,smartphone,table_chart,verified,warning&display=block" />
+  </noscript>
+
+  <link rel="stylesheet" href="/css/research.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ TOP APP BAR ============ -->
+  <header class="app-bar" id="appBar">
+    <div class="container">
+      <div class="brand-group">
+        <a class="brand" href="/index.html" aria-label="Return to Danushka Madushan portfolio">
+          <img class="brand-logo" src="/logo.svg" alt="" width="32" height="32" decoding="async" />
+          <span class="brand-name">Danushka Madushan</span>
+        </a>
+        <span class="breadcrumb-pill">code-view / luhn-algorithm</span>
+      </div>
+
+      <nav class="nav" aria-label="Topic sections">
+        <a class="nav-link" href="#interactive-lab">Interactive Lab</a>
+        <a class="nav-link" href="#use-cases">Use Cases</a>
+        <a class="nav-link" href="#doc-notes">Notes (doc.md)</a>
+      </nav>
+
+      <a class="btn btn-tonal" href="/index.html#research">
+        <span class="material-symbols-outlined">arrow_back</span> Portfolio
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ TOPIC HERO ============ -->
+    <section class="topic-hero">
+      <div class="container">
+        <div class="eyebrow-badge">
+          <span class="material-symbols-outlined">calculate</span>
+          Personal Research · 01 · Checksum Algorithms
+        </div>
+        <h1>The Luhn Algorithm <span class="accent">(Mod 10)</span></h1>
+        <p class="hero-lead">
+          A quick math formula used in payment cards, phone IMEIs, and government IDs to catch accidental
+          typing mistakes instantly - before a number is ever sent to a server.
+        </p>
+
+        <div class="facts-strip">
+          <div class="fact-pill">
+            <div class="fact-k">Created By</div>
+            <div class="fact-v">Hans Peter Luhn (1954)</div>
+          </div>
+          <div class="fact-pill">
+            <div class="fact-k">Core Purpose</div>
+            <div class="fact-v">Catches typos &amp; digit swaps</div>
+          </div>
+          <div class="fact-pill">
+            <div class="fact-k">Complexity</div>
+            <div class="fact-v">O(n) time · O(1) memory</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INTERACTIVE CHECKER & CHECK DIGIT GENERATOR ============ -->
+    <section id="interactive-lab" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">Interactive Playground</div>
+          <h2>Try it <span class="accent">step by step</span></h2>
+          <p class="section-sub">
+            Switch between validating a complete number or generating the missing check digit. Watch each digit's right-to-left math update live.
+          </p>
+        </div>
+
+        <div class="lab-card">
+          <div class="lab-controls-top">
+            <div class="mode-tabs" role="tablist" aria-label="Luhn calculator mode">
+              <button type="button" class="mode-tab" role="tab" id="tabVerify" aria-selected="true" data-mode="verify">
+                <span class="material-symbols-outlined">verified</span> Verify Number
+              </button>
+              <button type="button" class="mode-tab" role="tab" id="tabGenerate" aria-selected="false" data-mode="generate">
+                <span class="material-symbols-outlined">calculate</span> Find Check Digit
+              </button>
+            </div>
+          </div>
+
+          <div class="input-field-group">
+            <div class="input-label-row">
+              <label for="luhnInput" id="luhnInputLabel">Enter a full number to check</label>
+              <span class="input-hint" id="luhnInputHint">Spaces or dashes are ignored automatically (digits 0–9).</span>
+            </div>
+            <div class="lab-input-row">
+              <input
+                type="text"
+                id="luhnInput"
+                class="lab-input"
+                value="79927398713"
+                inputmode="numeric"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                aria-describedby="luhnInputHint luhnInputError"
+              />
+            </div>
+            <p class="input-hint" id="luhnInputError" style="color: var(--md-error); display: none;"></p>
+          </div>
+
+          <div class="preset-row" id="presetRow">
+            <span class="preset-label">Try an example:</span>
+            <button type="button" class="preset-chip" data-mode="verify" data-value="79927398713">
+              <code>79927398713</code> (doc.md valid)
+            </button>
+            <button type="button" class="preset-chip" data-mode="verify" data-value="79927398723">
+              <code>79927398723</code> (1-digit typo)
+            </button>
+            <button type="button" class="preset-chip" data-mode="verify" data-value="4532 0151 1283 0366">
+              <code>4532 0151 1283 0366</code> (Sample card)
+            </button>
+            <button type="button" class="preset-chip" data-mode="generate" data-value="7992739871">
+              Find check digit for <code>7992739871</code>
+            </button>
+            <button type="button" class="preset-chip" data-value="">
+              Clear
+            </button>
+          </div>
+
+          <!-- Status Banner (live updates for screen readers too) -->
+          <div class="result-banner is-valid" id="resultBanner" role="status" aria-live="polite">
+            <div class="result-main">
+              <span class="material-symbols-outlined" id="resultIcon">check_circle</span>
+              <div>
+                <div class="result-title" id="resultTitle">Valid Luhn Checksum</div>
+                <div class="result-detail" id="resultDetail"></div>
+              </div>
+            </div>
+            <div class="generated-number-box" id="generatedBox" hidden>
+              <span id="generatedPayloadText"></span>
+              <span class="check-digit-highlight" id="generatedCheckDigit" title="Calculated check digit"></span>
+              <button type="button" class="btn btn-tonal" id="btnCopyGenerated" style="height: 34px; padding: 0 12px; font-size: 12.5px;">
+                <span class="material-symbols-outlined">content_copy</span> Copy
+              </button>
+            </div>
+          </div>
+
+          <!-- Visual Digit-by-Digit Tiles -->
+          <div class="visual-section" id="visualSection">
+            <div class="visual-head">
+              <h3>Step-by-step digit breakdown (scanned right to left)</h3>
+              <div class="legend-row">
+                <span class="legend-item"><span class="legend-swatch check"></span> Position 0 (Check digit)</span>
+                <span class="legend-item"><span class="legend-swatch keep"></span> Even offset (Keep ×1)</span>
+                <span class="legend-item"><span class="legend-swatch doubled"></span> Odd offset (Double ×2)</span>
+              </div>
+            </div>
+
+            <div class="digit-flow" id="digitFlow"></div>
+
+            <div class="equation-box" id="equationBox"></div>
+
+            <details class="step-details">
+              <summary>
+                <span class="material-symbols-outlined">table_chart</span>
+                View step-by-step calculation table
+              </summary>
+              <div class="table-scroll">
+                <table class="step-table">
+                  <caption>Right-to-left Luhn calculation per digit</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Left Index</th>
+                      <th scope="col">Offset from Right</th>
+                      <th scope="col">Digit</th>
+                      <th scope="col">Rule</th>
+                      <th scope="col">Calculation</th>
+                      <th scope="col">Value Added</th>
+                    </tr>
+                  </thead>
+                  <tbody id="stepTableBody"></tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SIMPLE USE CASES ============ -->
+    <section id="use-cases" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">Why It Matters</div>
+          <h2>Where Luhn is used <span class="accent">every day</span></h2>
+          <p class="section-sub">
+            Luhn checks take less than a millisecond and run right in your browser or mobile app before hitting any database.
+          </p>
+        </div>
+
+        <div class="use-cases-grid">
+          <article class="use-case-card">
+            <div class="use-case-icon"><span class="material-symbols-outlined">credit_card</span></div>
+            <h3>Credit &amp; Debit Cards</h3>
+            <p>
+              Major card networks (Visa, Mastercard, American Express) include a Luhn check digit as the very last number. Online checkouts catch mistyped digits immediately without sending a failing API request.
+            </p>
+            <div class="use-case-example">Example: 4532 0151 1283 036[6] -> valid format</div>
+          </article>
+
+          <article class="use-case-card">
+            <div class="use-case-icon"><span class="material-symbols-outlined">smartphone</span></div>
+            <h3>Mobile Phone IMEI Numbers</h3>
+            <p>
+              Every mobile phone has a unique 15-digit IMEI hardware identifier. The 15th digit is a Luhn check digit calculated from the first 14 digits so telecom systems can spot transcription mistakes.
+            </p>
+            <div class="use-case-example">Example: 14-digit hardware ID + [1 check digit] = 15 digits</div>
+          </article>
+
+          <article class="use-case-card">
+            <div class="use-case-icon"><span class="material-symbols-outlined">health_and_safety</span></div>
+            <h3>National &amp; Healthcare IDs</h3>
+            <p>
+              Identifiers such as Canadian Social Insurance Numbers (SIN) and U.S. Healthcare National Provider Identifiers (NPI) use Mod 10 so forms fail fast on accidental keystrokes.
+            </p>
+            <div class="use-case-example">Format check offline in O(n) time before backend lookup</div>
+          </article>
+
+          <article class="use-case-card is-warning">
+            <div class="use-case-icon"><span class="material-symbols-outlined">warning</span></div>
+            <h3>What Luhn Does NOT Check</h3>
+            <p>
+              Luhn is an <strong>error detector, not security</strong>. Anyone can compute a valid checksum, it does not verify funds or active accounts, and swapping <code>09</code> with <code>90</code> (or <code>22</code> with <code>55</code>) passes because their doubled sums happen to match.
+            </p>
+            <div class="use-case-example">Known blind spot: adjacent 09 &lt;-&gt; 90 yields identical sum 9</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MARKDOWN NOTES (DOC.MD) ============ -->
+    <section id="doc-notes" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">Written Notes</div>
+          <h2>Detailed <span class="accent">algorithm guide</span></h2>
+          <p class="section-sub">
+            Rendered directly from the topic's <code>doc.md</code> file, including the full Python reference implementation and line-by-line walkthrough.
+          </p>
+        </div>
+
+        <div class="doc-shell">
+          <div class="doc-topbar">
+            <span class="doc-source-badge">
+              <span class="material-symbols-outlined" style="font-size: 16px;">description</span>
+              code-view/luhn-algorithm/doc.md
+            </span>
+            <a class="btn btn-outlined" href="./doc.md" target="_blank" rel="noopener" style="height: 34px; padding: 0 14px; font-size: 12.5px;">
+              View Raw Markdown
+            </a>
+          </div>
+          <article class="markdown-render" id="docContent">
+            Loading documentation…
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-row">
+        <span>Danushka Madushan · Personal Research (Code View)</span>
+        <div class="footer-links">
+          <a href="/index.html">Portfolio</a>
+          <a href="/index.html#research">All Topics</a>
+          <a href="#interactive-lab">Playground</a>
+          <a href="#doc-notes">doc.md</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="snackbar" id="snackbar" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="/code-view/luhn-algorithm/main.js"></script>
+</body>
+
+</html>

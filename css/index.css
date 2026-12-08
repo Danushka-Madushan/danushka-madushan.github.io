@@ -415,6 +415,7 @@ SECTION SHELL
 #projects,
 #skills,
 #focus,
+#research,
 #contact {
   content-visibility: auto;
   contain-intrinsic-block-size: auto 680px;
@@ -2155,4 +2156,78 @@ dialog::backdrop {
 .snackbar .material-symbols-outlined {
   font-size: 18px;
   color: #A8C7FA;
+}
+
+/* ============================================================
+PERSONAL RESEARCH / CODE VIEW SECTION
+============================================================ */
+.research-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 24px;
+}
+
+.research-card {
+  background: var(--md-surface-container-lowest);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--shape-xl);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  contain: layout style paint;
+  transition: box-shadow .22s var(--ease-standard), transform .22s var(--ease-standard), border-color .22s var(--ease-standard);
+}
+
+.research-card:hover {
+  box-shadow: var(--elev-2);
+  transform: translateY(-3px);
+  border-color: var(--md-primary);
+}
+
+.research-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.research-eyebrow {
+  font-family: var(--f-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--md-primary);
+  margin-bottom: 6px;
+}
+
+.research-title {
+  font-family: var(--f-display);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--md-on-surface);
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+
+.research-desc {
+  font-size: 14.5px;
+  color: var(--md-on-surface-variant);
+  line-height: 1.55;
+  margin-bottom: 20px;
+}
+
+.research-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--md-surface-container-high);
+  margin-top: 18px;
+}
+
+.research-actions .btn {
+  height: 38px;
+  padding: 0 16px;
+  font-size: 13px;
 }
