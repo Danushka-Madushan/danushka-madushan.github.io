@@ -441,6 +441,10 @@ h2 .accent {
   gap: 16px;
 }
 
+.facts-strip.resistor-facts-strip {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .fact-pill {
   background: var(--md-surface-container-lowest);
   border: 1px solid var(--md-outline-variant);
@@ -534,6 +538,8 @@ INTERACTIVE LUHN PLAYGROUND
 
 .mode-tabs {
   display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   padding: 4px;
   border-radius: var(--shape-full);
   background: var(--md-surface-container);
@@ -595,6 +601,57 @@ INTERACTIVE LUHN PLAYGROUND
   color: var(--md-on-surface-variant);
 }
 
+.resistor-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--band-cols, 4), minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.resistor-band-control {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.resistor-band-label {
+  color: var(--md-on-surface-variant);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.resistor-select-wrap {
+  display: flex;
+  min-width: 0;
+  height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border: 1.5px solid var(--md-outline-variant);
+  border-radius: var(--shape-md);
+  background: var(--md-surface);
+  transition: border-color .16s var(--ease-standard), box-shadow .16s var(--ease-standard);
+}
+
+.resistor-select-wrap:focus-within {
+  border-color: var(--md-primary);
+  box-shadow: 0 0 0 3px rgba(11, 87, 208, .14);
+}
+
+.resistor-band-select {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--md-on-surface);
+  font-family: var(--f-body);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
 .lab-input-row {
   display: flex;
   flex-wrap: wrap;
@@ -604,6 +661,8 @@ INTERACTIVE LUHN PLAYGROUND
 
 .lab-input {
   flex: 1 1 280px;
+  min-width: 0;
+  width: 100%;
   min-height: 52px;
   padding: 12px 18px;
   font-family: var(--f-mono);
@@ -827,6 +886,13 @@ INTERACTIVE LUHN PLAYGROUND
   text-align: center;
 }
 
+.current-limit-band-unavailable {
+  align-self: center;
+  color: var(--md-on-surface-variant);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
 .digit-tile.is-doubled {
   border-color: rgba(11, 87, 208, .42);
   background: #F4F8FF;
@@ -1031,6 +1097,75 @@ USE CASES CARDS
   font-size: 14.5px;
   color: var(--md-on-surface-variant);
   line-height: 1.6;
+}
+
+/* ============================================================
+RECOMMENDED ANDROID APP
+============================================================ */
+.recommended-app-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: clamp(22px, 4vw, 34px);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--shape-xl);
+  background: var(--md-surface-container-lowest);
+}
+
+.recommended-app-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.recommended-app-icon {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  place-items: center;
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--shape-lg);
+  background: var(--md-surface-container-low);
+}
+
+.google-play-mark {
+  display: block;
+  width: 30px;
+  height: 30px;
+}
+
+.recommended-app-heading-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.recommended-app-heading-copy .section-eyebrow {
+  margin: 0;
+}
+
+.recommended-app-card h2 {
+  font-family: var(--f-display);
+  color: var(--md-on-surface);
+  font-size: clamp(23px, 3vw, 31px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.recommended-app-card p {
+  max-width: 760px;
+  color: var(--md-on-surface-variant);
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.recommended-app-link {
+  min-height: 40px;
 }
 
 .use-case-example {
@@ -1453,6 +1588,346 @@ W-V-A (WATTS, VOLTS, AMPS) INTERACTIVE CALCULATOR
 }
 
 /* ============================================================
+RESISTOR COLOR CODE PLAYGROUND
+============================================================ */
+.resistor-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 26px 20px 22px;
+  margin-bottom: 22px;
+  border-radius: var(--shape-lg);
+  background: var(--md-surface-container-low);
+  border: 1px solid var(--md-outline-variant);
+}
+
+.resistor-diagram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 520px;
+}
+
+.resistor-lead {
+  flex: 1 1 64px;
+  height: 8px;
+  background: linear-gradient(180deg, #D5DAE0 0%, #9AA0A6 50%, #7B8086 100%);
+  border-radius: 4px;
+}
+
+.resistor-lead.left {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.resistor-lead.right {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.resistor-body {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  min-width: 240px;
+  width: 310px;
+  height: 74px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #F3DFC1 0%, #E7C89E 65%, #D3AE7C 100%);
+  border: 1.5px solid #B99262;
+  box-shadow: inset 0 4px 10px rgba(255, 255, 255, 0.45), 0 4px 12px rgba(25, 28, 32, 0.08);
+  overflow: hidden;
+  transition: background .2s var(--ease-standard), border-color .2s var(--ease-standard);
+}
+
+.resistor-body.is-precision {
+  background: linear-gradient(180deg, #A8D4F5 0%, #6FB5EA 65%, #4A95D1 100%);
+  border-color: #2B73AF;
+}
+
+.resistor-cap {
+  width: 24px;
+  flex-shrink: 0;
+}
+
+.resistor-bands-track {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 14px;
+  flex: 1;
+  padding: 0 8px;
+}
+
+.resistor-band {
+  width: 18px;
+  border: none;
+  border-left: 1px solid transparent;
+  border-right: 1px solid transparent;
+  padding: 0;
+  appearance: none;
+  cursor: pointer;
+  position: relative;
+  transition: transform .15s var(--ease-standard), filter .15s var(--ease-standard);
+}
+
+.resistor-band:hover {
+  filter: brightness(1.08);
+  transform: scaleX(1.08);
+}
+
+.resistor-band:focus-visible {
+  outline: 2.5px solid var(--md-primary);
+  outline-offset: 2px;
+  z-index: 2;
+}
+
+.resistor-band.has-gap-before {
+  margin-left: 20px;
+}
+
+.resistor-direction-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--md-on-surface-variant);
+}
+
+.resistor-swatch-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  flex-shrink: 0;
+}
+
+.resistor-table-color {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+/* ============================================================
+CURRENT-LIMITING RESISTOR FINDER
+============================================================ */
+.current-limit-card {
+  margin-top: 28px;
+}
+
+.current-limit-head {
+  margin-bottom: 22px;
+}
+
+.current-limit-inputs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.current-limit-inputs .lab-input {
+  width: 100%;
+  min-width: 0;
+  flex: none;
+  letter-spacing: normal;
+}
+
+.current-limit-formula {
+  margin-top: 16px;
+  color: var(--md-on-surface-variant);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.current-limit-formula code {
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: var(--md-surface-container);
+  color: var(--md-on-surface);
+  font-family: var(--f-mono);
+  font-size: 12px;
+}
+
+.current-limit-error {
+  margin-top: 18px;
+  padding: 12px 14px;
+  border: 1px solid rgba(179, 38, 30, .28);
+  border-radius: var(--shape-md);
+  background: var(--md-error-container);
+  color: var(--md-on-error-container);
+  font-size: 13.5px;
+}
+
+.current-limit-error[hidden],
+.current-limit-result[hidden],
+.current-limit-resistor-preview[hidden] {
+  display: none;
+}
+
+.current-limit-result {
+  margin-top: 22px;
+  padding: 22px;
+  border: 1px solid rgba(20, 108, 46, .25);
+  border-radius: var(--shape-lg);
+  background: var(--md-success-container);
+  color: var(--md-on-success-container);
+}
+
+.current-limit-result-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.current-limit-kicker {
+  display: block;
+  color: var(--md-on-surface-variant);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.current-limit-resistance {
+  margin-top: 4px;
+  color: var(--md-on-surface);
+  font-family: var(--f-display);
+  font-size: clamp(25px, 4vw, 34px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.current-limit-summary {
+  margin-top: 5px;
+  color: var(--md-on-surface-variant);
+  font-size: 13px;
+}
+
+.current-limit-rating {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 145px;
+  padding: 12px 15px;
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--shape-md);
+  background: var(--md-surface-container-lowest);
+  color: var(--md-on-surface);
+}
+
+.current-limit-rating strong {
+  font-family: var(--f-mono);
+  font-size: 19px;
+}
+
+.current-limit-rating > span:last-child {
+  color: var(--md-on-surface-variant);
+  font-size: 11.5px;
+}
+
+.current-limit-result-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: 18px;
+}
+
+.current-limit-result-layout.is-no-preview {
+  grid-template-columns: 1fr;
+}
+
+.current-limit-resistor-preview {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 22px 14px;
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--shape-md);
+  background: var(--md-surface-container-lowest);
+}
+
+.current-limit-diagram {
+  max-width: 390px;
+}
+
+.current-limit-resistor-body {
+  width: 252px;
+  min-width: 220px;
+  height: 60px;
+}
+
+.current-limit-resistor-body .resistor-cap {
+  width: 18px;
+}
+
+.current-limit-diagram .resistor-bands-track {
+  gap: 10px;
+}
+
+.current-limit-diagram .resistor-band {
+  width: 15px;
+}
+
+.current-limit-band-label {
+  color: var(--md-on-surface);
+  font-family: var(--f-mono);
+  font-size: 12.5px;
+  text-align: center;
+}
+
+.current-limit-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.current-limit-stat {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding: 13px;
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--shape-md);
+  background: var(--md-surface-container-lowest);
+}
+
+.current-limit-stat > span {
+  color: var(--md-on-surface-variant);
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.current-limit-stat strong {
+  color: var(--md-on-surface);
+  font-family: var(--f-mono);
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.current-limit-stat small {
+  color: var(--md-on-surface-variant);
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.current-limit-safety-note {
+  margin-top: 16px;
+  color: var(--md-on-surface-variant);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ============================================================
 FOOTER & SNACKBAR
 ============================================================ */
 footer {
@@ -1550,6 +2025,14 @@ RESPONSIVE
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
+  .current-limit-inputs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .resistor-controls-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .breadcrumb-pill {
     display: none;
   }
@@ -1558,6 +2041,52 @@ RESPONSIVE
 @media (max-width: 760px) {
   .wva-inputs-grid {
     grid-template-columns: 1fr;
+  }
+
+  .resistor-controls-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .current-limit-inputs,
+  .current-limit-result-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .resistor-body {
+    width: min(256px, calc(100% - 28px));
+    min-width: 0;
+    height: 64px;
+  }
+
+  .resistor-bands-track {
+    gap: 10px;
+  }
+
+  .resistor-band {
+    width: 14px;
+  }
+
+  .resistor-band.has-gap-before {
+    margin-left: 14px;
+  }
+
+  .current-limit-resistor-body {
+    width: min(236px, calc(100% - 28px));
+    min-width: 0;
+  }
+
+  .resistor-band-select,
+  .wva-pf-input,
+  .current-limit-input {
+    font-size: max(1rem, 16px);
+  }
+
+  .wva-unit-select {
+    width: 74px;
+    min-width: 74px;
+    padding: 0 24px 0 8px;
+    background-position: right 7px center;
+    font-size: max(1rem, 16px);
   }
   .container {
     padding: 0 20px;
@@ -1590,8 +2119,102 @@ RESPONSIVE
     display: none;
   }
 
+  .recommended-app-card {
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .recommended-app-heading {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .recommended-app-icon {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+  }
+
+  .recommended-app-heading-copy .section-eyebrow {
+    font-size: 10.5px;
+    letter-spacing: .08em;
+  }
+
+  .recommended-app-card h2 {
+    font-size: clamp(22px, 6vw, 28px);
+    overflow-wrap: anywhere;
+  }
+
+  .recommended-app-link {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .facts-strip.resistor-facts-strip {
+    grid-template-columns: 1fr;
+  }
+
   .digit-flow {
     grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
     padding: 12px;
+  }
+
+  .current-limit-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .current-limit-result {
+    padding: 16px;
+  }
+
+  .mode-tabs {
+    width: 100%;
+    border-radius: var(--shape-lg);
+  }
+
+  .mode-tab {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 0 12px;
+  }
+
+  .wva-prefix-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .result-banner {
+    padding: 14px 16px;
+  }
+
+  .generated-number-box {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .resistor-stage {
+    padding: 18px 12px 14px;
+  }
+
+  .resistor-lead {
+    flex: 1 1 14px;
+    min-width: 10px;
+  }
+
+  .resistor-cap {
+    width: 16px;
+  }
+
+  .resistor-bands-track {
+    gap: 8px;
+    padding: 0 4px;
+  }
+
+  .resistor-band {
+    width: 13px;
+  }
+
+  .resistor-band.has-gap-before {
+    margin-left: 12px;
   }
 }

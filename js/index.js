@@ -672,6 +672,17 @@ const DEFAULT_RESEARCH = [
     tags: [ 'P = V × I', 'Metric Prefixes', 'Interactive Lab', 'AC / DC' ],
     url: '/code-view/w-v-a/',
     doc: '/code-view/w-v-a/doc.md'
+  },
+  {
+    id: 'resistors',
+    title: 'Resistor Color Codes',
+    eyebrow: '03 · Electronic Components',
+    summary: 'Decode 3, 4, 5, and 6-band axial resistors with a live color-band diagram, the Sri Lankan Sinhala mnemonic (0–9), tolerance bounds, and temperature coefficient drift.',
+    date: '2026-12',
+    icon: 'memory',
+    tags: [ '3–6 Bands', 'Color Code', 'Interactive Lab', 'Electronics' ],
+    url: '/code-view/resistors/',
+    doc: '/code-view/resistors/doc.md'
   }
 ];
 

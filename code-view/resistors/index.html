@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#0B57D0" />
+  <title>Resistor Color Codes · Personal Research | Danushka Madushan</title>
+  <meta name="description"
+    content="Explore 3, 4, 5, and 6-band resistor color codes, calculate resistance from a target current, and find a suitable standard resistor value." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload"
+    href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,500..600&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap"
+    as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <link rel="preload"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=arrow_back,cancel,check,check_circle,close,content_copy,description,info,lightbulb,memory,menu,palette,sensors,tune,warning&display=block"
+    as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript>
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,500..600&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=arrow_back,cancel,check,check_circle,close,content_copy,description,info,lightbulb,memory,menu,palette,sensors,tune,warning&display=block" />
+  </noscript>
+
+  <link rel="stylesheet" href="/css/research.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ TOP APP BAR ============ -->
+  <header class="app-bar" id="appBar">
+    <div class="container">
+      <div class="brand-group">
+        <a class="brand state-layer" href="/index.html" aria-label="Return to Danushka Madushan portfolio">
+          <img class="brand-logo" src="/logo.svg" alt="" width="32" height="32" decoding="async" />
+          <span class="brand-name">Danushka Madushan</span>
+        </a>
+        <span class="breadcrumb-pill">code-view / resistors</span>
+      </div>
+
+      <nav class="nav" aria-label="Topic sections">
+        <a class="nav-link state-layer" href="#interactive-lab">Interactive Lab</a>
+        <a class="nav-link state-layer" href="#use-cases">Use Cases</a>
+        <a class="nav-link state-layer" href="#recommended-app">App</a>
+        <a class="nav-link state-layer" href="#doc-notes">Notes (doc.md)</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-tonal state-layer" href="/index.html#research">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span> Portfolio
+        </a>
+        <div class="nav-mobile">
+          <button type="button" class="icon-btn state-layer" id="menuToggle" aria-label="Open topic menu"
+            aria-expanded="false" aria-controls="mobileMenu">
+            <span class="material-symbols-outlined" id="menuIcon" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a class="mobile-menu-link state-layer" href="#interactive-lab">Interactive Lab</a>
+        <a class="mobile-menu-link state-layer" href="#use-cases">Use Cases</a>
+        <a class="mobile-menu-link state-layer" href="#recommended-app">App</a>
+        <a class="mobile-menu-link state-layer" href="#doc-notes">Notes (doc.md)</a>
+        <a class="mobile-menu-link state-layer" href="/index.html#research">Back to Portfolio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ TOPIC HERO ============ -->
+    <section class="topic-hero">
+      <div class="container">
+        <div class="eyebrow-badge">
+          <span class="material-symbols-outlined" aria-hidden="true">memory</span>
+          Personal Research · 03 · Electronic Components
+        </div>
+        <h1>Resistor Color <span class="accent">Codes</span></h1>
+        <p class="hero-lead">
+          Colored rings around an axial resistor encode its resistance in ohms, tolerance window, and thermal stability.
+          Explore the band layouts, then calculate a suitable resistor for a target current.
+        </p>
+
+        <div class="facts-strip resistor-facts-strip">
+          <div class="fact-pill">
+            <div class="fact-k">Band Formats</div>
+            <div class="fact-v">3, 4, 5 &amp; 6 Bands</div>
+          </div>
+          <div class="fact-pill">
+            <div class="fact-k">Core Formula</div>
+            <div class="fact-v">Digits × 10ⁿ ± Tol%</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ INTERACTIVE RESISTOR DECODER ============ -->
+    <section id="interactive-lab" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">Interactive Playground</div>
+          <h2>Explore <span class="accent">resistor color codes</span></h2>
+          <p class="section-sub">
+            Switch between 3, 4, 5, and 6-band layouts to see how the color rings represent resistance, tolerance, and
+            temperature drift.
+          </p>
+        </div>
+
+        <div class="lab-card">
+          <div class="lab-controls-top">
+            <div class="mode-tabs" role="group" aria-label="Resistor band count">
+              <button type="button" class="mode-tab" id="tab3Band" aria-pressed="false" data-bands="3">
+                3-Band
+              </button>
+              <button type="button" class="mode-tab" id="tab4Band" aria-pressed="true" data-bands="4">
+                4-Band (Standard)
+              </button>
+              <button type="button" class="mode-tab" id="tab5Band" aria-pressed="false" data-bands="5">
+                5-Band (Precision)
+              </button>
+              <button type="button" class="mode-tab" id="tab6Band" aria-pressed="false" data-bands="6">
+                6-Band (+ TCR)
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Visual Axial Resistor -->
+          <div class="resistor-stage">
+            <div class="resistor-diagram" id="resistorDiagram" role="group"
+              aria-label="Resistor color bands. Select a band to focus its color selector.">
+              <div class="resistor-lead left" aria-hidden="true"></div>
+              <div class="resistor-body" id="resistorBody">
+                <div class="resistor-cap left" aria-hidden="true"></div>
+                <div class="resistor-bands-track" id="resistorBandsTrack"></div>
+                <div class="resistor-cap right" aria-hidden="true"></div>
+              </div>
+              <div class="resistor-lead right" aria-hidden="true"></div>
+            </div>
+            <div class="resistor-direction-hint">
+              <span>Read left to right</span>
+              <span aria-hidden="true">→</span>
+              <span>Tolerance / end band on right</span>
+            </div>
+          </div>
+
+          <!-- Select each band's color -->
+          <div class="resistor-controls-grid" id="bandControlsGrid"></div>
+
+          <!-- Status Banner -->
+          <div class="result-banner is-valid" id="resultBanner">
+            <div class="result-main" role="status" aria-live="polite" aria-atomic="true">
+              <span class="material-symbols-outlined" id="resultIcon" aria-hidden="true">check_circle</span>
+              <div>
+                <div class="result-title" id="resultTitle">47 kΩ ±5%</div>
+                <div class="result-detail" id="resultDetail"></div>
+              </div>
+            </div>
+            <div class="generated-number-box" id="resultCopyBox">
+              <span id="resultCopyText">47 kΩ ±5%</span>
+              <button type="button" class="btn btn-tonal btn-compact state-layer" id="btnCopyResult">
+                <span class="material-symbols-outlined" aria-hidden="true">content_copy</span> Copy
+              </button>
+            </div>
+          </div>
+
+          <!-- Visual Step-by-Step Breakdown -->
+          <div class="visual-section" id="visualSection">
+            <div class="visual-head">
+              <h3>Step-by-step calculation</h3>
+              <div class="legend-row">
+                <span class="legend-item"><span class="legend-swatch keep" aria-hidden="true"></span> Digits &amp;
+                  Tolerance</span>
+                <span class="legend-item"><span class="legend-swatch doubled" aria-hidden="true"></span>
+                  Multiplier</span>
+              </div>
+            </div>
+
+            <div class="wva-steps-grid" id="resistorStepsGrid"></div>
+
+            <details class="step-details">
+              <summary>
+                <span class="material-symbols-outlined" aria-hidden="true">palette</span>
+                View Sinhala mnemonic &amp; full color code table (0–9)
+              </summary>
+              <div class="table-scroll">
+                <table class="step-table">
+                  <caption>Sri Lankan memory trick ("කඳු රට තැඹිලි කඩන කොට නින්ද අපට සුවයි") &amp; EIA color values
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Color</th>
+                      <th scope="col">Digit</th>
+                      <th scope="col">Sinhala Cue</th>
+                      <th scope="col">Multiplier</th>
+                      <th scope="col">Tolerance</th>
+                      <th scope="col">TCR (ppm/K)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="colorReferenceBody"></tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="lab-card current-limit-card">
+          <div class="section-head current-limit-head">
+            <div class="section-eyebrow">Current-Limit Resistor Finder</div>
+            <h2 id="currentLimitHeading">Find the right <span class="accent">resistor value</span></h2>
+            <p class="section-sub">
+              Enter the supply voltage, the voltage used by the load (such as an LED), and the current you want. The
+              calculator will recommend a standard resistor and show its color bands.
+            </p>
+          </div>
+
+          <div class="current-limit-inputs">
+            <div class="input-field-group">
+              <div class="input-label-row">
+                <label for="sourceVoltageInput">Supply voltage</label>
+                <span class="input-hint">Volts (V)</span>
+              </div>
+              <input class="lab-input" id="sourceVoltageInput" type="number" min="0.001" step="any" value="5"
+                inputmode="decimal" />
+            </div>
+
+            <div class="input-field-group">
+              <div class="input-label-row">
+                <label for="loadVoltageInput">Load voltage drop</label>
+                <span class="input-hint">Volts (V)</span>
+              </div>
+              <input class="lab-input" id="loadVoltageInput" type="number" min="0" step="any" value="2"
+                inputmode="decimal" aria-describedby="loadVoltageHint" />
+              <span class="input-hint" id="loadVoltageHint">For an LED, enter its forward voltage. Use 0 V when there is
+                no separate load drop.</span>
+            </div>
+
+            <div class="input-field-group">
+              <div class="input-label-row">
+                <label for="targetCurrentInput">Desired current</label>
+                <span class="input-hint">Milliamps (mA)</span>
+              </div>
+              <input class="lab-input" id="targetCurrentInput" type="number" min="0.001" step="any" value="10"
+                inputmode="decimal" />
+            </div>
+          </div>
+
+          <p class="current-limit-formula">
+            Formula: <code>R = (Supply voltage − Load voltage) ÷ Desired current</code>. The recommendation rounds up to
+            an E24 value and includes a 5% tolerance margin.
+          </p>
+
+          <p class="current-limit-error" id="currentLimitError" role="alert" hidden></p>
+
+          <div class="current-limit-result" id="currentLimitResult" aria-live="polite" hidden>
+            <div class="current-limit-result-heading">
+              <div>
+                <span class="current-limit-kicker">Recommended resistor</span>
+                <div class="current-limit-resistance" id="recommendedResistance">330 Ω</div>
+                <p class="current-limit-summary" id="recommendedSummary">E24 standard value · ±5% tolerance</p>
+              </div>
+              <div class="current-limit-rating">
+                <span class="current-limit-kicker">Suggested power rating</span>
+                <strong id="recommendedPowerRating">0.125 W</strong>
+                <span>Choose this rating or higher.</span>
+              </div>
+            </div>
+
+            <div class="current-limit-result-layout">
+              <div class="current-limit-resistor-preview" id="recommendedResistorPreview">
+                <div class="resistor-diagram current-limit-diagram" id="recommendedResistorDiagram" role="img"
+                  aria-label="Recommended resistor color bands: Orange, Orange, Brown, Gold">
+                  <div class="resistor-lead left" aria-hidden="true"></div>
+                  <div class="resistor-body current-limit-resistor-body">
+                    <div class="resistor-cap left" aria-hidden="true"></div>
+                    <div class="resistor-bands-track" id="recommendedResistorBands"></div>
+                    <div class="resistor-cap right" aria-hidden="true"></div>
+                  </div>
+                  <div class="resistor-lead right" aria-hidden="true"></div>
+                </div>
+                <p class="current-limit-band-label" id="recommendedBandLabel">Orange · Orange · Brown · Gold</p>
+              </div>
+
+              <p class="current-limit-band-unavailable" id="recommendedBandUnavailable" hidden>
+                This resistance is outside the four-band color-code range shown in the reference table.
+              </p>
+
+              <div class="current-limit-stats">
+                <div class="current-limit-stat">
+                  <span>Minimum calculated resistance</span>
+                  <strong id="minimumResistanceValue">300 Ω</strong>
+                </div>
+                <div class="current-limit-stat">
+                  <span>Expected current (nominal)</span>
+                  <strong id="nominalCurrentValue">9.09 mA</strong>
+                </div>
+                <div class="current-limit-stat">
+                  <span>Maximum current (−5% tolerance)</span>
+                  <strong id="worstCaseCurrentValue">9.57 mA</strong>
+                </div>
+                <div class="current-limit-stat">
+                  <span>Resistor power dissipation</span>
+                  <strong id="powerDissipationValue">27.3 mW</strong>
+                  <small id="worstCasePowerValue">28.7 mW at −5% tolerance</small>
+                </div>
+              </div>
+            </div>
+
+            <p class="current-limit-safety-note">
+              The power rating includes a 2× margin over the calculated worst-case dissipation. This estimate accounts
+              for resistor tolerance, but not supply-voltage variation or changes in the load's forward voltage. Check
+              the component datasheet and allow for ventilation and temperature in high-power circuits.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SIMPLE USE CASES ============ -->
+    <section id="use-cases" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">Real-World Intuition</div>
+          <h2>Where resistors show up <span class="accent">in circuits</span></h2>
+          <p class="section-sub">
+            From protecting LEDs on a breadboard to stabilizing analog sensor readings, choosing the right band count
+            and tolerance keeps circuits reliable.
+          </p>
+        </div>
+
+        <div class="use-cases-grid">
+          <article class="use-case-card">
+            <div class="use-case-icon"><span class="material-symbols-outlined" aria-hidden="true">lightbulb</span></div>
+            <h3>LED Current Limiting</h3>
+            <p>
+              An LED connected directly to a <code>5 V</code> supply will burn out almost instantly. A
+              <code>330 Ω</code> resistor (Orange–Orange–Brown–Gold) limits current safely to around <code>10 mA</code>.
+            </p>
+            <div class="use-case-example">Example: (5 V − 2 V) ÷ 330 Ω ≈ 9.1 mA</div>
+          </article>
+
+          <article class="use-case-card">
+            <div class="use-case-icon"><span class="material-symbols-outlined" aria-hidden="true">tune</span></div>
+            <h3>Pull-Up &amp; Pull-Down Pins</h3>
+            <p>
+              Microcontroller input pins float unpredictably when a button is open. A <code>10 kΩ</code> resistor
+              (Brown–Black–Orange–Gold) gently anchors the pin to <code>VCC</code> or <code>GND</code>.
+            </p>
+            <div class="use-case-example">Example: 10 kΩ keeps idle draw under 0.5 mA at 5 V</div>
+          </article>
+
+          <article class="use-case-card">
+            <div class="use-case-icon"><span class="material-symbols-outlined" aria-hidden="true">sensors</span></div>
+            <h3>Precision Voltage Dividers</h3>
+            <p>
+              ADC inputs and op-amp feedback networks often use <code>5-band</code> (<code>±1%</code>) or
+              <code>6-band</code> resistors so sensor scaling stays accurate even as components warm up.
+            </p>
+            <div class="use-case-example">Example: 6-band 330 Ω (50 ppm/K) drifts only 0.33 Ω over +20 °C</div>
+          </article>
+
+          <article class="use-case-card is-warning">
+            <div class="use-case-icon"><span class="material-symbols-outlined" aria-hidden="true">warning</span></div>
+            <h3>Reading Direction &amp; Meter Check</h3>
+            <p>
+              Always place the <strong>Gold</strong>, <strong>Silver</strong>, or wider-spaced tolerance ring on the
+              right before reading. When paint is faded (brown vs. red vs. orange), confirm with a multimeter in
+              <code>Ω</code> mode.
+            </p>
+            <div class="use-case-example">Tip: Gold/Silver never appears in the 1st digit slot</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RECOMMENDED ANDROID APP ============ -->
+    <section id="recommended-app" class="section">
+      <div class="container">
+        <article class="recommended-app-card">
+          <div class="recommended-app-heading">
+            <div class="recommended-app-icon" aria-hidden="true">
+              <svg class="google-play-mark" aria-hidden="true" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                <path fill="none" d="M0,0h40v40H0V0z"></path>
+                <g>
+                  <path
+                    d="M19.7,19.2L4.3,35.3c0,0,0,0,0,0c0.5,1.7,2.1,3,4,3c0.8,0,1.5-0.2,2.1-0.6l0,0l17.4-9.9L19.7,19.2z"
+                    fill="#EA4335"></path>
+                  <path
+                    d="M35.3,16.4L35.3,16.4l-7.5-4.3l-8.4,7.4l8.5,8.3l7.5-4.2c1.3-0.7,2.2-2.1,2.2-3.6C37.5,18.5,36.6,17.1,35.3,16.4z"
+                    fill="#FBBC04"></path>
+                  <path d="M4.3,4.7C4.2,5,4.2,5.4,4.2,5.8v28.5c0,0.4,0,0.7,0.1,1.1l16-15.7L4.3,4.7z" fill="#4285F4">
+                  </path>
+                  <path d="M19.8,20l8-7.9L10.5,2.3C9.9,1.9,9.1,1.7,8.3,1.7c-1.9,0-3.6,1.3-4,3c0,0,0,0,0,0L19.8,20z"
+                    fill="#34A853"></path>
+                </g>
+              </svg>
+            </div>
+            <div class="recommended-app-heading-copy">
+              <div class="section-eyebrow">Android App · Google Play</div>
+              <h2>Want a <span class="accent">handy resistor app?</span></h2>
+            </div>
+          </div>
+          <p>
+            I recommend <strong>Resistor Color Code Calculator</strong> by Brandon Cano. It is useful when you want more
+            than color-band decoding, with support for 3–6-band resistors, SMD resistor codes, and series and parallel
+            resistance calculations.
+          </p>
+          <a class="btn btn-tonal state-layer recommended-app-link"
+            href="https://play.google.com/store/apps/details?id=com.brandoncano.resistancecalculator" target="_blank"
+            rel="noopener noreferrer">
+            View on Google Play
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ MARKDOWN NOTES (DOC.MD) ============ -->
+    <section id="doc-notes" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">Written Notes</div>
+          <h2>Detailed <span class="accent">reference guide</span></h2>
+          <p class="section-sub">
+            Rendered directly from <code>code-view/resistors/doc.md</code> with formatted Markdown tables and KaTeX math
+            notation.
+          </p>
+        </div>
+
+        <div class="doc-shell">
+          <div class="doc-topbar">
+            <span class="doc-source-badge">
+              <span class="material-symbols-outlined" aria-hidden="true">description</span>
+              code-view/resistors/doc.md
+            </span>
+            <a class="btn btn-outlined btn-compact state-layer" href="./doc.md" target="_blank"
+              rel="noopener noreferrer">
+              View Raw Markdown
+            </a>
+          </div>
+          <article class="markdown-render" id="docContent">
+            Loading documentation…
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-row">
+        <span>Danushka Madushan · Personal Research (Code View)</span>
+        <div class="footer-links">
+          <a href="/index.html">Portfolio</a>
+          <a href="/index.html#research">All Topics</a>
+          <a href="#interactive-lab">Playground</a>
+          <a href="#doc-notes">doc.md</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="snackbar" id="snackbar" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="/code-view/resistors/main.js"></script>
+</body>
+
+</html>

@@ -90,6 +90,21 @@ img, svg {
   border-radius: var(--radius-sm);
 }
 
+[hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 .container {
   width: 100%;
   max-width: 1240px;
@@ -248,7 +263,7 @@ img, svg {
   border: 1px solid var(--border-color);
   background: var(--bg-surface);
   font-family: var(--f-body);
-  font-size: 15px;
+  font-size: max(1rem, 15px);
   color: var(--text-main);
   box-shadow: var(--shadow-sm);
   transition: all .2s var(--ease-standard);
@@ -670,5 +685,12 @@ footer {
   }
   .filter-pill {
     flex-shrink: 0;
+  }
+  .card-actions {
+    flex-wrap: wrap;
+  }
+  .footer-right {
+    flex-wrap: wrap;
+    gap: 14px;
   }
 }

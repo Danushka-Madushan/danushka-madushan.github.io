@@ -18,6 +18,7 @@ Use this document when building or changing any page so every surface feels like
 | `index.html` | `css/index.css` | Portfolio home (hero, about, skills, focus, projects, research, contact) | M3 (canonical) |
 | `code-view/luhn-algorithm/index.html` | `css/research.css` | Research topic with interactive lab | M3 (canonical) |
 | `code-view/w-v-a/index.html` | `css/research.css` | Research topic with interactive lab | M3 (canonical) |
+| `code-view/resistors/index.html` | `css/research.css` | Research topic with interactive lab & current-limit calculator | M3 (canonical) |
 | `idea.html` | `css/idea.css` | IdeaVault app (drawer + editor) | M3, slightly different neutrals |
 | `certifications.html` | `css/certifications.css` | Certification hub (search + cards) | Separate "Fluent/slate" tokens |
 
@@ -351,20 +352,26 @@ Sticky top bar, centered hero, search box plus pill filters, and a card grid wit
 
 ---
 
-## 9. Responsive behavior
+## 9. Responsive behavior & mobile guide
 
-Mobile-first adjustments are applied with max-width queries.
+Desktop-first adjustments are applied with `max-width` media queries so every page—especially `code-view/*` interactive labs—scales cleanly down to `320px` without horizontal page overflow.
+
+### 9.1 Breakpoints
 
 | Breakpoint | Behavior |
 |---|---|
-| ≤980px (home) / ≤900px (topic pages) | Hero collapses to one column with the graphic first (max 480px); info/focus/contact grids drop to two columns |
-| ≤760px | Container padding 20px; nav links hide and the hamburger appears; section padding 64px; skills and contact grids stack; project grid becomes one column; dialog nearly full-screen; code status pill hidden |
-| ≤540px | Remaining multi-column grids become one column; brand name hidden; smaller eyebrow text |
+| `<= 980px` (home) / `<= 900px` (topic pages) | Home hero collapses to one column with the graphic first (max `480px`); info/focus/contact grids drop to two columns. Topic `.facts-strip`, `.use-cases-grid`, and `.wva-steps-grid` collapse to 1 column; `.wva-prefix-strip` drops to 3 columns; `.resistor-controls-grid` and `.current-limit-inputs` drop to 2 columns; `.breadcrumb-pill` hides. |
+| `<= 760px` | Container side padding becomes `20px`; `.nav` links hide and `.nav-mobile` hamburger appears; section padding becomes `64px 0`; `.lab-card` and `.doc-shell` padding drops to `20px`; `.wva-inputs-grid`, `.resistor-controls-grid`, `.current-limit-inputs`, and `.current-limit-result-layout` stack to 1 column; axial resistor bodies shrink proportionally (`min(256px, calc(100% - 28px))`); dialogs become `100vw - 20px`. |
+| `<= 540px` | `.brand-name` hides (logo remains); `.mode-tabs` expand to `100%` width with `--shape-lg` radius and wrapping `.mode-tab` buttons; `.wva-prefix-strip` drops to 2 columns; `.result-banner` tightens padding and `.generated-number-box` spans `100%` with wrapped copy actions; `.resistor-stage` tightens padding and band spacing for `320px–360px` viewports; `.recommended-app-link` spans `100%`. |
 
-Rules:
-- Never let the page scroll horizontally. Wide content (tables, code, equations) scrolls inside its own container.
-- Touch targets are at least 34px tall in dense areas and 40px for primary actions.
-- Keep the 16px minimum font size on text inputs to prevent mobile zoom (inputs use `max(1.0625rem, 1rem)`).
+### 9.2 Mobile responsive rules (especially `code-view`)
+
+1. **Zero horizontal page scroll:** Never let `body` or `main` scroll horizontally. Wide content—Markdown tables (`.table-wrap`), step tables (`.table-scroll`), KaTeX display blocks (`.katex-display`), and code blocks (`pre`)—must scroll inside their own container (`overflow-x: auto`).
+2. **Fluid inputs & diagrams:** Flex/grid children that hold inputs or SVG/CSS diagrams (`.lab-input`, `.wva-num-input`, `.resistor-body`, `.current-limit-resistor-body`) must set `min-width: 0` and cap width with `min(..., calc(100% - ...))` so they never push past `320px` containers.
+3. **Wrapping segmented controls:** `.mode-tabs` uses `flex-wrap: wrap; max-width: 100%;` so 3- and 4-option groups never clip or force horizontal overflow on narrow phones.
+4. **Prevent iOS auto-zoom:** Every text/number `<input>` and `<select>` on mobile (`<= 760px`) must compute to at least `16px` (`font-size: max(1rem, 16px)`).
+5. **Touch targets:** Interactive controls are at least `34px` tall in dense chip rows (`.preset-chip`, `.btn-compact`) and `40px–44px` for primary buttons, icon buttons, and form inputs.
+6. **Accessible mobile navigation:** When `.mobile-menu` is closed, keep it `visibility: hidden` so closed links are excluded from keyboard focus and screen readers; toggle `aria-expanded` and `aria-label` on `#menuToggle`, and dismiss on `Escape` while returning focus to `#menuToggle`.
 
 ---
 
@@ -383,7 +390,7 @@ Durations:
 
 Hover lift is `translateY(-3px)` with `--elev-2`. Keep cards from shifting layout (`transform` only).
 
-Reduced motion: `index.css` and `idea.css` collapse animation, transition, and smooth-scroll durations under `prefers-reduced-motion: reduce`. **New and existing pages must include that block** (currently missing in `research.css` and `certifications.css`; see section 13).
+Reduced motion: `index.css`, `research.css`, `certifications.css`, and `idea.css` collapse animation, transition, and smooth-scroll durations under `prefers-reduced-motion: reduce`. **Any new page must include that block.**
 
 ---
 
@@ -442,11 +449,11 @@ These are real differences between stylesheets today. None have been changed by 
 | Buttons | `.btn-filled/-tonal/-outlined`, 40px | Certifications uses `.btn-primary/-secondary`; `idea.css` adds `.btn-primary`, `.btn-ghost`, `.btn-danger`, `.btn-outlined-blue` |
 | App bar | Translucent surface + blur, no border, elevation on scroll | Certifications: sticky white bar with bottom border; IdeaVault: solid bar with bottom border |
 | Container width | 1180px (home), 1120px (topics) | Certifications 1240px |
-| Reduced motion | Block present in `index.css`, `idea.css` | Missing in `research.css`, `certifications.css` |
+| Reduced motion | Block present in `index.css`, `research.css`, `certifications.css`, `idea.css` | Unified across all pages |
 | Fallback font faces | Defined in `index.css`, `research.css` | Missing in `idea.css`, `certifications.css` |
-| `[hidden]` rule | `display: none !important` in `research.css` | Not defined elsewhere |
+| `[hidden]` rule | `display: none !important` in `index.css`, `research.css`, `certifications.css` | Missing in `idea.css` |
 | Semantic tokens | success/error in `research.css` | Not in `index.css` |
-| Inline styles | — | A few remain in topic pages (small button sizing, icon size) and should become classes |
+| Inline styles | - | A few remain in topic pages (small button sizing, icon size) and should become classes |
 
 ### 13.3 Recommended order of unification
 
