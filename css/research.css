@@ -103,8 +103,19 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--md-primary);
+  outline: 2px solid var(--md-primary);
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 .material-symbols-outlined {
@@ -297,15 +308,18 @@ TOP APP BAR (Matches base index.html)
   display: flex;
   flex-direction: column;
   opacity: 0;
+  visibility: hidden;
   transform: translateY(-8px) scale(.97);
   pointer-events: none;
-  transition: opacity .18s var(--ease-standard), transform .18s var(--ease-standard);
+  transition: opacity .18s var(--ease-standard), transform .18s var(--ease-standard), visibility 0s linear .18s;
 }
 
 .mobile-menu.open {
   opacity: 1;
+  visibility: visible;
   transform: none;
   pointer-events: auto;
+  transition: opacity .18s var(--ease-standard), transform .18s var(--ease-standard), visibility 0s;
 }
 
 .mobile-menu-link {
@@ -548,7 +562,8 @@ INTERACTIVE LUHN PLAYGROUND
   font-size: 17px;
 }
 
-.mode-tab[aria-selected="true"] {
+.mode-tab[aria-selected="true"],
+.mode-tab[aria-pressed="true"] {
   background: var(--md-primary);
   color: var(--md-on-primary);
   font-weight: 500;
@@ -1500,6 +1515,25 @@ footer {
 .snackbar .material-symbols-outlined {
   font-size: 18px;
   color: #A8C7FA;
+}
+
+.input-error {
+  color: var(--md-error);
+  display: none;
+}
+
+.btn-compact {
+  height: 34px;
+  padding: 0 12px;
+  font-size: 12.5px;
+}
+
+.doc-topbar .btn-compact {
+  padding: 0 14px;
+}
+
+.doc-source-badge .material-symbols-outlined {
+  font-size: 16px;
 }
 
 /* ============================================================

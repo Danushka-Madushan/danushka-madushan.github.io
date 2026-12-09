@@ -29,7 +29,10 @@ export const formatCleanNumber = ( num ) => {
   if ( Math.abs( rounded ) >= 1e9 || ( Math.abs( rounded ) > 0 && Math.abs( rounded ) < 1e-5 ) ) {
     return rounded.toExponential( 4 ).replace( /(?:\.0+|(\.\d+?)0+)e/, '$1e' );
   }
-  return rounded.toLocaleString( 'en-US', { maximumFractionDigits: 6 } );
+  // Keep ~8 significant digits for small magnitudes instead of truncating at 6 decimals.
+  const magnitude = Math.floor( Math.log10( Math.abs( rounded ) ) );
+  const fractionDigits = Math.min( 20, Math.max( 6, 7 - magnitude ) );
+  return rounded.toLocaleString( 'en-US', { maximumFractionDigits: fractionDigits } );
 };
 
 export const toBaseUnit = ( value, prefixId = 'base' ) => {
@@ -40,6 +43,14 @@ export const toBaseUnit = ( value, prefixId = 'base' ) => {
     baseValue: Number( ( value * prefix.factor ).toPrecision( 12 ) )
   };
 };
+
+/**
+ * Removes IEEE-754 noise from a computed result (0.1 × 3 → 0.3) while leaving
+ * non-finite values untouched so callers can detect overflow.
+ */
+const cleanResult = ( value ) => (
+  Number.isFinite( value ) ? Number( value.toPrecision( 12 ) ) : value
+);
 
 /**
  * Selects the most readable SI prefix so the magnitude sits naturally between 1 and 999.99 when possible.
@@ -56,13 +67,19 @@ export const pickBestPrefix = ( baseValue ) => {
   return PREFIXES[ 0 ];
 };
 
+const PLAIN_NUMBER_PATTERN = /^[+-]?(?:\d+\.?\d*|\.\d+)$/;
+const GROUPED_NUMBER_PATTERN = /^[+-]?\d{1,3}(?:,\d{3})+(?:\.\d*)?$/;
+
 const parseCleanNumber = ( raw ) => {
-  const trimmed = String( raw ?? '' ).trim().replace( /,/g, '' );
+  const trimmed = String( raw ?? '' ).trim();
   if ( !trimmed ) return { empty: true, value: NaN };
-  if ( !/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test( trimmed ) ) {
+  // Commas are accepted only as proper thousands separators ("1,234.5"), so a
+  // decimal comma such as "1,5" is rejected instead of being silently read as 15.
+  const isGrouped = GROUPED_NUMBER_PATTERN.test( trimmed );
+  if ( !isGrouped && !PLAIN_NUMBER_PATTERN.test( trimmed ) ) {
     return { invalid: true, value: NaN };
   }
-  const value = Number( trimmed );
+  const value = Number( isGrouped ? trimmed.replace( /,/g, '' ) : trimmed );
   if ( !Number.isFinite( value ) ) return { invalid: true, value: NaN };
   return { value };
 };
@@ -118,10 +135,11 @@ export const solveWva = ( {
     };
   }
 
-  if ( isAc && ( pf.empty || pf.invalid || pf.value <= 0 || pf.value > 1 ) ) {
+  if ( isAc && ( pf.empty || pf.invalid || pf.value < 0.01 || pf.value > 1 ) ) {
     return {
       empty: false,
       error: 'Power Factor (PF) must be between 0.01 and 1.0.',
+      errorField: 'pf',
       target
     };
   }
@@ -140,7 +158,7 @@ export const solveWva = ( {
   let step2Math = '';
 
   if ( target === 'watts' ) {
-    resultBase = convA.baseValue * convB.baseValue * pfVal;
+    resultBase = cleanResult( convA.baseValue * convB.baseValue * pfVal );
     formulaPlain = isAc ? 'P = V × I × PF' : 'P = V × I';
     formulaLatex = isAc ? 'P = V × I × PF' : 'P = V × I';
     step2Math = isAc
@@ -155,7 +173,7 @@ export const solveWva = ( {
       };
     }
     const denom = convB.baseValue * pfVal;
-    resultBase = convA.baseValue / denom;
+    resultBase = cleanResult( convA.baseValue / denom );
     const denomSym = unitB.symbol;
     formulaPlain = target === 'amps'
       ? ( isAc ? 'I = P ÷ (V × PF)' : 'I = P ÷ V' )
@@ -164,6 +182,16 @@ export const solveWva = ( {
     step2Math = isAc
       ? `${ formatCleanNumber( convA.baseValue ) } W ÷ (${ formatCleanNumber( convB.baseValue ) } ${ denomSym } × ${ formatCleanNumber( pfVal ) }) = ${ formatCleanNumber( resultBase ) } ${ targetMeta.symbol }`
       : `${ formatCleanNumber( convA.baseValue ) } W ÷ ${ formatCleanNumber( convB.baseValue ) } ${ denomSym } = ${ formatCleanNumber( resultBase ) } ${ targetMeta.symbol }`;
+  }
+
+  // Catch overflow (Infinity) and underflow (a non-zero calculation collapsing to 0).
+  const inputsAreNonZero = convA.baseValue !== 0 && ( target !== 'watts' || convB.baseValue !== 0 );
+  if ( !Number.isFinite( resultBase ) || ( resultBase === 0 && inputsAreNonZero ) ) {
+    return {
+      empty: false,
+      error: 'The result is outside the range this calculator can represent. Try smaller or larger values.',
+      target
+    };
   }
 
   const bestPrefix = pickBestPrefix( resultBase );

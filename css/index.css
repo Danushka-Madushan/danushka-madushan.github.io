@@ -15,6 +15,13 @@ DESIGN TOKENS - Material 3, blue seed (#0B57D0)
   --md-tertiary-container: #F8D8FC;
   --md-on-tertiary-container: #28132E;
 
+  --md-success: #146C2E;
+  --md-success-container: #DCFCE7;
+  --md-on-success-container: #0B3D1A;
+  --md-error: #B3261E;
+  --md-error-container: #FCE8E6;
+  --md-on-error-container: #5F1410;
+
   --md-surface: #FAF9FD;
   --md-surface-container-lowest: #FFFFFF;
   --md-surface-container-low: #F4F3F8;
@@ -120,6 +127,10 @@ ul {
 ::selection {
   background: var(--md-primary-container);
   color: var(--md-on-primary-container)
+}
+
+[hidden] {
+  display: none !important
 }
 
 :focus-visible {

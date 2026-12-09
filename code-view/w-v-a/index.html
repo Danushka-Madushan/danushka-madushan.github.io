@@ -51,12 +51,12 @@
 
       <div class="nav-actions">
         <a class="btn btn-tonal state-layer" href="/index.html#research">
-          <span class="material-symbols-outlined">arrow_back</span> Portfolio
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span> Portfolio
         </a>
         <div class="nav-mobile">
           <button type="button" class="icon-btn state-layer" id="menuToggle" aria-label="Open topic menu"
             aria-expanded="false" aria-controls="mobileMenu">
-            <span class="material-symbols-outlined" id="menuIcon">menu</span>
+            <span class="material-symbols-outlined" id="menuIcon" aria-hidden="true">menu</span>
           </button>
         </div>
       </div>
@@ -75,7 +75,7 @@
     <section class="topic-hero">
       <div class="container">
         <div class="eyebrow-badge">
-          <span class="material-symbols-outlined">bolt</span>
+          <span class="material-symbols-outlined" aria-hidden="true">bolt</span>
           Personal Research · 02 · Electrical Fundamentals
         </div>
         <h1>Wattage, Voltage <span class="accent">&amp; Amperage</span></h1>
@@ -114,31 +114,31 @@
 
         <div class="lab-card">
           <div class="lab-controls-top">
-            <div class="mode-tabs" role="tablist" aria-label="Target quantity to solve">
-              <button type="button" class="mode-tab" role="tab" id="tabWatts" aria-selected="true" data-target="watts">
-                <span class="material-symbols-outlined">bolt</span> Find Watts (P)
+            <div class="mode-tabs" role="group" aria-label="Target quantity to solve">
+              <button type="button" class="mode-tab" id="tabWatts" aria-pressed="true" data-target="watts">
+                <span class="material-symbols-outlined" aria-hidden="true">bolt</span> Find Watts (P)
               </button>
-              <button type="button" class="mode-tab" role="tab" id="tabAmps" aria-selected="false" data-target="amps">
-                <span class="material-symbols-outlined">swap_horiz</span> Find Amps (I)
+              <button type="button" class="mode-tab" id="tabAmps" aria-pressed="false" data-target="amps">
+                <span class="material-symbols-outlined" aria-hidden="true">swap_horiz</span> Find Amps (I)
               </button>
-              <button type="button" class="mode-tab" role="tab" id="tabVolts" aria-selected="false" data-target="volts">
-                <span class="material-symbols-outlined">power</span> Find Volts (V)
+              <button type="button" class="mode-tab" id="tabVolts" aria-pressed="false" data-target="volts">
+                <span class="material-symbols-outlined" aria-hidden="true">power</span> Find Volts (V)
               </button>
             </div>
 
             <div class="wva-options-row">
-              <div class="mode-tabs" role="tablist" aria-label="Current type">
-                <button type="button" class="mode-tab" role="tab" id="tabDc" aria-selected="true" data-current="dc">
+              <div class="mode-tabs" role="group" aria-label="Current type">
+                <button type="button" class="mode-tab" id="tabDc" aria-pressed="true" data-current="dc">
                   DC / Resistive
                 </button>
-                <button type="button" class="mode-tab" role="tab" id="tabAc" aria-selected="false" data-current="ac">
+                <button type="button" class="mode-tab" id="tabAc" aria-pressed="false" data-current="ac">
                   AC (with PF)
                 </button>
               </div>
               <div class="wva-pf-pill" id="pfControl" hidden>
                 <label for="pfInput">PF</label>
-                <input type="text" id="pfInput" class="wva-pf-input" value="0.85" inputmode="decimal"
-                  aria-label="Power factor between 0.01 and 1.0" />
+                <input type="text" id="pfInput" class="wva-pf-input" value="0.85" inputmode="decimal" autocomplete="off"
+                  spellcheck="false" aria-label="Power factor between 0.01 and 1.0" aria-describedby="resultDetail" />
               </div>
             </div>
           </div>
@@ -147,7 +147,8 @@
             <div class="wva-field">
               <label for="inputA" class="wva-field-label" id="labelA">Voltage (V)</label>
               <div class="wva-input-group" id="groupA">
-                <input type="text" id="inputA" class="wva-num-input" value="5" inputmode="decimal" autocomplete="off" />
+                <input type="text" id="inputA" class="wva-num-input" value="5" inputmode="decimal" autocomplete="off"
+                  spellcheck="false" aria-describedby="resultDetail" />
                 <select id="prefixA" class="wva-unit-select" aria-label="Voltage unit prefix">
                   <option value="micro">µV</option>
                   <option value="milli">mV</option>
@@ -162,7 +163,8 @@
             <div class="wva-field">
               <label for="inputB" class="wva-field-label" id="labelB">Current (Amps, I)</label>
               <div class="wva-input-group" id="groupB">
-                <input type="text" id="inputB" class="wva-num-input" value="2" inputmode="decimal" autocomplete="off" />
+                <input type="text" id="inputB" class="wva-num-input" value="2" inputmode="decimal" autocomplete="off"
+                  spellcheck="false" aria-describedby="resultDetail" />
                 <select id="prefixB" class="wva-unit-select" aria-label="Current unit prefix">
                   <option value="micro">µA</option>
                   <option value="milli">mA</option>
@@ -175,8 +177,8 @@
             </div>
           </div>
 
-          <div class="preset-row" id="presetRow">
-            <span class="preset-label">Try an example from doc.md:</span>
+          <div class="preset-row" id="presetRow" role="group" aria-labelledby="presetLabel">
+            <span class="preset-label" id="presetLabel">Try an example from doc.md:</span>
             <button type="button" class="preset-chip"
               data-target="watts" data-a="5" data-pa="base" data-b="2" data-pb="base" data-ac="false">
               Charger: <code>5 V × 2 A</code>
@@ -207,9 +209,9 @@
           </div>
 
           <!-- Status Banner -->
-          <div class="result-banner is-generate" id="resultBanner" role="status" aria-live="polite">
-            <div class="result-main">
-              <span class="material-symbols-outlined" id="resultIcon">check_circle</span>
+          <div class="result-banner is-generate" id="resultBanner">
+            <div class="result-main" role="status" aria-live="polite" aria-atomic="true">
+              <span class="material-symbols-outlined" id="resultIcon" aria-hidden="true">check_circle</span>
               <div>
                 <div class="result-title" id="resultTitle">Result: 10 W</div>
                 <div class="result-detail" id="resultDetail"></div>
@@ -217,9 +219,8 @@
             </div>
             <div class="generated-number-box" id="resultCopyBox">
               <span id="resultCopyText">10 W</span>
-              <button type="button" class="btn btn-tonal state-layer" id="btnCopyResult"
-                style="height: 34px; padding: 0 12px; font-size: 12.5px;">
-                <span class="material-symbols-outlined">content_copy</span> Copy
+              <button type="button" class="btn btn-tonal btn-compact state-layer" id="btnCopyResult">
+                <span class="material-symbols-outlined" aria-hidden="true">content_copy</span> Copy
               </button>
             </div>
           </div>
@@ -229,8 +230,8 @@
             <div class="visual-head">
               <h3>Step-by-step calculation</h3>
               <div class="legend-row">
-                <span class="legend-item"><span class="legend-swatch keep"></span> Convert to Base Unit</span>
-                <span class="legend-item"><span class="legend-swatch doubled"></span> Highlighted Prefix</span>
+                <span class="legend-item"><span class="legend-swatch keep" aria-hidden="true"></span> Convert to Base Unit</span>
+                <span class="legend-item"><span class="legend-swatch doubled" aria-hidden="true"></span> Highlighted Prefix</span>
               </div>
             </div>
 
@@ -240,7 +241,7 @@
 
             <details class="step-details">
               <summary>
-                <span class="material-symbols-outlined">straighten</span>
+                <span class="material-symbols-outlined" aria-hidden="true">straighten</span>
                 View full metric prefix conversion table
               </summary>
               <div class="table-scroll">
@@ -276,7 +277,7 @@
 
         <div class="use-cases-grid">
           <article class="use-case-card">
-            <div class="use-case-icon"><span class="material-symbols-outlined">smartphone</span></div>
+            <div class="use-case-icon"><span class="material-symbols-outlined" aria-hidden="true">smartphone</span></div>
             <h3>USB Chargers &amp; Fast Charging</h3>
             <p>
               Standard USB supplies <code>5 V × 2 A = 10 W</code>. Fast chargers raise voltage (e.g., <code>9 V</code> or <code>20 V</code> via USB-PD) so they deliver <code>20 W–65 W</code> without melting thin cables with huge currents.
@@ -285,7 +286,7 @@
           </article>
 
           <article class="use-case-card">
-            <div class="use-case-icon"><span class="material-symbols-outlined">electrical_services</span></div>
+            <div class="use-case-icon"><span class="material-symbols-outlined" aria-hidden="true">electrical_services</span></div>
             <h3>Household Appliances &amp; Breakers</h3>
             <p>
               Wall outlets supply roughly <code>230 V</code> (or <code>120 V</code> in North America). Dividing an appliance's Watt rating by wall Volts tells you how many Amps it pulls so you never overload a circuit breaker.
@@ -294,7 +295,7 @@
           </article>
 
           <article class="use-case-card">
-            <div class="use-case-icon"><span class="material-symbols-outlined">power</span></div>
+            <div class="use-case-icon"><span class="material-symbols-outlined" aria-hidden="true">power</span></div>
             <h3>High-Voltage Power Transmission</h3>
             <p>
               Power lines step voltage up to kilovolts (<code>kV</code>). Delivering <code>6.6 MW</code> at <code>33 kV</code> only needs <code>200 A</code> - keeping copper losses small compared to sending megawatts at low voltage.
@@ -303,7 +304,7 @@
           </article>
 
           <article class="use-case-card is-warning">
-            <div class="use-case-icon"><span class="material-symbols-outlined">tune</span></div>
+            <div class="use-case-icon"><span class="material-symbols-outlined" aria-hidden="true">tune</span></div>
             <h3>DC vs. AC Power Factor (PF)</h3>
             <p>
               Batteries and USB ports are DC (<code>P = V × I</code> directly). Mains AC appliances list RMS voltage/current and often have motors or power supplies with a power factor (typically <code>0.7–1.0</code>), meaning real power is <code>P = V × I × PF</code>.
@@ -328,11 +329,10 @@
         <div class="doc-shell">
           <div class="doc-topbar">
             <span class="doc-source-badge">
-              <span class="material-symbols-outlined" style="font-size: 16px;">description</span>
+              <span class="material-symbols-outlined" aria-hidden="true">description</span>
               code-view/w-v-a/doc.md
             </span>
-            <a class="btn btn-outlined state-layer" href="./doc.md" target="_blank" rel="noopener"
-              style="height: 34px; padding: 0 14px; font-size: 12.5px;">
+            <a class="btn btn-outlined btn-compact state-layer" href="./doc.md" target="_blank" rel="noopener noreferrer">
               View Raw Markdown
             </a>
           </div>

@@ -33,16 +33,24 @@ if ( menuToggle && mobileMenu && menuIcon ) {
   const closeMenu = () => {
     mobileMenu.classList.remove( 'open' );
     menuToggle.setAttribute( 'aria-expanded', 'false' );
+    menuToggle.setAttribute( 'aria-label', 'Open topic menu' );
     menuIcon.textContent = 'menu';
   };
   menuToggle.addEventListener( 'click', () => {
     const open = mobileMenu.classList.toggle( 'open' );
     menuToggle.setAttribute( 'aria-expanded', String( open ) );
+    menuToggle.setAttribute( 'aria-label', open ? 'Close topic menu' : 'Open topic menu' );
     menuIcon.textContent = open ? 'close' : 'menu';
   } );
   mobileMenu.querySelectorAll( 'a' ).forEach( a => a.addEventListener( 'click', closeMenu ) );
   document.addEventListener( 'click', ( e ) => {
     if ( !mobileMenu.contains( e.target ) && !menuToggle.contains( e.target ) ) closeMenu();
+  } );
+  document.addEventListener( 'keydown', ( e ) => {
+    if ( e.key === 'Escape' && mobileMenu.classList.contains( 'open' ) ) {
+      closeMenu();
+      menuToggle.focus();
+    }
   } );
 }
 
@@ -54,6 +62,7 @@ const showSnackbar = ( message ) => {
   snackbarEl.innerHTML = '';
   const icon = document.createElement( 'span' );
   icon.className = 'material-symbols-outlined';
+  icon.setAttribute( 'aria-hidden', 'true' );
   icon.textContent = 'check_circle';
   const text = document.createElement( 'span' );
   text.textContent = message;
@@ -66,8 +75,9 @@ const showSnackbar = ( message ) => {
 // ============================================================
 // INTERACTIVE W-V-A PLAYGROUND
 // ============================================================
-const targetTabs = [ ...document.querySelectorAll( '[data-target]' ) ];
-const currentTabs = [ ...document.querySelectorAll( '[data-current]' ) ];
+// Limit mode controls to actual segmented buttons; preset chips also carry data-target.
+const targetTabs = [ ...document.querySelectorAll( '.mode-tab[data-target]' ) ];
+const currentTabs = [ ...document.querySelectorAll( '.mode-tab[data-current]' ) ];
 const pfControl = document.getElementById( 'pfControl' );
 const pfInput = document.getElementById( 'pfInput' );
 const labelA = document.getElementById( 'labelA' );
@@ -115,6 +125,9 @@ const syncInputLabels = ( resetPrefixes = false ) => {
 
   labelA.textContent = UNIT_META[ specs[ 0 ] ].label;
   labelB.textContent = UNIT_META[ specs[ 1 ] ].label;
+  // Keep assistive-tech names in step with the visible labels.
+  prefixA.setAttribute( 'aria-label', `${ UNIT_META[ specs[ 0 ] ].shortLabel } unit prefix` );
+  prefixB.setAttribute( 'aria-label', `${ UNIT_META[ specs[ 1 ] ].shortLabel } unit prefix` );
   populateUnitSelect( prefixA, specs[ 0 ], resetPrefixes ? 'base' : prefixA.value );
   populateUnitSelect( prefixB, specs[ 1 ], resetPrefixes ? 'base' : prefixB.value );
 };
@@ -122,7 +135,7 @@ const syncInputLabels = ( resetPrefixes = false ) => {
 const setTargetMode = ( target, { resetPrefixes = false } = {} ) => {
   currentTarget = target;
   targetTabs.forEach( tab => {
-    tab.setAttribute( 'aria-selected', String( tab.dataset.target === currentTarget ) );
+    tab.setAttribute( 'aria-pressed', String( tab.dataset.target === currentTarget ) );
   } );
   syncInputLabels( resetPrefixes );
   renderCalculation();
@@ -132,7 +145,7 @@ const setCurrentMode = ( acEnabled ) => {
   isAc = !!acEnabled;
   currentTabs.forEach( tab => {
     const selected = ( tab.dataset.current === 'ac' ) === isAc;
-    tab.setAttribute( 'aria-selected', String( selected ) );
+    tab.setAttribute( 'aria-pressed', String( selected ) );
   } );
   pfControl.hidden = !isAc;
   renderCalculation();
@@ -151,6 +164,7 @@ const renderCalculation = () => {
 
   groupA.classList.remove( 'is-invalid' );
   groupB.classList.remove( 'is-invalid' );
+  [ inputA, inputB, pfInput ].forEach( el => el.removeAttribute( 'aria-invalid' ) );
   resultBanner.classList.remove( 'is-valid', 'is-invalid', 'is-generate' );
 
   if ( res.empty ) {
@@ -169,8 +183,14 @@ const renderCalculation = () => {
     resultIcon.textContent = 'cancel';
     resultTitle.textContent = 'Check input values';
     resultDetail.textContent = res.error;
-    groupA.classList.add( 'is-invalid' );
-    groupB.classList.add( 'is-invalid' );
+    if ( res.errorField === 'pf' ) {
+      pfInput.setAttribute( 'aria-invalid', 'true' );
+    } else {
+      groupA.classList.add( 'is-invalid' );
+      groupB.classList.add( 'is-invalid' );
+      inputA.setAttribute( 'aria-invalid', 'true' );
+      inputB.setAttribute( 'aria-invalid', 'true' );
+    }
     return;
   }
 
@@ -252,12 +272,17 @@ const renderCalculation = () => {
     wvaPrefixStrip.appendChild( cell );
 
     const tr = document.createElement( 'tr' );
-    tr.innerHTML = `
-      <td>${ row.name }${ row.isBest ? ' (best fit)' : '' }</td>
-      <td class="mono">${ row.unit }</td>
-      <td class="mono">${ row.pow }</td>
-      <td class="mono">${ row.formatted }</td>
-    `;
+    [
+      [ `${ row.name }${ row.isBest ? ' (best fit)' : '' }`, '' ],
+      [ row.unit, 'mono' ],
+      [ row.pow, 'mono' ],
+      [ row.formatted, 'mono' ]
+    ].forEach( ( [ text, className ] ) => {
+      const td = document.createElement( 'td' );
+      if ( className ) td.className = className;
+      td.textContent = text;
+      tr.appendChild( td );
+    } );
     scaleTableBody.appendChild( tr );
   } );
 };
@@ -294,7 +319,7 @@ document.getElementById( 'presetRow' ).addEventListener( 'click', ( e ) => {
     return;
   }
   currentTarget = chip.dataset.target || 'watts';
-  targetTabs.forEach( t => t.setAttribute( 'aria-selected', String( t.dataset.target === currentTarget ) ) );
+  targetTabs.forEach( t => t.setAttribute( 'aria-pressed', String( t.dataset.target === currentTarget ) ) );
   syncInputLabels( false );
   inputA.value = chip.dataset.a || '';
   prefixA.value = chip.dataset.pa || 'base';

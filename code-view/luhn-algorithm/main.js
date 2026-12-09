@@ -31,16 +31,24 @@ if ( menuToggle && mobileMenu && menuIcon ) {
   const closeMenu = () => {
     mobileMenu.classList.remove( 'open' );
     menuToggle.setAttribute( 'aria-expanded', 'false' );
+    menuToggle.setAttribute( 'aria-label', 'Open topic menu' );
     menuIcon.textContent = 'menu';
   };
   menuToggle.addEventListener( 'click', () => {
     const open = mobileMenu.classList.toggle( 'open' );
     menuToggle.setAttribute( 'aria-expanded', String( open ) );
+    menuToggle.setAttribute( 'aria-label', open ? 'Close topic menu' : 'Open topic menu' );
     menuIcon.textContent = open ? 'close' : 'menu';
   } );
   mobileMenu.querySelectorAll( 'a' ).forEach( a => a.addEventListener( 'click', closeMenu ) );
   document.addEventListener( 'click', ( e ) => {
     if ( !mobileMenu.contains( e.target ) && !menuToggle.contains( e.target ) ) closeMenu();
+  } );
+  document.addEventListener( 'keydown', ( e ) => {
+    if ( e.key === 'Escape' && mobileMenu.classList.contains( 'open' ) ) {
+      closeMenu();
+      menuToggle.focus();
+    }
   } );
 }
 
@@ -52,6 +60,7 @@ const showSnackbar = ( message ) => {
   snackbarEl.innerHTML = '';
   const icon = document.createElement( 'span' );
   icon.className = 'material-symbols-outlined';
+  icon.setAttribute( 'aria-hidden', 'true' );
   icon.textContent = 'check_circle';
   const text = document.createElement( 'span' );
   text.textContent = message;
@@ -86,8 +95,8 @@ let currentFullGenerated = '';
 const setMode = ( mode ) => {
   currentMode = mode === 'generate' ? 'generate' : 'verify';
   const isVerify = currentMode === 'verify';
-  tabVerify.setAttribute( 'aria-selected', String( isVerify ) );
-  tabGenerate.setAttribute( 'aria-selected', String( !isVerify ) );
+  tabVerify.setAttribute( 'aria-pressed', String( isVerify ) );
+  tabGenerate.setAttribute( 'aria-pressed', String( !isVerify ) );
   luhnInputLabel.textContent = isVerify
     ? 'Enter a full number to check'
     : 'Enter payload digits (without the final check digit)';
@@ -283,16 +292,16 @@ if ( docContent && docMarkdown ) {
     const copyBtn = document.createElement( 'button' );
     copyBtn.type = 'button';
     copyBtn.className = 'copy-code-btn';
-    copyBtn.innerHTML = '<span class="material-symbols-outlined">content_copy</span> Copy';
+    copyBtn.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">content_copy</span> Copy';
     copyBtn.addEventListener( 'click', async () => {
       const codeEl = pre.querySelector( 'code' );
       const text = codeEl ? codeEl.innerText : pre.innerText;
       try {
         await navigator.clipboard.writeText( text );
-        copyBtn.innerHTML = '<span class="material-symbols-outlined">check</span> Copied';
+        copyBtn.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">check</span> Copied';
         showSnackbar( 'Code copied to clipboard' );
         setTimeout( () => {
-          copyBtn.innerHTML = '<span class="material-symbols-outlined">content_copy</span> Copy';
+          copyBtn.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">content_copy</span> Copy';
         }, 1800 );
       } catch ( err ) {
         showSnackbar( 'Unable to access clipboard' );

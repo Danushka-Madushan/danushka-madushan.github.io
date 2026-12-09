@@ -51,12 +51,12 @@
 
       <div class="nav-actions">
         <a class="btn btn-tonal state-layer" href="/index.html#research">
-          <span class="material-symbols-outlined">arrow_back</span> Portfolio
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span> Portfolio
         </a>
         <div class="nav-mobile">
           <button type="button" class="icon-btn state-layer" id="menuToggle" aria-label="Open topic menu"
             aria-expanded="false" aria-controls="mobileMenu">
-            <span class="material-symbols-outlined" id="menuIcon">menu</span>
+            <span class="material-symbols-outlined" id="menuIcon" aria-hidden="true">menu</span>
           </button>
         </div>
       </div>
@@ -75,7 +75,7 @@
     <section class="topic-hero">
       <div class="container">
         <div class="eyebrow-badge">
-          <span class="material-symbols-outlined">calculate</span>
+          <span class="material-symbols-outlined" aria-hidden="true">calculate</span>
           Personal Research · 01 · Checksum Algorithms
         </div>
         <h1>The Luhn Algorithm <span class="accent">(Mod 10)</span></h1>
@@ -114,12 +114,12 @@
 
         <div class="lab-card">
           <div class="lab-controls-top">
-            <div class="mode-tabs" role="tablist" aria-label="Luhn calculator mode">
-              <button type="button" class="mode-tab" role="tab" id="tabVerify" aria-selected="true" data-mode="verify">
-                <span class="material-symbols-outlined">verified</span> Verify Number
+            <div class="mode-tabs" role="group" aria-label="Luhn calculator mode">
+              <button type="button" class="mode-tab" id="tabVerify" aria-pressed="true" data-mode="verify">
+                <span class="material-symbols-outlined" aria-hidden="true">verified</span> Verify Number
               </button>
-              <button type="button" class="mode-tab" role="tab" id="tabGenerate" aria-selected="false" data-mode="generate">
-                <span class="material-symbols-outlined">calculate</span> Find Check Digit
+              <button type="button" class="mode-tab" id="tabGenerate" aria-pressed="false" data-mode="generate">
+                <span class="material-symbols-outlined" aria-hidden="true">calculate</span> Find Check Digit
               </button>
             </div>
           </div>
@@ -143,11 +143,11 @@
                 aria-describedby="luhnInputHint luhnInputError"
               />
             </div>
-            <p class="input-hint" id="luhnInputError" style="color: var(--md-error); display: none;"></p>
+            <p class="input-hint input-error" id="luhnInputError" aria-live="polite" aria-atomic="true"></p>
           </div>
 
-          <div class="preset-row" id="presetRow">
-            <span class="preset-label">Try an example:</span>
+          <div class="preset-row" id="presetRow" role="group" aria-labelledby="presetLabel">
+            <span class="preset-label" id="presetLabel">Try an example:</span>
             <button type="button" class="preset-chip" data-mode="verify" data-value="79927398713">
               <code>79927398713</code> (doc.md valid)
             </button>
@@ -166,9 +166,9 @@
           </div>
 
           <!-- Status Banner (live updates for screen readers too) -->
-          <div class="result-banner is-valid" id="resultBanner" role="status" aria-live="polite">
-            <div class="result-main">
-              <span class="material-symbols-outlined" id="resultIcon">check_circle</span>
+          <div class="result-banner is-valid" id="resultBanner">
+            <div class="result-main" role="status" aria-live="polite" aria-atomic="true">
+              <span class="material-symbols-outlined" id="resultIcon" aria-hidden="true">check_circle</span>
               <div>
                 <div class="result-title" id="resultTitle">Valid Luhn Checksum</div>
                 <div class="result-detail" id="resultDetail"></div>
@@ -177,8 +177,8 @@
             <div class="generated-number-box" id="generatedBox" hidden>
               <span id="generatedPayloadText"></span>
               <span class="check-digit-highlight" id="generatedCheckDigit" title="Calculated check digit"></span>
-              <button type="button" class="btn btn-tonal" id="btnCopyGenerated" style="height: 34px; padding: 0 12px; font-size: 12.5px;">
-                <span class="material-symbols-outlined">content_copy</span> Copy
+              <button type="button" class="btn btn-tonal btn-compact state-layer" id="btnCopyGenerated">
+                <span class="material-symbols-outlined" aria-hidden="true">content_copy</span> Copy
               </button>
             </div>
           </div>
@@ -200,7 +200,7 @@
 
             <details class="step-details">
               <summary>
-                <span class="material-symbols-outlined">table_chart</span>
+                <span class="material-symbols-outlined" aria-hidden="true">table_chart</span>
                 View step-by-step calculation table
               </summary>
               <div class="table-scroll">
@@ -238,7 +238,7 @@
 
         <div class="use-cases-grid">
           <article class="use-case-card">
-            <div class="use-case-icon"><span class="material-symbols-outlined">credit_card</span></div>
+            <div class="use-case-icon"><span class="material-symbols-outlined" aria-hidden="true">credit_card</span></div>
             <h3>Credit &amp; Debit Cards</h3>
             <p>
               Major card networks (Visa, Mastercard, American Express) include a Luhn check digit as the very last number. Online checkouts catch mistyped digits immediately without sending a failing API request.
@@ -247,7 +247,7 @@
           </article>
 
           <article class="use-case-card">
-            <div class="use-case-icon"><span class="material-symbols-outlined">smartphone</span></div>
+            <div class="use-case-icon"><span class="material-symbols-outlined" aria-hidden="true">smartphone</span></div>
             <h3>Mobile Phone IMEI Numbers</h3>
             <p>
               Every mobile phone has a unique 15-digit IMEI hardware identifier. The 15th digit is a Luhn check digit calculated from the first 14 digits so telecom systems can spot transcription mistakes.
@@ -256,7 +256,7 @@
           </article>
 
           <article class="use-case-card">
-            <div class="use-case-icon"><span class="material-symbols-outlined">health_and_safety</span></div>
+            <div class="use-case-icon"><span class="material-symbols-outlined" aria-hidden="true">health_and_safety</span></div>
             <h3>National &amp; Healthcare IDs</h3>
             <p>
               Identifiers such as Canadian Social Insurance Numbers (SIN) and U.S. Healthcare National Provider Identifiers (NPI) use Mod 10 so forms fail fast on accidental keystrokes.
@@ -265,7 +265,7 @@
           </article>
 
           <article class="use-case-card is-warning">
-            <div class="use-case-icon"><span class="material-symbols-outlined">warning</span></div>
+            <div class="use-case-icon"><span class="material-symbols-outlined" aria-hidden="true">warning</span></div>
             <h3>What Luhn Does NOT Check</h3>
             <p>
               Luhn is an <strong>error detector, not security</strong>. Anyone can compute a valid checksum, it does not verify funds or active accounts, and swapping <code>09</code> with <code>90</code> (or <code>22</code> with <code>55</code>) passes because their doubled sums happen to match.
@@ -290,10 +290,10 @@
         <div class="doc-shell">
           <div class="doc-topbar">
             <span class="doc-source-badge">
-              <span class="material-symbols-outlined" style="font-size: 16px;">description</span>
+              <span class="material-symbols-outlined" aria-hidden="true">description</span>
               code-view/luhn-algorithm/doc.md
             </span>
-            <a class="btn btn-outlined" href="./doc.md" target="_blank" rel="noopener" style="height: 34px; padding: 0 14px; font-size: 12.5px;">
+            <a class="btn btn-outlined btn-compact state-layer" href="./doc.md" target="_blank" rel="noopener noreferrer">
               View Raw Markdown
             </a>
           </div>
