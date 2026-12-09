@@ -1,3 +1,11 @@
+import { safeLinkUrl } from './utils/security.js';
+import { createReadmeService, parseRepoMeta } from './services/readme-service.js';
+import { createMarkdownRenderer, createReadmeErrorMarkup, README_SKELETON_MARKUP } from './services/readme-renderer.js';
+import { createProjectSnippet, extractReadmeSummary, formatCatalogForConfig, formatSnippetForConfig } from './services/config-helper.js';
+import { resolveCatalogEntries } from './services/catalog-service.js';
+import { countProjectsByFilter, createProjectCardMarkup, matchesProjectFilter } from './services/project-renderer.js';
+import { renderResearchTopics } from './services/research-renderer.js';
+
 // Start catalog metadata fetches immediately rather than waiting for DOM/observer wiring
 const projectsFetchPromise = fetch( 'data/projects.json' ).catch( () => null );
 const researchFetchPromise = fetch( 'data/research.json' ).catch( () => null );
@@ -100,6 +108,7 @@ const showSnackbar = ( message ) => {
   snackbarEl.innerHTML = '';
   const icon = document.createElement( 'span' );
   icon.className = 'material-symbols-outlined';
+  icon.setAttribute( 'aria-hidden', 'true' );
   icon.textContent = 'check_circle';
   const text = document.createElement( 'span' );
   text.textContent = message;
@@ -119,7 +128,7 @@ const copyWithFeedback = async ( text, buttonEl, snackbarMsg ) => {
   }
   if ( buttonEl ) {
     if ( !buttonEl.dataset.origHtml ) buttonEl.dataset.origHtml = buttonEl.innerHTML;
-    buttonEl.innerHTML = '<span class="material-symbols-outlined">check</span> Copied';
+    buttonEl.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">check</span> Copied';
     clearTimeout( Number( buttonEl.dataset.copyTimer ) );
     buttonEl.dataset.copyTimer = String( setTimeout( () => {
       buttonEl.innerHTML = buttonEl.dataset.origHtml;
@@ -391,158 +400,19 @@ const DEFAULT_PROJECTS = [
 let projectsList = [];
 let activeFilter = 'all';
 let activeProject = null;
-const CACHE_PREFIX = 'readme_cache_';
-const CACHE_TTL = 5 * 60 * 1000; // 5 minutes
+const { fetchLiveReadme } = createReadmeService();
 
-const parseRepoMeta = ( repoUrl ) => {
-  const clean = String( repoUrl || '' ).replace( /^https?:\/\/github\.com\//i, '' ).replace( /\/+$/, '' );
-  const parts = clean.split( '/' );
-  if ( parts.length === 1 && parts[ 0 ] ) {
-    return { owner: 'Danushka-Madushan', repo: parts[ 0 ] };
-  }
-  return {
-    owner: parts[ 0 ] || 'Danushka-Madushan',
-    repo: parts[ 1 ] || ''
-  };
-};
-
-const getIconForProject = ( p ) => {
-  const tags = ( p.tags || [] ).join( ' ' ).toLowerCase();
-  if ( tags.includes( 'c++' ) || tags.includes( 'game' ) ) return 'code';
-  if ( tags.includes( 'iot' ) || tags.includes( 'hardware' ) || tags.includes( 'arduino' ) || tags.includes( 'esp32' ) ) return 'sensors';
-  if ( tags.includes( 'cloud' ) || tags.includes( 'deno' ) || tags.includes( 'worker' ) ) return 'cloud_sync';
-  if ( tags.includes( 'extension' ) ) return 'extension';
-  if ( tags.includes( 'react' ) || tags.includes( 'typescript' ) ) return 'terminal';
-  if ( tags.includes( 'kotlin' ) || tags.includes( 'android' ) ) return 'phone_android';
-  return 'folder_code';
-};
-
-// Resolve relative image and link paths in Markdown
-const resolveMarkdownRelativeUrls = ( markdown, repoUrl, branch = 'HEAD' ) => {
-  const { owner, repo } = parseRepoMeta( repoUrl );
-  const rawBase = `https://raw.githubusercontent.com/${ owner }/${ repo }/${ branch }`;
-  const blobBase = `https://github.com/${ owner }/${ repo }/blob/${ branch }`;
-
-  let out = markdown;
-
-  // 1. Linked badge images with relative links: [![alt](img_url)](relative_path)
-  out = out.replace( /\[\s*(!\[[^\]]*\]\([^)]+\))\s*\]\((?!https?:\/\/|mailto:|#|\/)([^)]+)\)/g, ( match, imgMd, path ) => {
-    const clean = path.replace( /^\.\//, '' ).trim();
-    const isAsset = /\.(png|jpe?g|gif|svg|webp|ico|mp4|webm|zip|tar|gz|pdf)$/i.test( clean );
-    const target = isAsset ? `${ rawBase }/${ clean }` : `${ blobBase }/${ clean }`;
-    return `[${ imgMd }](${ target })`;
-  } );
-
-  // 2. Markdown image: ![alt](path)
-  out = out.replace( /!\[([^\]]*)\]\((?!https?:\/\/|data:|\/|#)([^)]+)\)/g, ( match, alt, path ) => {
-    const clean = path.replace( /^\.\//, '' ).trim();
-    return `![${ alt }](${ rawBase }/${ clean })`;
-  } );
-
-  // 3. HTML img tag: <img src="path">
-  out = out.replace( /<img([^>]+)src=["'](?!https?:\/\/|data:|\/|#)([^"']+)["']([^>]*)>/gi, ( match, before, src, after ) => {
-    const clean = src.replace( /^\.\//, '' ).trim();
-    return `<img${ before }src="${ rawBase }/${ clean }"${ after }>`;
-  } );
-
-  // 4. Markdown links: [text](path)
-  out = out.replace( /\[([^\]]+)\]\((?!https?:\/\/|mailto:|#|\/)([^)]+)\)/g, ( match, text, path ) => {
-    const clean = path.replace( /^\.\//, '' ).trim();
-    const isAsset = /\.(png|jpe?g|gif|svg|webp|ico|mp4|webm|zip|tar|gz|pdf)$/i.test( clean );
-    const target = isAsset ? `${ rawBase }/${ clean }` : `${ blobBase }/${ clean }`;
-    return `[${ text }](${ target })`;
-  } );
-
-  return out;
-};
-
-// Fetch README from GitHub with caching
-const fetchLiveReadme = async ( project, forceRefresh = false ) => {
-  const { owner, repo } = parseRepoMeta( project.repo );
-  const branch = project.branch || 'HEAD';
-  const cacheKey = `${ CACHE_PREFIX }${ owner }_${ repo }`;
-
-  if ( !forceRefresh ) {
-    const cached = sessionStorage.getItem( cacheKey );
-    if ( cached ) {
-      try {
-        const data = JSON.parse( cached );
-        if ( Date.now() - data.time < CACHE_TTL ) {
-          return data.markdown;
-        }
-      } catch ( e ) { }
-    }
-  }
-
-  const bust = forceRefresh ? `?_t=${ Date.now() }` : '';
-  const primaryUrl = `https://raw.githubusercontent.com/${ owner }/${ repo }/${ branch }/README.md${ bust }`;
-
-  let res = await fetch( primaryUrl );
-  if ( !res.ok && ( branch === 'HEAD' || branch === 'main' ) ) {
-    const altBranch = branch === 'main' ? 'master' : 'main';
-    const altRes = await fetch( `https://raw.githubusercontent.com/${ owner }/${ repo }/${ altBranch }/README.md${ bust }` );
-    if ( altRes.ok ) res = altRes;
-  }
-
-  if ( !res.ok ) {
-    throw new Error( `Could not load README.md (HTTP ${ res.status }). Check repository visibility and README existence.` );
-  }
-
-  const markdown = await res.text();
-  sessionStorage.setItem( cacheKey, JSON.stringify( { time: Date.now(), markdown } ) );
-  return markdown;
-};
-
-let markdownDepsPromise = null;
-const loadMarkdownDeps = () => {
-  if ( !markdownDepsPromise ) {
-    markdownDepsPromise = Promise.all( [ import( 'marked' ), import( 'dompurify' ) ] )
-      .then( ( [ { marked }, purifyMod ] ) => ( {
-        marked,
-        DOMPurify: purifyMod.default || purifyMod
-      } ) )
-      .catch( ( err ) => {
-        markdownDepsPromise = null;
-        throw err;
-      } );
-  }
-  return markdownDepsPromise;
-};
-
-// Render markdown to HTML safely using lazily loaded marked & DOMPurify
-const renderMarkdownContent = async ( rawMd, repoUrl, branch ) => {
-  const resolved = resolveMarkdownRelativeUrls( rawMd, repoUrl, branch );
-  try {
-    const { marked, DOMPurify } = await loadMarkdownDeps();
-    marked.setOptions( {
-      gfm: true,
-      breaks: false
-    } );
-    const parsed = marked.parse( resolved );
-    return DOMPurify.sanitize( parsed, {
-      ADD_ATTR: [ 'target', 'rel', 'align' ]
-    } );
-  } catch ( err ) {
-    return '<pre style="white-space:pre-wrap; font-family:var(--f-mono);">' +
-      resolved.replace( /&/g, '&amp;' ).replace( /</g, '&lt;' ).replace( />/g, '&gt;' ) + '</pre>';
-  }
-};
+// README fetching, branch-aware cache access, and relative URL rewriting live
+// in js/services/readme-service.js; markdown rendering and the dialog's loading
+// and error markup live in js/services/readme-renderer.js so both can be tested.
+const renderMarkdownContent = createMarkdownRenderer();
 
 // Render project cards into the grid
 const renderProjects = () => {
   const grid = document.getElementById( 'projectsGrid' );
   if ( !grid ) return;
 
-  const filtered = projectsList.filter( p => {
-    if ( activeFilter === 'all' ) return true;
-    if ( activeFilter === 'featured' ) return !!p.featured;
-    const tags = ( p.tags || [] ).join( ' ' ).toLowerCase();
-    if ( activeFilter === 'cpp' ) return tags.includes( 'c++' ) || tags.includes( 'game' );
-    if ( activeFilter === 'ts' ) return tags.includes( 'typescript' ) || tags.includes( 'react' ) || tags.includes( 'javascript' );
-    if ( activeFilter === 'iot' ) return tags.includes( 'iot' ) || tags.includes( 'hardware' ) || tags.includes( 'arduino' ) || tags.includes( 'esp32' );
-    if ( activeFilter === 'cloud' ) return tags.includes( 'cloud' ) || tags.includes( 'deno' ) || tags.includes( 'worker' ) || tags.includes( 'automation' ) || tags.includes( 'cli' );
-    return true;
-  } );
+  const filtered = projectsList.filter( p => matchesProjectFilter( p, activeFilter ) );
 
   grid.innerHTML = '';
 
@@ -551,50 +421,12 @@ const renderProjects = () => {
     return;
   }
 
-  filtered.forEach( ( p, idx ) => {
+  filtered.forEach( ( p ) => {
     const card = document.createElement( 'article' );
     card.className = 'project-card rv in';
     card.setAttribute( 'data-project-id', p.id || p.repo );
 
-    const icon = getIconForProject( p );
-    const branch = p.branch || 'HEAD';
-    const repoUrl = p.links?.github || p.repo;
-
-    let badgesHtml = '';
-    if ( p.featured ) badgesHtml += '<span class="project-badge featured">Featured</span>';
-    if ( p.stars ) badgesHtml += `<span class="project-badge stars"><span class="material-symbols-outlined">star</span> ${ p.stars }</span>`;
-    badgesHtml += `<span class="project-badge">${ branch }</span>`;
-
-    let tagsHtml = '';
-    ( p.tags || [] ).slice( 0, 4 ).forEach( t => {
-      tagsHtml += `<span class="project-tag">${ t }</span>`;
-    } );
-
-    card.innerHTML = `
-      <div>
-        <div class="project-card-top">
-          <div class="project-icon-box">
-            <span class="material-symbols-outlined">${ icon }</span>
-          </div>
-          <div class="project-badges">
-            ${ badgesHtml }
-          </div>
-        </div>
-        <h3 class="project-title">${ p.title || p.id || 'Project' }</h3>
-        <p class="project-desc">${ p.description || 'Live GitHub project repository with documentation.' }</p>
-        <div class="project-tags">
-          ${ tagsHtml }
-        </div>
-      </div>
-      <div class="project-actions">
-        <button class="btn btn-filled state-layer btn-view-readme" data-id="${ p.id }">
-          <span class="material-symbols-outlined">description</span> View README
-        </button>
-        <a class="btn btn-outlined state-layer" href="${ repoUrl }" target="_blank" rel="noopener" title="Open repository in GitHub">
-          Repo <span class="material-symbols-outlined">arrow_outward</span>
-        </a>
-      </div>
-    `;
+    card.innerHTML = createProjectCardMarkup( p, window.location.origin );
 
     card.querySelector( '.btn-view-readme' ).addEventListener( 'click', ( e ) => {
       e.stopPropagation();
@@ -614,17 +446,17 @@ const renderProjects = () => {
 };
 
 const updateFilterCounts = () => {
-  const getCount = ( fn ) => projectsList.filter( fn ).length;
+  const counts = countProjectsByFilter( projectsList );
   const countEl = ( id, val ) => {
     const el = document.getElementById( id );
     if ( el ) el.textContent = `(${ val })`;
   };
-  countEl( 'countAll', projectsList.length );
-  countEl( 'countFeatured', getCount( p => !!p.featured ) );
-  countEl( 'countCpp', getCount( p => ( p.tags || [] ).some( t => t.toLowerCase().includes( 'c++' ) || t.toLowerCase().includes( 'game' ) ) ) );
-  countEl( 'countTs', getCount( p => ( p.tags || [] ).some( t => t.toLowerCase().includes( 'typescript' ) || t.toLowerCase().includes( 'react' ) || t.toLowerCase().includes( 'javascript' ) ) ) );
-  countEl( 'countIot', getCount( p => ( p.tags || [] ).some( t => t.toLowerCase().includes( 'iot' ) || t.toLowerCase().includes( 'hardware' ) || t.toLowerCase().includes( 'arduino' ) || t.toLowerCase().includes( 'esp32' ) ) ) );
-  countEl( 'countCloud', getCount( p => ( p.tags || [] ).some( t => t.toLowerCase().includes( 'cloud' ) || t.toLowerCase().includes( 'deno' ) || t.toLowerCase().includes( 'worker' ) || t.toLowerCase().includes( 'automation' ) || t.toLowerCase().includes( 'cli' ) ) ) );
+  countEl( 'countAll', counts.all );
+  countEl( 'countFeatured', counts.featured );
+  countEl( 'countCpp', counts.cpp );
+  countEl( 'countTs', counts.ts );
+  countEl( 'countIot', counts.iot );
+  countEl( 'countCloud', counts.cloud );
 };
 
 // Open Project Detail Dialog
@@ -641,19 +473,11 @@ const openProjectModal = async ( project, forceRefresh = false ) => {
   activeProject = project;
   dialogTitle.textContent = project.title || project.id;
   dialogBranch.textContent = project.branch || 'main';
-  dialogRepoLink.href = project.links?.github || project.repo;
+  dialogRepoLink.href = safeLinkUrl( project.links?.github || project.repo, window.location.origin ) || '#';
   dialogBody.scrollTop = 0;
 
   // Show skeleton loader
-  dialogBody.innerHTML = `
-    <div class="md-skeleton">
-      <div class="md-skeleton-line md-skeleton-title"></div>
-      <div class="md-skeleton-line" style="width: 85%;"></div>
-      <div class="md-skeleton-line" style="width: 92%;"></div>
-      <div class="md-skeleton-line" style="width: 70%;"></div>
-      <div class="md-skeleton-line" style="height: 120px; border-radius: 12px; margin-top: 14px;"></div>
-    </div>
-  `;
+  dialogBody.innerHTML = README_SKELETON_MARKUP;
 
   if ( !projectModal.open ) {
     projectModal.showModal();
@@ -669,7 +493,7 @@ const openProjectModal = async ( project, forceRefresh = false ) => {
       const copyBtn = document.createElement( 'button' );
       copyBtn.className = 'copy-code-btn';
       copyBtn.type = 'button';
-      copyBtn.innerHTML = '<span class="material-symbols-outlined">content_copy</span> Copy';
+      copyBtn.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">content_copy</span> Copy';
       copyBtn.addEventListener( 'click', ( ev ) => {
         ev.stopPropagation();
         const codeEl = pre.querySelector( 'code' );
@@ -699,18 +523,7 @@ const openProjectModal = async ( project, forceRefresh = false ) => {
     } );
 
   } catch ( err ) {
-    dialogBody.innerHTML = `
-      <div style="padding: 40px 20px; text-align: center;">
-        <span class="material-symbols-outlined" style="font-size: 48px; color: var(--md-outline); margin-bottom: 12px;">cloud_off</span>
-        <h4 style="font-family: var(--f-display); font-size: 18px; margin-bottom: 8px;">Unable to load README from GitHub</h4>
-        <p style="color: var(--md-on-surface-variant); font-size: 14px; max-width: 440px; margin: 0 auto 20px;">
-          ${ err.message }
-        </p>
-        <button class="btn btn-filled state-layer" id="btnRetryReadme">
-          <span class="material-symbols-outlined">refresh</span> Retry
-        </button>
-      </div>
-    `;
+    dialogBody.innerHTML = createReadmeErrorMarkup( err?.message );
     document.getElementById( 'btnRetryReadme' )?.addEventListener( 'click', () => openProjectModal( project, true ) );
   }
 };
@@ -760,7 +573,7 @@ if ( filterRow ) {
     filterRow.querySelectorAll( '.filter-chip' ).forEach( b => {
       const isActive = b === btn;
       b.classList.toggle( 'active', isActive );
-      b.setAttribute( 'aria-selected', String( isActive ) );
+      b.setAttribute( 'aria-pressed', String( isActive ) );
     } );
     activeFilter = btn.getAttribute( 'data-filter' ) || 'all';
     renderProjects();
@@ -780,7 +593,7 @@ setupLightDismiss( configModal );
 
 if ( btnOpenConfig ) {
   btnOpenConfig.addEventListener( 'click', () => {
-    configTextarea.value = JSON.stringify( { version: '1.0', projects: projectsList }, null, 2 );
+    configTextarea.value = formatCatalogForConfig( projectsList );
     configModal.showModal();
   } );
 }
@@ -809,7 +622,7 @@ if ( btnGenerateSnippet ) {
     }
 
     btnGenerateSnippet.disabled = true;
-    btnGenerateSnippet.innerHTML = '<span class="material-symbols-outlined spin-anim">sync</span> Generating…';
+    btnGenerateSnippet.innerHTML = '<span class="material-symbols-outlined spin-anim" aria-hidden="true">sync</span> Generating…';
 
     try {
       // Attempt to pull README to get title & first paragraph
@@ -817,53 +630,23 @@ if ( btnGenerateSnippet ) {
       let description = '';
       try {
         const raw = await fetchLiveReadme( { repo: val, branch: 'HEAD' }, true );
-        const lines = raw.split( '\n' );
-        for ( const line of lines ) {
-          const t = line.trim();
-          if ( !title || title === repo ) {
-            if ( /^#\s+(.+)$/.test( t ) ) {
-              title = t.replace( /^#\s+/, '' ).replace( /<[^>]+>/g, '' ).trim();
-            }
-          } else if ( !description && t && !t.startsWith( '#' ) && !t.startsWith( '<' ) && !t.startsWith( '[![' ) && !t.startsWith( '```' ) ) {
-            description = t.replace( /<[^>]+>/g, '' ).replace( /\[([^\]]+)\]\([^)]+\)/g, '$1' ).trim().slice( 0, 140 );
-          }
-        }
+        ( { title, description } = extractReadmeSummary( raw, repo ) );
       } catch ( e ) { }
 
-      const snippet = {
-        id: repo,
-        repo: `https://github.com/${ owner }/${ repo }`,
-        title: title || repo,
-        description: description || 'Repository documentation and features.',
-        tags: [ "Open Source" ],
-        branch: "main",
-        featured: false,
-        links: { github: `https://github.com/${ owner }/${ repo }` }
-      };
+      const snippet = createProjectSnippet( { owner, repo, title, description } );
 
-      configTextarea.value = `// Paste this project object into data/projects.json:\n` + JSON.stringify( snippet, null, 2 );
+      configTextarea.value = formatSnippetForConfig( snippet );
       alert( `Generated configuration for ${ repo }! Copy from the text box below and paste it into data/projects.json.` );
     } finally {
       btnGenerateSnippet.disabled = false;
-      btnGenerateSnippet.innerHTML = '<span class="material-symbols-outlined">auto_fix_high</span> Generate';
+      btnGenerateSnippet.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">auto_fix_high</span> Generate';
     }
   } );
 }
 
 // Initialize Projects Data
 const initProjects = async () => {
-  try {
-    const res = await projectsFetchPromise;
-    if ( res && res.ok ) {
-      const data = await res.json();
-      projectsList = Array.isArray( data.projects ) && data.projects.length > 0 ? data.projects : DEFAULT_PROJECTS;
-    } else {
-      projectsList = DEFAULT_PROJECTS;
-    }
-  } catch ( err ) {
-    // Fallback for file:/// protocol or offline usage
-    projectsList = DEFAULT_PROJECTS;
-  }
+  projectsList = await resolveCatalogEntries( projectsFetchPromise, 'projects', DEFAULT_PROJECTS );
   renderProjects();
 };
 
@@ -892,85 +675,14 @@ const DEFAULT_RESEARCH = [
   }
 ];
 
-const renderResearchTopics = ( topics ) => {
-  const grid = document.getElementById( 'researchGrid' );
-  if ( !grid ) return;
-
-  grid.innerHTML = '';
-  topics.forEach( ( topic ) => {
-    const card = document.createElement( 'article' );
-    card.className = 'research-card rv in';
-
-    const icon = topic.icon || 'science';
-    const topicUrl = topic.url || `/code-view/${ topic.id }/`;
-    const tagsHtml = ( topic.tags || [] )
-      .slice( 0, 4 )
-      .map( t => `<span class="project-tag">${ t }</span>` )
-      .join( '' );
-
-    card.innerHTML = `
-      <div class="research-card-main">
-        <div class="research-meta-row">
-          <div class="project-icon-box">
-            <span class="material-symbols-outlined">${ icon }</span>
-          </div>
-          <div class="project-badges">
-            <span class="project-badge featured">Interactive</span>
-            <span class="project-badge">${ topic.date || '2026' }</span>
-          </div>
-        </div>
-        <div class="research-eyebrow">${ topic.eyebrow || 'Code View' }</div>
-        <h3 class="research-title">${ topic.title }</h3>
-        <p class="research-desc">${ topic.summary || '' }</p>
-        <div class="project-tags">${ tagsHtml }</div>
-        <div class="research-actions">
-          <a class="btn btn-filled state-layer" href="${ topicUrl }">
-            <span class="material-symbols-outlined">terminal</span> Open Topic
-          </a>
-          ${ topic.doc ? `<a class="btn btn-outlined state-layer" href="${ topic.doc }" target="_blank" rel="noopener">doc.md <span class="material-symbols-outlined">arrow_outward</span></a>` : '' }
-        </div>
-      </div>
-      <div class="research-preview" aria-hidden="true">
-        <div class="research-preview-label">Live Example · 79927398713</div>
-        <div class="research-mini-digits">
-          <span class="research-mini-digit">7</span>
-          <span class="research-mini-digit is-doubled">9</span>
-          <span class="research-mini-digit">9</span>
-          <span class="research-mini-digit is-doubled">2</span>
-          <span class="research-mini-digit">7</span>
-          <span class="research-mini-digit is-doubled">3</span>
-          <span class="research-mini-digit">9</span>
-          <span class="research-mini-digit is-doubled">8</span>
-          <span class="research-mini-digit">7</span>
-          <span class="research-mini-digit is-doubled">1</span>
-          <span class="research-mini-digit is-check">3</span>
-        </div>
-        <div class="research-preview-eq">42 (kept) + 28 (×2) = <strong>70 mod 10 == 0</strong></div>
-      </div>
-    `;
-
-    card.addEventListener( 'click', ( e ) => {
-      if ( e.target.closest( 'a' ) || e.target.closest( 'button' ) ) return;
-      window.location.href = topicUrl;
-    } );
-    grid.appendChild( card );
-  } );
-};
+const renderResearchGrid = ( topics ) => renderResearchTopics( topics, {
+  grid: document.getElementById( 'researchGrid' ),
+  windowRef: window
+} );
 
 const initResearch = async () => {
-  let topics = DEFAULT_RESEARCH;
-  try {
-    const res = await researchFetchPromise;
-    if ( res && res.ok ) {
-      const data = await res.json();
-      if ( Array.isArray( data.topics ) && data.topics.length > 0 ) {
-        topics = data.topics;
-      }
-    }
-  } catch ( err ) {
-    // Fallback to DEFAULT_RESEARCH offline
-  }
-  renderResearchTopics( topics );
+  const topics = await resolveCatalogEntries( researchFetchPromise, 'topics', DEFAULT_RESEARCH );
+  renderResearchGrid( topics );
 };
 
 initProjects();

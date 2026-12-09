@@ -1,6 +1,7 @@
 import 'quill/dist/quill.snow.css';
 import '../css/idea.css';
 import Quill from 'quill';
+import DOMPurify from 'dompurify';
 
 /* ═══════════════════════════════════════════════════════
    CONSTANTS
@@ -8,6 +9,25 @@ import Quill from 'quill';
 const STORE_CONFIG = 'ideavault_cfg';
 const STORE_LOCAL = 'ideavault_data';
 const STORE_SORT = 'ideavault_sort';
+
+// Storage can be unavailable in restricted browser contexts; keep the app usable in memory.
+const safeStorage = {
+  get ( key ) {
+    try { return window.localStorage.getItem( key ); } catch { return null; }
+  },
+  set ( key, value ) {
+    try {
+      window.localStorage.setItem( key, value );
+      return true;
+    } catch { return false; }
+  },
+  remove ( key ) {
+    try {
+      window.localStorage.removeItem( key );
+      return true;
+    } catch { return false; }
+  },
+};
 
 /* ═══════════════════════════════════════════════════════
    STATE
@@ -21,7 +41,7 @@ const S = {
   mode: 'local',   // 'local' | 'github'
   config: null,
   query: '',
-  sort: localStorage.getItem( STORE_SORT ) || 'newest',
+  sort: safeStorage.get( STORE_SORT ) || 'newest',
   syncing: false,
   lastSaved: null,
 };
@@ -48,9 +68,11 @@ const fmtDateTime = ( iso ) => {
     + ' at ' + d.toLocaleTimeString( 'en-US', { hour: '2-digit', minute: '2-digit' } );
 };
 
+const sanitizeRichText = ( html ) => DOMPurify.sanitize( html || '' );
+
 const stripHtml = ( html ) => {
   const el = document.createElement( 'div' );
-  el.innerHTML = html || '';
+  el.innerHTML = sanitizeRichText( html );
   return el.textContent || el.innerText || '';
 };
 
@@ -144,7 +166,7 @@ const GH = {
 async function loadIdeas () {
   if ( S.mode === 'local' ) {
     try {
-      const raw = localStorage.getItem( STORE_LOCAL );
+      const raw = safeStorage.get( STORE_LOCAL );
       S.ideas = raw ? ( JSON.parse( raw ).ideas || [] ) : [];
     } catch { S.ideas = []; }
     return;
@@ -168,7 +190,7 @@ async function loadIdeas () {
     setSyncStatus( 'error', 'Sync failed' );
     toast( 'Failed to load from GitHub: ' + err.message, 'error' );
     // Fallback to local cache
-    const cached = localStorage.getItem( STORE_LOCAL );
+    const cached = safeStorage.get( STORE_LOCAL );
     if ( cached ) {
       try { S.ideas = JSON.parse( cached ).ideas || []; } catch { }
       toast( 'Showing cached data', 'info' );
@@ -179,10 +201,13 @@ async function loadIdeas () {
 async function saveIdeas ( commitMsg ) {
   const data = { version: '1.0', ideas: S.ideas };
 
-  // Always write local cache
-  localStorage.setItem( STORE_LOCAL, JSON.stringify( data ) );
+  // Always attempt to write the local cache; GitHub sync can still work without browser storage.
+  const cacheSaved = safeStorage.set( STORE_LOCAL, JSON.stringify( data ) );
 
-  if ( S.mode === 'local' ) return;
+  if ( S.mode === 'local' ) {
+    if ( !cacheSaved ) toast( 'Browser storage is unavailable. Changes will remain only for this session.', 'info' );
+    return;
+  }
 
   setSyncStatus( 'syncing', 'Saving…' );
   try {
@@ -333,7 +358,8 @@ function toViewMode ( idea ) {
   const edited = idea.updated_at && idea.updated_at !== idea.created_at
     ? ` · Edited ${ fmtDateTime( idea.updated_at ) }` : '';
   $( 'view-meta' ).textContent = created + edited;
-  $( 'view-content' ).innerHTML = idea.content || '<p style="color:var(--fog)">No content.</p>';
+  const safeContent = sanitizeRichText( idea.content );
+  $( 'view-content' ).innerHTML = safeContent || '<p style="color:var(--fog)">No content.</p>';
 
   S.isEditing = false;
 }
@@ -360,7 +386,7 @@ function toEditMode ( idea ) {
 
   // Set editor content
   requestAnimationFrame( () => {
-    const html = idea && idea.content ? idea.content : '';
+    const html = sanitizeRichText( idea && idea.content ? idea.content : '' );
     if ( html ) {
       const delta = quill.clipboard.convert( { html } );
       quill.setContents( delta, 'silent' );
@@ -553,7 +579,7 @@ async function connectGitHub () {
 
   try {
     await GH.testRepo();
-    localStorage.setItem( STORE_CONFIG, JSON.stringify( S.config ) );
+    const configSaved = safeStorage.set( STORE_CONFIG, JSON.stringify( S.config ) );
     S.mode = 'github';
     closeSetupModal();
     await loadIdeas();
@@ -561,6 +587,7 @@ async function connectGitHub () {
     if ( S.ideas.length > 0 ) openIdea( S.ideas[ 0 ].id );
     else showEmptyState();
     toast( 'Connected to GitHub!', 'success' );
+    if ( !configSaved ) toast( 'Connection is active for this session only because browser storage is unavailable.', 'info' );
   } catch ( err ) {
     showSetupErr( 'Connection failed: ' + err.message );
     S.config = null;
@@ -578,7 +605,7 @@ function showSetupErr ( msg ) {
 function useLocal () {
   S.mode = 'local';
   S.config = null;
-  localStorage.removeItem( STORE_CONFIG );
+  safeStorage.remove( STORE_CONFIG );
   closeSetupModal();
   loadIdeas().then( () => {
     renderList();
@@ -641,7 +668,7 @@ function bindEvents () {
   // Sort
   $( 'sort' ).addEventListener( 'change', e => {
     S.sort = e.target.value;
-    localStorage.setItem( STORE_SORT, S.sort );
+    safeStorage.set( STORE_SORT, S.sort );
     renderList();
   } );
 
@@ -672,8 +699,8 @@ function bindEvents () {
 async function init () {
   $( 'sort' ).value = S.sort;
 
-  const savedCfg = localStorage.getItem( STORE_CONFIG );
-  const hasLocal = !!localStorage.getItem( STORE_LOCAL );
+  const savedCfg = safeStorage.get( STORE_CONFIG );
+  const hasLocal = !!safeStorage.get( STORE_LOCAL );
 
   bindEvents();
 

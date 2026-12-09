@@ -40,12 +40,13 @@
       <div class="alert-box info">
         <span class="material-icons-round">info</span>
         <div>
-          Your <strong>Personal Access Token</strong> is stored in this browser only - it is sent directly to the GitHub
-          API, never anywhere else.
-          Use a <strong>fine-grained token</strong> with <strong>Contents: Read &amp; Write</strong> on your repo.
+          Your <strong>Personal Access Token</strong> is stored in this browser's localStorage and sent directly to the
+          GitHub API. Scripts running on this site, or anyone with access to this browser profile, may be able to read it.
+          Use a <strong>fine-grained token</strong> with <strong>Contents: Read &amp; Write</strong> on this repo only, and
+          revoke it when no longer needed.
           <br><br>
-          <em>Note: GitHub Actions Secrets are not accessible from Pages frontend - localStorage is the correct approach
-            for personal tools.</em>
+          <em>This browser-only setup is intended for personal use. A shared or multi-user app should use server-side
+            authentication instead of storing a PAT in frontend storage.</em>
         </div>
       </div>
 

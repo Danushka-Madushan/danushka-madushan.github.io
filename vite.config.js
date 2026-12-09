@@ -6,18 +6,21 @@ import { resolve } from 'node:path';
  * Copies root `data/` files and raw `code-view/` assets (like `doc.md`) into `dist/`
  * after bundling so runtime JSON and Markdown fetches continue to work identically.
  */
-function copyStaticDirsPlugin() {
+export function copyStaticDirsPlugin( {
+  rootDir = import.meta.dirname,
+  outDir = resolve( rootDir, 'dist' )
+} = {} ) {
   return {
     name: 'copy-static-dirs',
     closeBundle() {
-      const dataSrc = resolve(import.meta.dirname, 'data');
-      const dataDest = resolve(import.meta.dirname, 'dist', 'data');
+      const dataSrc = resolve( rootDir, 'data' );
+      const dataDest = resolve( outDir, 'data' );
       if (existsSync(dataSrc)) {
         cpSync(dataSrc, dataDest, { recursive: true });
       }
 
-      const codeViewSrc = resolve(import.meta.dirname, 'code-view');
-      const codeViewDest = resolve(import.meta.dirname, 'dist', 'code-view');
+      const codeViewSrc = resolve( rootDir, 'code-view' );
+      const codeViewDest = resolve( outDir, 'code-view' );
       if (existsSync(codeViewSrc)) {
         cpSync(codeViewSrc, codeViewDest, {
           recursive: true,
@@ -32,9 +35,9 @@ function copyStaticDirsPlugin() {
  * Auto-discovers every `code-view/<topic>/index.html` page so future research topics
  * are bundled automatically without manual config edits.
  */
-function getCodeViewInputs() {
+export function getCodeViewInputs( rootDir = import.meta.dirname ) {
   const inputs = {};
-  const codeViewDir = resolve(import.meta.dirname, 'code-view');
+  const codeViewDir = resolve( rootDir, 'code-view' );
   if (!existsSync(codeViewDir)) return inputs;
 
   for (const entry of readdirSync(codeViewDir, { withFileTypes: true })) {
@@ -51,7 +54,7 @@ function getCodeViewInputs() {
  * Inlines the compiled first-party CSS chunk directly into `dist/index.html` at build time
  * so initial render completes without an extra render-blocking HTTP round-trip.
  */
-function inlineIndexCssPlugin() {
+export function inlineIndexCssPlugin() {
   return {
     name: 'inline-index-css',
     enforce: 'post',

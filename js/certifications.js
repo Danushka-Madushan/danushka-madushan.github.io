@@ -40,11 +40,14 @@ const filterCards = () => {
   }
 };
 
-// Category button click
+// Category filter buttons
 filterPills.forEach( pill => {
   pill.addEventListener( 'click', () => {
-    filterPills.forEach( p => p.classList.remove( 'active' ) );
-    pill.classList.add( 'active' );
+    filterPills.forEach( p => {
+      const isActive = p === pill;
+      p.classList.toggle( 'active', isActive );
+      p.setAttribute( 'aria-pressed', String( isActive ) );
+    } );
     currentCategory = pill.dataset.filter || 'all';
     filterCards();
   } );
