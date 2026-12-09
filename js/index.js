@@ -1,6 +1,9 @@
-import { escapeHtml, safeLinkUrl } from './utils/security.js';
-import { createReadmeService, parseRepoMeta, resolveMarkdownRelativeUrls } from './services/readme-service.js';
-import { createProjectCardMarkup, matchesProjectFilter } from './services/project-renderer.js';
+import { safeLinkUrl } from './utils/security.js';
+import { createReadmeService, parseRepoMeta } from './services/readme-service.js';
+import { createMarkdownRenderer, createReadmeErrorMarkup, README_SKELETON_MARKUP } from './services/readme-renderer.js';
+import { createProjectSnippet, extractReadmeSummary, formatCatalogForConfig, formatSnippetForConfig } from './services/config-helper.js';
+import { resolveCatalogEntries } from './services/catalog-service.js';
+import { countProjectsByFilter, createProjectCardMarkup, matchesProjectFilter } from './services/project-renderer.js';
 import { renderResearchTopics } from './services/research-renderer.js';
 
 // Start catalog metadata fetches immediately rather than waiting for DOM/observer wiring
@@ -400,42 +403,9 @@ let activeProject = null;
 const { fetchLiveReadme } = createReadmeService();
 
 // README fetching, branch-aware cache access, and relative URL rewriting live
-// in js/services/readme-service.js so the network/cache behavior can be tested.
-
-let markdownDepsPromise = null;
-const loadMarkdownDeps = () => {
-  if ( !markdownDepsPromise ) {
-    markdownDepsPromise = Promise.all( [ import( 'marked' ), import( 'dompurify' ) ] )
-      .then( ( [ { marked }, purifyMod ] ) => ( {
-        marked,
-        DOMPurify: purifyMod.default || purifyMod
-      } ) )
-      .catch( ( err ) => {
-        markdownDepsPromise = null;
-        throw err;
-      } );
-  }
-  return markdownDepsPromise;
-};
-
-// Render markdown to HTML safely using lazily loaded marked & DOMPurify
-const renderMarkdownContent = async ( rawMd, repoUrl, branch ) => {
-  const resolved = resolveMarkdownRelativeUrls( rawMd, repoUrl, branch );
-  try {
-    const { marked, DOMPurify } = await loadMarkdownDeps();
-    marked.setOptions( {
-      gfm: true,
-      breaks: false
-    } );
-    const parsed = marked.parse( resolved );
-    return DOMPurify.sanitize( parsed, {
-      ADD_ATTR: [ 'target', 'rel', 'align' ]
-    } );
-  } catch ( err ) {
-    return '<pre style="white-space:pre-wrap; font-family:var(--f-mono);">' +
-      resolved.replace( /&/g, '&amp;' ).replace( /</g, '&lt;' ).replace( />/g, '&gt;' ) + '</pre>';
-  }
-};
+// in js/services/readme-service.js; markdown rendering and the dialog's loading
+// and error markup live in js/services/readme-renderer.js so both can be tested.
+const renderMarkdownContent = createMarkdownRenderer();
 
 // Render project cards into the grid
 const renderProjects = () => {
@@ -476,17 +446,17 @@ const renderProjects = () => {
 };
 
 const updateFilterCounts = () => {
-  const getCount = ( fn ) => projectsList.filter( fn ).length;
+  const counts = countProjectsByFilter( projectsList );
   const countEl = ( id, val ) => {
     const el = document.getElementById( id );
     if ( el ) el.textContent = `(${ val })`;
   };
-  countEl( 'countAll', projectsList.length );
-  countEl( 'countFeatured', getCount( p => !!p.featured ) );
-  countEl( 'countCpp', getCount( p => ( p.tags || [] ).some( t => t.toLowerCase().includes( 'c++' ) || t.toLowerCase().includes( 'game' ) ) ) );
-  countEl( 'countTs', getCount( p => ( p.tags || [] ).some( t => t.toLowerCase().includes( 'typescript' ) || t.toLowerCase().includes( 'react' ) || t.toLowerCase().includes( 'javascript' ) ) ) );
-  countEl( 'countIot', getCount( p => ( p.tags || [] ).some( t => t.toLowerCase().includes( 'iot' ) || t.toLowerCase().includes( 'hardware' ) || t.toLowerCase().includes( 'arduino' ) || t.toLowerCase().includes( 'esp32' ) ) ) );
-  countEl( 'countCloud', getCount( p => ( p.tags || [] ).some( t => t.toLowerCase().includes( 'cloud' ) || t.toLowerCase().includes( 'deno' ) || t.toLowerCase().includes( 'worker' ) || t.toLowerCase().includes( 'automation' ) || t.toLowerCase().includes( 'cli' ) ) ) );
+  countEl( 'countAll', counts.all );
+  countEl( 'countFeatured', counts.featured );
+  countEl( 'countCpp', counts.cpp );
+  countEl( 'countTs', counts.ts );
+  countEl( 'countIot', counts.iot );
+  countEl( 'countCloud', counts.cloud );
 };
 
 // Open Project Detail Dialog
@@ -507,15 +477,7 @@ const openProjectModal = async ( project, forceRefresh = false ) => {
   dialogBody.scrollTop = 0;
 
   // Show skeleton loader
-  dialogBody.innerHTML = `
-    <div class="md-skeleton">
-      <div class="md-skeleton-line md-skeleton-title"></div>
-      <div class="md-skeleton-line" style="width: 85%;"></div>
-      <div class="md-skeleton-line" style="width: 92%;"></div>
-      <div class="md-skeleton-line" style="width: 70%;"></div>
-      <div class="md-skeleton-line" style="height: 120px; border-radius: 12px; margin-top: 14px;"></div>
-    </div>
-  `;
+  dialogBody.innerHTML = README_SKELETON_MARKUP;
 
   if ( !projectModal.open ) {
     projectModal.showModal();
@@ -531,7 +493,7 @@ const openProjectModal = async ( project, forceRefresh = false ) => {
       const copyBtn = document.createElement( 'button' );
       copyBtn.className = 'copy-code-btn';
       copyBtn.type = 'button';
-      copyBtn.innerHTML = '<span class="material-symbols-outlined">content_copy</span> Copy';
+      copyBtn.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">content_copy</span> Copy';
       copyBtn.addEventListener( 'click', ( ev ) => {
         ev.stopPropagation();
         const codeEl = pre.querySelector( 'code' );
@@ -561,18 +523,7 @@ const openProjectModal = async ( project, forceRefresh = false ) => {
     } );
 
   } catch ( err ) {
-    dialogBody.innerHTML = `
-      <div style="padding: 40px 20px; text-align: center;">
-        <span class="material-symbols-outlined" style="font-size: 48px; color: var(--md-outline); margin-bottom: 12px;">cloud_off</span>
-        <h4 style="font-family: var(--f-display); font-size: 18px; margin-bottom: 8px;">Unable to load README from GitHub</h4>
-        <p style="color: var(--md-on-surface-variant); font-size: 14px; max-width: 440px; margin: 0 auto 20px;">
-          ${ escapeHtml( err?.message || 'An unexpected error occurred.' ) }
-        </p>
-        <button class="btn btn-filled state-layer" id="btnRetryReadme">
-          <span class="material-symbols-outlined">refresh</span> Retry
-        </button>
-      </div>
-    `;
+    dialogBody.innerHTML = createReadmeErrorMarkup( err?.message );
     document.getElementById( 'btnRetryReadme' )?.addEventListener( 'click', () => openProjectModal( project, true ) );
   }
 };
@@ -642,7 +593,7 @@ setupLightDismiss( configModal );
 
 if ( btnOpenConfig ) {
   btnOpenConfig.addEventListener( 'click', () => {
-    configTextarea.value = JSON.stringify( { version: '1.0', projects: projectsList }, null, 2 );
+    configTextarea.value = formatCatalogForConfig( projectsList );
     configModal.showModal();
   } );
 }
@@ -671,7 +622,7 @@ if ( btnGenerateSnippet ) {
     }
 
     btnGenerateSnippet.disabled = true;
-    btnGenerateSnippet.innerHTML = '<span class="material-symbols-outlined spin-anim">sync</span> Generating…';
+    btnGenerateSnippet.innerHTML = '<span class="material-symbols-outlined spin-anim" aria-hidden="true">sync</span> Generating…';
 
     try {
       // Attempt to pull README to get title & first paragraph
@@ -679,53 +630,23 @@ if ( btnGenerateSnippet ) {
       let description = '';
       try {
         const raw = await fetchLiveReadme( { repo: val, branch: 'HEAD' }, true );
-        const lines = raw.split( '\n' );
-        for ( const line of lines ) {
-          const t = line.trim();
-          if ( !title || title === repo ) {
-            if ( /^#\s+(.+)$/.test( t ) ) {
-              title = t.replace( /^#\s+/, '' ).replace( /<[^>]+>/g, '' ).trim();
-            }
-          } else if ( !description && t && !t.startsWith( '#' ) && !t.startsWith( '<' ) && !t.startsWith( '[![' ) && !t.startsWith( '```' ) ) {
-            description = t.replace( /<[^>]+>/g, '' ).replace( /\[([^\]]+)\]\([^)]+\)/g, '$1' ).trim().slice( 0, 140 );
-          }
-        }
+        ( { title, description } = extractReadmeSummary( raw, repo ) );
       } catch ( e ) { }
 
-      const snippet = {
-        id: repo,
-        repo: `https://github.com/${ owner }/${ repo }`,
-        title: title || repo,
-        description: description || 'Repository documentation and features.',
-        tags: [ "Open Source" ],
-        branch: "main",
-        featured: false,
-        links: { github: `https://github.com/${ owner }/${ repo }` }
-      };
+      const snippet = createProjectSnippet( { owner, repo, title, description } );
 
-      configTextarea.value = `// Paste this project object into data/projects.json:\n` + JSON.stringify( snippet, null, 2 );
+      configTextarea.value = formatSnippetForConfig( snippet );
       alert( `Generated configuration for ${ repo }! Copy from the text box below and paste it into data/projects.json.` );
     } finally {
       btnGenerateSnippet.disabled = false;
-      btnGenerateSnippet.innerHTML = '<span class="material-symbols-outlined">auto_fix_high</span> Generate';
+      btnGenerateSnippet.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">auto_fix_high</span> Generate';
     }
   } );
 }
 
 // Initialize Projects Data
 const initProjects = async () => {
-  try {
-    const res = await projectsFetchPromise;
-    if ( res && res.ok ) {
-      const data = await res.json();
-      projectsList = Array.isArray( data.projects ) && data.projects.length > 0 ? data.projects : DEFAULT_PROJECTS;
-    } else {
-      projectsList = DEFAULT_PROJECTS;
-    }
-  } catch ( err ) {
-    // Fallback for file:/// protocol or offline usage
-    projectsList = DEFAULT_PROJECTS;
-  }
+  projectsList = await resolveCatalogEntries( projectsFetchPromise, 'projects', DEFAULT_PROJECTS );
   renderProjects();
 };
 
@@ -760,18 +681,7 @@ const renderResearchGrid = ( topics ) => renderResearchTopics( topics, {
 } );
 
 const initResearch = async () => {
-  let topics = DEFAULT_RESEARCH;
-  try {
-    const res = await researchFetchPromise;
-    if ( res && res.ok ) {
-      const data = await res.json();
-      if ( Array.isArray( data.topics ) && data.topics.length > 0 ) {
-        topics = data.topics;
-      }
-    }
-  } catch ( err ) {
-    // Fallback to DEFAULT_RESEARCH offline
-  }
+  const topics = await resolveCatalogEntries( researchFetchPromise, 'topics', DEFAULT_RESEARCH );
   renderResearchGrid( topics );
 };
 

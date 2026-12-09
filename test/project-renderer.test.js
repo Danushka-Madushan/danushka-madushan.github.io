@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createProjectCardMarkup, getIconForProject, matchesProjectFilter } from '../js/services/project-renderer.js';
+import { countProjectsByFilter, createProjectCardMarkup, getIconForProject, matchesProjectFilter } from '../js/services/project-renderer.js';
+import { readFileSync } from 'node:fs';
 
 test( 'project icons retain the existing tag-based mapping', () => {
   assert.equal( getIconForProject( { tags: [ 'C++' ] } ), 'code' );
@@ -24,6 +25,41 @@ test( 'project filters preserve the existing category rules', () => {
   assert.equal( matchesProjectFilter( { featured: true }, 'featured' ), true );
   assert.equal( matchesProjectFilter( { featured: false }, 'featured' ), false );
   assert.equal( matchesProjectFilter( cpp, 'unknown' ), true );
+} );
+
+// Reference implementation of the per-tag count rules used before counts were
+// consolidated onto matchesProjectFilter. Kept here to prove the two agree.
+const legacyCounts = ( projects ) => {
+  const has = ( p, words ) => ( p.tags || [] ).some( t => words.some( w => t.toLowerCase().includes( w ) ) );
+  return {
+    all: projects.length,
+    featured: projects.filter( p => !!p.featured ).length,
+    cpp: projects.filter( p => has( p, [ 'c++', 'game' ] ) ).length,
+    ts: projects.filter( p => has( p, [ 'typescript', 'react', 'javascript' ] ) ).length,
+    iot: projects.filter( p => has( p, [ 'iot', 'hardware', 'arduino', 'esp32' ] ) ).length,
+    cloud: projects.filter( p => has( p, [ 'cloud', 'deno', 'worker', 'automation', 'cli' ] ) ).length
+  };
+};
+
+test( 'filter badge counts match the grid filter rules for the real catalog', () => {
+  const { projects } = JSON.parse( readFileSync( new URL( '../data/projects.json', import.meta.url ), 'utf8' ) );
+  const counts = countProjectsByFilter( projects );
+  assert.deepEqual( counts, legacyCounts( projects ) );
+  for ( const key of Object.keys( counts ) ) {
+    assert.equal( counts[ key ], projects.filter( p => matchesProjectFilter( p, key ) ).length );
+  }
+} );
+
+test( 'filter badge counts handle missing tags, mixed case, and invalid input', () => {
+  const projects = [
+    { tags: [ 'c++' ], featured: true },
+    { tags: [ 'REACT', 'Cloud' ] },
+    { featured: true },
+    { tags: [] }
+  ];
+  assert.deepEqual( countProjectsByFilter( projects ), legacyCounts( projects ) );
+  assert.deepEqual( countProjectsByFilter( [] ), { all: 0, featured: 0, cpp: 0, ts: 0, iot: 0, cloud: 0 } );
+  assert.deepEqual( countProjectsByFilter( undefined ), { all: 0, featured: 0, cpp: 0, ts: 0, iot: 0, cloud: 0 } );
 } );
 
 test( 'project card markup escapes catalog content and validates repository links', () => {

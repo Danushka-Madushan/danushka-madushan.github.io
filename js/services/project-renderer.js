@@ -22,6 +22,19 @@ export const matchesProjectFilter = ( project, filter = 'all' ) => {
   return true;
 };
 
+export const PROJECT_FILTER_KEYS = [ 'all', 'featured', 'cpp', 'ts', 'iot', 'cloud' ];
+
+/**
+ * Counts projects per filter chip using matchesProjectFilter, so the badge
+ * counts can never drift from what the grid actually shows for each filter.
+ */
+export const countProjectsByFilter = ( projects ) => {
+  const list = Array.isArray( projects ) ? projects : [];
+  return Object.fromEntries(
+    PROJECT_FILTER_KEYS.map( key => [ key, list.filter( p => matchesProjectFilter( p, key ) ).length ] )
+  );
+};
+
 export const createProjectCardMarkup = ( project, baseUrl = globalThis.location?.origin || 'https://localhost' ) => {
   const icon = getIconForProject( project );
   const projectId = project.id || project.repo || 'project';
