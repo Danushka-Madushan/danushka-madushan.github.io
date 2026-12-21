@@ -2,6 +2,18 @@
   "version": "1.0",
   "projects": [
     {
+      "id": "axon",
+      "repo": "https://github.com/Danushka-Madushan/axon",
+      "title": "Axon - Local-First MCP Server",
+      "description": "Local-first Model Context Protocol server and VS Code control center giving AI clients OAuth 2.0/PKCE-protected, approval-gated workspace access with managed remote tunnels.",
+      "tags": ["TypeScript", "MCP", "VS Code", "OAuth 2.0"],
+      "branch": "main",
+      "featured": true,
+      "links": {
+        "github": "https://github.com/Danushka-Madushan/axon"
+      }
+    },
+    {
       "id": "animepahe-cli",
       "repo": "https://github.com/Danushka-Madushan/animepahe-cli",
       "title": "AnimePahe CLI",
